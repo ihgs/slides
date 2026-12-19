@@ -1,0 +1,81 @@
+# slide-generator
+
+ユーザーと会話しながらスライドを作る、Claude Code のスキルとエージェント、およびそれを支えるスクリプトです。
+
+- LLM が書くのは YAML と SVG だけです。HTML と PDF は、スクリプトが毎回同じ結果になるように生成します。
+- 「何を伝えるか」（構成案）と「どう見せるか」（図、レイアウト）を分け、工程ごとにユーザーと合意しながら進めます。
+- 各ページには、見せ方の案（ドラフト）を複数作れます。
+
+## 準備
+
+devcontainer で開くと、依存パッケージとブラウザー（Chromium）が自動で入ります。手動で用意する場合は次のとおりです。
+
+```bash
+npm ci
+npx playwright install --with-deps chromium
+```
+
+Node.js 24 が必要です。動作の確認は `npm test` と `npm run typecheck` です。
+
+## スライドを作る
+
+Claude Code をこのフォルダーで開き、次のスキルを順に使います。どれも、ユーザーと会話して合意したところで止まります。次の工程は自動では始まりません。
+
+| 工程 | スキル | 会話で決めること | 出力 |
+|---|---|---|---|
+| 1 | `/slide-outline` | 目的、読者、話の流れ、各ページで伝えたいこと | `decks/<deck>/outline.yaml` |
+| 2 | `/slide-review` | 第三者の目によるレビューへの対応、構成の承認 | 同上（承認済み） |
+| 3 | `/slide-visuals` | 図が必要なページと、図のイメージ | `pages/<page>/visuals.yaml` |
+| 4 | `/slide-layout` | ページごとの見せ方（案を見比べて選ぶ） | `pages/<page>/drafts/*.yaml` |
+| 5 | `/slide-svg` | 図の仕上がり | `pages/<page>/svg/*.svg` |
+| 6 | `/slide-build` | 検査と点検で見つかった問題の直し方 | `build/index.html` |
+| 7 | `/slide-refine` | 細かい修正（何度でも） | 上記のファイル |
+| 8 | `/slide-pdf` | | `build/<deck>.pdf` |
+
+別に、`/slide-template` で、会話しながらカスタムのテンプレートとテーマを追加できます。
+
+最初は「〇〇の資料を作って」と話しかけるだけで始まります。依頼文の例は `examples/briefs/` にあります。進み具合は、いつでも次のコマンドで見られます。
+
+```bash
+npm run slide -- status              # デッキの一覧
+npm run slide -- status <deck>       # 各工程とページの進み具合、次に使うスキル
+```
+
+## コマンド
+
+| コマンド | 内容 |
+|---|---|
+| `npm run slide -- validate <deck>` | YAML と SVG を検証する |
+| `npm run slide -- build <deck> [--drafts]` | HTML を生成する（`--drafts` で全ドラフトを並べる） |
+| `npm run slide -- check <deck> [--drafts] [--page <page>]` | はみ出しと図の重なりを検査し、スクリーンショットを撮る |
+| `npm run slide -- pdf <deck>` | 検査を通ったら PDF にする |
+| `npm run slide -- status [deck]` | 進み具合を見る |
+| `npm run slide -- icons <英語の検索語>` | アイコンを探す（`bot,user` のようにカンマ区切りでまとめて検索） |
+| `npm run slide -- template-check <template>` | テンプレート単体を、最少と上限の内容で検査する |
+| `npm run slide -- theme-check <theme>` | テーマの色と文字サイズを検査し、全テンプレートで描画を確かめる |
+
+`<deck>` は `decks/` の中のフォルダー名です。
+
+## フォルダー構成
+
+```
+.claude/        スキル（skills/）、エージェント（agents/）、共通ルール（slide-rules.md）
+decks/          ユーザーが作るスライド（outline.yaml、pages/、build/）
+templates/      ページの配置（base/ は標準、custom/ は追加分）
+themes/         色、文字サイズ、余白（base/ と custom/）、同梱フォント
+schemas/        YAML の JSON Schema
+src/            スクリプト（検証、ビルド、検査、PDF 化）
+examples/       見本のデッキ、動作確認用の依頼文
+docs/           設計と仕様
+```
+
+## 開発する
+
+開発のルールとプロセスは [CLAUDE.md](CLAUDE.md) にあります。スライドを作るだけなら読む必要はありません。
+
+| ドキュメント | 内容 |
+|---|---|
+| [docs/architecture.md](docs/architecture.md) | 処理の流れ、スキルとエージェントの分担、設計判断 |
+| [docs/yaml-spec.md](docs/yaml-spec.md) | YAML と SVG の仕様、検証の規則 |
+| [docs/templates.md](docs/templates.md) | テンプレートとテーマの仕様、一覧 |
+| [docs/roadmap.md](docs/roadmap.md) | マイルストーンと進捗 |
