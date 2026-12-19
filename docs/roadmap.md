@@ -32,6 +32,7 @@
 ## M2 手書き YAML から PDF まで
 
 - [x] `default` テーマ
+- [x] `red` テーマ（主色が赤。M7 の後に追加）
 - [x] テンプレート 3 種（`cover` `bullets` `text-visual`）
 - [x] `build` `check` `pdf`
 - [x] `status` を工程 6 以降に対応させる

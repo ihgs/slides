@@ -1,0 +1,33 @@
+/* 赤テーマ（主色が赤） */
+:root {
+  --c-bg: #ffffff;
+  --c-surface: #f3f6fa;
+  --c-text: #1c2733;
+  --c-muted: #5b6b7c;
+  --c-border: #cfd8e3;
+  --c-primary: #a31621;
+  --c-on-primary: #ffffff;
+  --c-accent: #8a5a00;
+  --c-positive: #1b7a4b;
+  --c-negative: #b3261e;
+
+  --font-body: "Noto Sans JP";
+  --font-heading: "Noto Sans JP";
+  --font-mono: "Noto Sans JP";
+
+  --fs-display: 52px;
+  --fs-title: 34px;
+  --fs-lead: 22px;
+  --fs-body: 24px;
+  --fs-small: 20px;
+  --fs-caption: 16px;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 16px;
+  --sp-4: 24px;
+  --sp-5: 36px;
+  --sp-6: 56px;
+  --slide-pad: 56px;
+  --radius: 10px;
+}
