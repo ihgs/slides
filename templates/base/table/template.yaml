@@ -1,0 +1,27 @@
+version: 1
+id: table
+name: 表
+use_when: 複数のものを、複数の観点で見比べる
+avoid_when: 比べるものが 2 つだけで、観点も少ない。その場合は compare を使う
+roles: [content]
+options:
+  value_align:
+    values: [left, right]
+    default: left
+slots:
+  title:
+    type: text
+    required: true
+    max_chars: 34
+    default_from: title
+  lead:
+    type: text
+    required: false
+    max_chars: 52
+    default_from: message
+  table:
+    type: table
+    required: true
+    max_columns: 5
+    max_rows: 6
+    max_cell_chars: 16

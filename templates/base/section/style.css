@@ -1,0 +1,9 @@
+.t-section {
+  grid-template-rows: minmax(0, 1fr);
+  padding: var(--sp-6) calc(var(--slide-pad) * 1.6);
+  background: var(--c-surface);
+}
+.t-section .main { display: flex; flex-direction: column; justify-content: safe center; }
+.t-section .number { margin-bottom: var(--sp-2); font-size: var(--fs-title); font-weight: 700; color: var(--c-primary); }
+.t-section .title { font-size: var(--fs-display); text-wrap: balance; }
+.t-section .lead { margin-top: var(--sp-4); font-size: var(--fs-body); }

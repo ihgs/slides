@@ -1,0 +1,18 @@
+.t-closing .body { display: grid; gap: var(--sp-6); align-items: safe center; }
+.t-closing .with-actions { grid-template-columns: minmax(0, 1fr) 480px; }
+.t-closing .points { display: flex; flex-direction: column; gap: var(--sp-4); }
+.t-closing .points li { position: relative; padding-left: 28px; }
+.t-closing .points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 10px;
+  height: 10px;
+  background: var(--c-primary);
+  border-radius: 2px;
+}
+.t-closing .actions { padding: var(--sp-4); background: var(--c-surface); border: 2px solid var(--c-primary); border-radius: var(--radius); }
+.t-closing h2 { margin-bottom: var(--sp-3); font-size: var(--fs-body); color: var(--c-primary); }
+.t-closing ol { display: flex; flex-direction: column; gap: var(--sp-3); font-size: var(--fs-small); }
+.t-closing .detail { font-size: var(--fs-caption); color: var(--c-muted); }

@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { checkLayout } from "./check.ts";
+import { checkLayout, type Finding } from "./check.ts";
 import { loadDeck, type Deck } from "./deck.ts";
 import type { Issue } from "./issues.ts";
 import { loadLibrary } from "./library.ts";
 import { ROOT } from "./paths.ts";
 import { htmlToPdf } from "./pdf.ts";
-import { renderDeck, type RenderedDeck } from "./render.ts";
+import { renderDeck, renderDrafts, type RenderedDeck } from "./render.ts";
 import { validateDeck } from "./validate.ts";
 
 /** build/report.json。どの HTML を検査、PDF 化したかをハッシュで記録する。 */
@@ -28,36 +28,50 @@ export function buildPaths(deckDir: string, deckId: string) {
     dir,
     html: join(dir, "index.html"),
     screenshots: join(dir, "screenshots"),
+    draftsHtml: join(dir, "drafts.html"),
+    draftsScreenshots: join(dir, "screenshots-drafts"),
     report: join(dir, "report.json"),
     pdf: join(dir, `${deckId}.pdf`),
   };
 }
 
-export function buildDeck(dir: string): BuildResult {
+export interface BuildOptions {
+  /** 採用した案だけでなく、全ドラフトを比較用に並べる */
+  drafts?: boolean;
+}
+
+export function buildDeck(dir: string, { drafts = false }: BuildOptions = {}): BuildResult {
   const library = loadLibrary();
   const issues = validateDeck(dir, library);
   const { deck } = loadDeck(dir);
   if (!deck || issues.some((i) => i.level === "error")) return { issues };
 
-  const rendered = renderDeck(deck, library);
+  const rendered = drafts ? renderDrafts(deck, library) : renderDeck(deck, library);
   const paths = buildPaths(dir, deck.outline.data.id);
-  // 前回の画像が残らないようにする
-  rmSync(join(paths.dir, "assets"), { recursive: true, force: true });
-  copyAll(rendered.assets, paths.dir);
+  const html = drafts ? paths.draftsHtml : paths.html;
+  writeHtml(html, rendered);
+  return { issues, output: { deck, rendered, html, screenshots: drafts ? paths.draftsScreenshots : paths.screenshots } };
+}
+
+/** HTML と、それが参照するフォントと画像を書き出す。 */
+export function writeHtml(file: string, rendered: RenderedDeck): void {
   const fonts = join(ROOT, "themes/fonts");
-  copyAll(new Map(readdirSync(fonts).map((name) => [`fonts/${name}`, join(fonts, name)])), paths.dir);
-  writeFileSync(paths.html, rendered.html);
-  return { issues, output: { deck, rendered, html: paths.html, screenshots: paths.screenshots } };
+  copyAll(rendered.assets, dirname(file));
+  copyAll(new Map(readdirSync(fonts).map((name) => [`fonts/${name}`, join(fonts, name)])), dirname(file));
+  writeFileSync(file, rendered.html);
 }
 
 /** ビルドし、描画結果のはみ出しを調べ、スクリーンショットを撮る。 */
-export async function checkDeck(dir: string): Promise<BuildResult> {
-  const result = buildDeck(dir);
+export async function checkDeck(dir: string, options: BuildOptions = {}): Promise<BuildResult> {
+  const result = buildDeck(dir, options);
   if (!result.output) return result;
   const { deck, rendered, html, screenshots } = result.output;
-  rmSync(screenshots, { recursive: true, force: true });
-  mkdirSync(screenshots, { recursive: true });
-  const found = await checkLayout(html, deck, screenshots);
+  emptyDir(screenshots);
+  const findings = await checkLayout(html, screenshots, ({ index, page, draft }) =>
+    options.drafts ? `${page}-${draft}` : `${String(index + 1).padStart(2, "0")}-${page}`,
+  );
+  const found = findings.map((f): Issue => ({ level: "error", file: draftFile(deck, f), message: f.problem }));
+  if (options.drafts) return { ...result, issues: [...result.issues, ...found] };
   updateReport(buildPaths(dir, deck.outline.data.id).report, {
     checked: { html: sha256(rendered.html), errors: found.filter((i) => i.level === "error").length },
   });
@@ -82,6 +96,15 @@ export async function exportPdf(dir: string): Promise<BuildResult & { pdf?: stri
   await htmlToPdf(html, paths.pdf);
   updateReport(paths.report, { pdf: { html: sha256(rendered.html) } });
   return { ...result, issues, pdf: paths.pdf };
+}
+
+function draftFile(deck: Deck, { page, draft }: Finding): string {
+  return deck.pages.find((p) => p.outline.id === page)?.drafts.get(draft)?.file ?? deck.outline.file;
+}
+
+export function emptyDir(dir: string): void {
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
 }
 
 export function readReport(file: string): BuildReport {

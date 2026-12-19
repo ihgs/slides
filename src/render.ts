@@ -22,8 +22,42 @@ export interface RenderedDeck {
 type Safe = nunjucks.runtime.SafeString;
 const safe = (html: string): Safe => new nunjucks.runtime.SafeString(html);
 
-/** デッキを HTML にする。検証でエラーのないデッキを渡すこと。同じ入力からは同じ結果になる。 */
+/** 採用したドラフトを並べたスライドを作る。検証でエラーのないデッキを渡すこと。同じ入力からは同じ結果になる。 */
 export function renderDeck(deck: Deck, library: Library): RenderedDeck {
+  const renderer = createRenderer(deck, library);
+  const slides = deck.pages.map((page, i) => {
+    const { id, title, selected_draft: selected } = page.outline;
+    if (selected !== null) return renderer.slide(page, i, selected);
+    renderer.result.pendingPages.push(id);
+    return (
+      `<section class="slide slide-pending" data-page="${id}">\n<h1 class="title">${richText(title)}</h1>\n` +
+      `<p class="lead">ドラフトが選ばれていません</p>\n</section>`
+    );
+  });
+  return renderer.finish(slides.join("\n\n"));
+}
+
+/** 全ページの全ドラフトを並べて比べるページを作る。 */
+export function renderDrafts(deck: Deck, library: Library): RenderedDeck {
+  const renderer = createRenderer(deck, library);
+  const pages = deck.pages.map((page, i) => {
+    const { title, message, selected_draft: selected } = page.outline;
+    const drafts = [...page.drafts].map(([id, { data }]) => {
+      const mark = id === selected ? '<span class="selected">採用</span>' : "";
+      return (
+        `<figure class="draft">\n<figcaption><b>案 ${id}</b>${mark}<span>${escapeHtml(data.concept)}</span><code>${data.template}</code></figcaption>\n` +
+        `<div class="draft-slide">\n${renderer.slide(page, i, id)}\n</div>\n</figure>`
+      );
+    });
+    return (
+      `<section class="draft-page">\n<h2>${i + 1}. ${richText(title)}</h2>\n<p>${richText(message)}</p>\n` +
+      `<div class="drafts">\n${drafts.join("\n") || "<p>ドラフトはまだありません</p>"}\n</div>\n</section>`
+    );
+  });
+  return renderer.finish(pages.join("\n\n"), readFileSync(join(ROOT, "templates/common/drafts.css"), "utf8"));
+}
+
+function createRenderer(deck: Deck, library: Library) {
   const result: RenderedDeck = { html: "", assets: new Map(), pendingPages: [], missingVisuals: [] };
   const env = new nunjucks.Environment(new nunjucks.FileSystemLoader(join(ROOT, "templates")), {
     autoescape: true,
@@ -35,14 +69,11 @@ export function renderDeck(deck: Deck, library: Library): RenderedDeck {
   const styles = [readFileSync(theme.file, "utf8"), readFileSync(join(ROOT, "templates/common/slide.css"), "utf8")];
   const used = new Set<string>();
   let visualCount = 0;
+  return { result, slide, finish };
 
-  const slides = deck.pages.map((page, i) => {
-    const { id, role, selected_draft: selected, title } = page.outline;
-    const draft = selected === null ? undefined : page.drafts.get(selected)?.data;
-    if (!draft) {
-      result.pendingPages.push(id);
-      return slide(page, i, "slide-pending", `<h1 class="title">${richText(title)}</h1>\n<p class="lead">ドラフトが選ばれていません</p>`);
-    }
+  function slide(page: DeckPage, index: number, draftId: string): string {
+    const { id, role } = page.outline;
+    const draft = page.drafts.get(draftId)!.data;
     const { dir, data: template } = library.templates.get(draft.template)!;
     if (!used.has(template.id)) {
       used.add(template.id);
@@ -52,29 +83,28 @@ export function renderDeck(deck: Deck, library: Library): RenderedDeck {
       slots: convertFields(template.slots, resolveSlots(template, draft, page.outline), page),
       options: resolveOptions(template, draft),
     });
-    return slide(page, i, `t-${template.id} role-${role}`, body.trim());
-  });
+    const number = role === "cover" ? "" : `\n<span class="page-number">${index + 1}</span>`;
+    return `<section class="slide t-${template.id}" data-page="${id}" data-draft="${draftId}">\n${body.trim()}${number}\n</section>`;
+  }
 
-  result.html = `<!DOCTYPE html>
+  function finish(body: string, extraCss?: string): RenderedDeck {
+    const css = extraCss === undefined ? styles : [...styles, extraCss];
+    result.html = `<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <title>${escapeHtml(deck.outline.data.title)}</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-${styles.map((s) => s.trim()).join("\n\n")}
+${css.map((s) => s.trim()).join("\n\n")}
 </style>
 </head>
 <body>
-${slides.join("\n\n")}
+${body}
 </body>
 </html>
 `;
-  return result;
-
-  function slide(page: DeckPage, index: number, className: string, body: string): string {
-    const number = page.outline.role === "cover" ? "" : `\n<span class="page-number">${index + 1}</span>`;
-    return `<section class="slide ${className}" data-page="${page.outline.id}">\n${body}${number}\n</section>`;
+    return result;
   }
 
   function convertFields(

@@ -1,0 +1,20 @@
+version: 1
+id: section
+name: 章の区切り
+use_when: 章が変わることを示し、次の章の要点を 1 文で伝える
+roles: [section]
+slots:
+  number:
+    type: text
+    required: false
+    max_chars: 4
+  title:
+    type: text
+    required: true
+    max_chars: 34
+    default_from: title
+  lead:
+    type: text
+    required: false
+    max_chars: 80
+    default_from: message

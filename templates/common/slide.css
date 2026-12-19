@@ -43,6 +43,9 @@ body {
 }
 .title, .lead, li, p { word-break: auto-phrase; overflow-wrap: anywhere; }
 
+/* 最後の行に 1〜2 文字だけ残るのを防ぐ */
+li, p { text-wrap: pretty; }
+
 ul, ol { list-style: none; }
 strong { font-weight: 700; color: var(--c-primary); }
 code {

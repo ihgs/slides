@@ -1,0 +1,17 @@
+version: 1
+id: statement
+name: 主張
+use_when: 資料の中で最も覚えてほしい主張を 1 つだけ、大きく見せる
+avoid_when: 根拠や詳細も同じページで説明する必要がある。多用すると効果が薄れるので、1 つの資料で 1〜2 ページまでにする
+roles: [content]
+slots:
+  title:
+    type: text
+    required: true
+    max_chars: 40
+    default_from: title
+  body:
+    type: text
+    required: false
+    max_chars: 100
+    default_from: message

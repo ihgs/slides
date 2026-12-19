@@ -1,0 +1,95 @@
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, expect, onTestFinished, test } from "vitest";
+import { buildDeck, checkDeck } from "../src/build.ts";
+import { loadLibrary } from "../src/library.ts";
+import { ROOT } from "../src/paths.ts";
+import { checkTemplate } from "../src/template-check.ts";
+import { validateDeck } from "../src/validate.ts";
+import { copyDeck, SAMPLE } from "./helpers.ts";
+
+const TIMEOUT = 60_000;
+const GALLERY = join(ROOT, "examples/decks/template-gallery");
+
+describe("ベーステンプレートは、最少でも上限でも枠に収まる", () => {
+  test.each([...loadLibrary().templates.keys()])("%s", async (id) => {
+    expect((await checkTemplate(id)).issues).toEqual([]);
+  }, TIMEOUT);
+});
+
+/** text-visual を custom に複製し、一部を書き換えたライブラリを作る */
+function customLibrary(file: string, from: string, to: string) {
+  const root = mkdtempSync(join(tmpdir(), "slide-lib-"));
+  onTestFinished(() => {
+    rmSync(root, { recursive: true, force: true });
+    rmSync(join(ROOT, "build/templates/my-visual"), { recursive: true, force: true });
+  });
+  const dir = join(root, "templates/custom/my-visual");
+  cpSync(join(ROOT, "templates/base/text-visual"), dir, { recursive: true });
+  cpSync(join(ROOT, "themes/base"), join(root, "themes/base"), { recursive: true });
+  for (const name of readdirSync(dir)) {
+    writeFileSync(join(dir, name), readFileSync(join(dir, name), "utf8").replaceAll("text-visual", "my-visual"));
+  }
+  const before = readFileSync(join(dir, file), "utf8");
+  if (!before.includes(from)) throw new Error(`"${from}" がありません`);
+  writeFileSync(join(dir, file), before.replace(from, () => to));
+  return loadLibrary(root);
+}
+
+describe("template-check が見つける問題", () => {
+  test("問題のないカスタムテンプレートは通る", async () => {
+    const library = customLibrary("template.yaml", "name: テキスト＋図", "name: 自作");
+    expect((await checkTemplate("my-visual", library)).issues).toEqual([]);
+  }, TIMEOUT);
+
+  test("上限の文字数で枠からはみ出す", async () => {
+    const library = customLibrary("template.yaml", "max_chars: 36", "max_chars: 120");
+    const { issues } = await checkTemplate("my-visual", library);
+    expect(issues.map((i) => i.path)).toEqual(["max-visual_side-left", "max-visual_side-right"]);
+  }, TIMEOUT);
+
+  test("図の枠が宣言した大きさと違う", async () => {
+    const library = customLibrary("style.css", "height: 460px", "height: 300px");
+    const { issues } = await checkTemplate("my-visual", library);
+    expect(issues).toHaveLength(4);
+    expect(issues[0]?.message).toMatch(/600×300.*600×460/);
+  }, TIMEOUT);
+
+  test("存在しないテンプレート", async () => {
+    expect((await checkTemplate("none")).issues[0]?.message).toMatch(/使えるもの: .*bullets/);
+  });
+});
+
+test("見本のデッキは検証を通り、サンプルと合わせて全テンプレートを使っている", () => {
+  expect(validateDeck(GALLERY)).toEqual([]);
+  const used = [GALLERY, SAMPLE].flatMap((dir) =>
+    readdirSync(join(dir, "pages"), { recursive: true, encoding: "utf8" })
+      .filter((name) => /drafts\/\w\.yaml$/.test(name))
+      .map((name) => /^template: (.+)$/m.exec(readFileSync(join(dir, "pages", name), "utf8"))?.[1]),
+  );
+  expect([...new Set(used)].sort()).toEqual([...loadLibrary().templates.keys()].sort());
+});
+
+describe("ドラフトの比較", () => {
+  test("全ドラフトを並べ、採用した案に印を付け、未作成の図は仮枠にする", () => {
+    const deck = copyDeck();
+    deck.remove("pages/current-issue/svg/siloed-sites.svg");
+    const { html } = buildDeck(deck.dir, { drafts: true }).output!.rendered;
+    expect(html.match(/<figure class="draft">/g)).toHaveLength(4);
+    expect(html.match(/class="selected"/g)).toHaveLength(3);
+    expect(html).toContain("visual-placeholder");
+  });
+
+  test("採用していない案のはみ出しも見つけ、通常の検査の記録は変えない", async () => {
+    const deck = copyDeck();
+    const draft = "pages/current-issue/drafts/b.yaml";
+    deck.edit(draft, "text: 差異に気づくのは欠品の後", `text: "${"あ\\n".repeat(16)}い"`);
+    const { issues } = await checkDeck(deck.dir, { drafts: true });
+    expect(issues.filter((i) => i.level === "error").map((i) => i.file)).toContain(join(deck.dir, draft));
+    expect(readdirSync(join(deck.dir, "build"))).not.toContain("report.json");
+    expect(readdirSync(join(deck.dir, "build/screenshots-drafts"))).toEqual([
+      "cover-a.png", "current-issue-a.png", "current-issue-b.png", "solution-a.png",
+    ]);
+  }, TIMEOUT);
+});

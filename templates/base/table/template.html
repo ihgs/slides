@@ -1,0 +1,9 @@
+{% include "common/header.html" %}
+<div class="body" data-fit>
+  <table class="align-{{ options.value_align }}">
+    <thead><tr>{% for cell in slots.table.columns %}<th>{{ cell }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for row in slots.table.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,26 @@
+version: 1
+id: visual-full
+name: 図を大きく
+use_when: 構造、仕組み、流れを図だけで説明できる
+avoid_when: 図とは別に、言葉で説明したい要点が複数ある。その場合は text-visual を使う
+roles: [content]
+slots:
+  title:
+    type: text
+    required: true
+    max_chars: 34
+    default_from: title
+  lead:
+    type: text
+    required: false
+    max_chars: 52
+    default_from: message
+  visual:
+    type: visual
+    required: true
+    width: 1168
+    height: 440
+  caption:
+    type: text
+    required: false
+    max_chars: 70

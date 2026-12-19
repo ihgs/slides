@@ -121,13 +121,17 @@ export function checkSlots(template: Template, draft: Draft, page: OutlinePage) 
     const rows: unknown[] = value["rows"];
     if (columns.length < 1 || columns.length > def.max_columns) add([...path, "columns"], `列は 1〜${def.max_columns} 列にしてください。`);
     if (rows.length < 1 || rows.length > def.max_rows) add([...path, "rows"], `行は 1〜${def.max_rows} 行にしてください。`);
-    columns.forEach((cell, i) => checkText(cell, def.max_cell_chars, [...path, "columns", i]));
+    // 左上の見出しなど、空のセルは認める
+    const checkCell = (cell: unknown, at: Path) => {
+      if (cell !== "") checkText(cell, def.max_cell_chars, at);
+    };
+    columns.forEach((cell, i) => checkCell(cell, [...path, "columns", i]));
     rows.forEach((row, r) => {
       const at = [...path, "rows", r];
       if (!Array.isArray(row) || row.length !== columns.length) {
         return add(at, `列の数を columns と同じ ${columns.length} にしてください。`);
       }
-      row.forEach((cell: unknown, c) => checkText(cell, def.max_cell_chars, [...at, c]));
+      row.forEach((cell: unknown, c) => checkCell(cell, [...at, c]));
     });
   }
 }

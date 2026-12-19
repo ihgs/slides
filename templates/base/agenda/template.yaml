@@ -1,0 +1,18 @@
+version: 1
+id: agenda
+name: 目次
+use_when: 資料全体の流れを最初に示す
+roles: [agenda]
+slots:
+  title:
+    type: text
+    required: true
+    max_chars: 34
+    default_from: title
+  items:
+    type: items
+    required: true
+    min_items: 3
+    max_items: 7
+    fields:
+      text: { type: text, required: true, max_chars: 40 }

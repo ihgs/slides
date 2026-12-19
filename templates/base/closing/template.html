@@ -1,0 +1,14 @@
+{% include "common/header.html" %}
+<div class="body{% if slots.next_actions %} with-actions{% endif %}" data-fit>
+  <ul class="points">{% for point in slots.points %}<li>{{ point.text }}</li>{% endfor %}</ul>
+  {% if slots.next_actions %}
+  <div class="actions">
+    <h2>次のアクション</h2>
+    <ol>
+      {% for action in slots.next_actions %}
+      <li><p>{{ action.text }}</p>{% if action.detail %}<p class="detail">{{ action.detail }}</p>{% endif %}</li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+</div>

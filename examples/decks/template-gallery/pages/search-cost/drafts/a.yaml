@@ -1,0 +1,18 @@
+version: 1
+page: search-cost
+concept: 数値を主役にして、規模の大きさを印象づける案
+template: metrics
+slots:
+  metrics:
+  - value: '42'
+    unit: 分
+    label: 1 日に資料を探す時間
+    note: 1 人あたりの平均
+  - value: '31'
+    unit: '%'
+    label: 見つからず作り直した割合
+    note: 過去 3 か月に経験した人
+  - value: '7'
+    unit: か所
+    label: 資料の保管場所
+    note: 部署ごとに使い分けている

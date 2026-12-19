@@ -1,0 +1,10 @@
+version: 1
+page: search-cost
+concept: 文章で状況を説明する案
+template: bullets
+slots:
+  points:
+  - text: 1 日に平均 **42 分**を資料探しに使っている
+  - text: '**31%** が、見つからずに資料を作り直した'
+  - text: 保管場所が **7 か所**に分かれている
+    detail: 部署ごとに使うサービスも、フォルダの分け方も違う

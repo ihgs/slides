@@ -1,28 +1,28 @@
 import { join } from "node:path";
 import { withPage } from "./browser.ts";
-import type { Deck } from "./deck.ts";
-import type { Issue } from "./issues.ts";
 
-interface Finding {
+export interface Finding {
   page: string;
-  text: string;
+  draft: string;
   problem: string;
 }
 
-/** 描画結果のはみ出しを調べ、ページごとのスクリーンショットを撮る。 */
-export async function checkLayout(html: string, deck: Deck, screenshots: string): Promise<Issue[]> {
-  const findings = await withPage(html, async (page) => {
+/** 描画結果のはみ出しを調べ、スライドごとのスクリーンショットを撮る。 */
+export async function checkLayout(
+  html: string,
+  screenshots: string,
+  fileName: (slide: { index: number; page: string; draft: string }) => string,
+): Promise<Finding[]> {
+  return withPage(html, async (page) => {
+    // ドラフト比較では縮小表示しているので、実寸に戻して調べる
+    await page.addStyleTag({ content: ":root { --draft-zoom: 1 !important; }" });
     const slides = await page.locator(".slide").all();
-    for (const [i, slide] of slides.entries()) {
-      const id = await slide.getAttribute("data-page");
-      await slide.screenshot({ path: join(screenshots, `${String(i + 1).padStart(2, "0")}-${id}.png`) });
+    for (const [index, slide] of slides.entries()) {
+      const id = (await slide.getAttribute("data-page")) ?? "";
+      const draft = (await slide.getAttribute("data-draft")) ?? "";
+      await slide.screenshot({ path: join(screenshots, `${fileName({ index, page: id, draft })}.png`) });
     }
     return page.evaluate(findOverflows);
-  });
-  return findings.map(({ page, text, problem }) => {
-    const source = deck.pages.find((p) => p.outline.id === page)!;
-    const draft = source.drafts.get(source.outline.selected_draft ?? "");
-    return { level: "error", file: draft?.file ?? deck.outline.file, message: `${problem}${text ? `（「${text}」付近）` : ""}` };
   });
 }
 
@@ -34,11 +34,15 @@ function findOverflows(): Finding[] {
 
   for (const slide of document.querySelectorAll<HTMLElement>(".slide")) {
     const page = slide.dataset["page"]!;
-    const add = (problem: string, text = "") => findings.push({ page, text, problem });
+    const draft = slide.dataset["draft"] ?? "";
+    const add = (problem: string, text = "") =>
+      findings.push({ page, draft, problem: problem + (text ? `（「${text}」付近）` : "") });
 
+    let areaOverflowed = false;
     for (const area of slide.querySelectorAll<HTMLElement>("[data-fit]")) {
       const over = Math.max(area.scrollHeight - area.clientHeight, area.scrollWidth - area.clientWidth);
       if (over > TOLERANCE) {
+        areaOverflowed = true;
         add(`内容が枠から ${Math.ceil(over)}px はみ出しています。文章を短くするか、項目を減らすか、ページを分けてください。`, short(area.textContent));
       }
     }
@@ -49,6 +53,8 @@ function findOverflows(): Finding[] {
       const node = texts.currentNode;
       if (!node.textContent?.trim()) continue;
       const svg = node.parentElement?.closest("svg");
+      // 枠からのはみ出しとして報告済みなら、同じ原因を重ねて報告しない
+      if (!svg && areaOverflowed) continue;
       const range = document.createRange();
       range.selectNodeContents(node);
       const box = range.getBoundingClientRect();

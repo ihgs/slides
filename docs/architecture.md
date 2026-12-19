@@ -98,8 +98,7 @@ slide-generator/
 │   ├── base/<template-id>/
 │   │   ├── template.yaml     # 用途、スロット、文字数の上限
 │   │   ├── template.html
-│   │   ├── style.css
-│   │   └── samples/          # min.yaml（最少の例）と max.yaml（上限の例）
+│   │   └── style.css
 │   └── custom/<template-id>/ # 構成は base と同じ
 ├── themes/
 │   ├── fonts/                # 同梱フォント

@@ -1,0 +1,10 @@
+{% include "common/header.html" %}
+<ul class="metrics" data-fit>
+  {% for metric in slots.metrics %}
+  <li>
+    <p class="figure" data-fit><span class="value">{{ metric.value }}</span>{% if metric.unit %}<span class="unit">{{ metric.unit }}</span>{% endif %}</p>
+    <p class="label">{{ metric.label }}</p>
+    {% if metric.note %}<p class="note">{{ metric.note }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>

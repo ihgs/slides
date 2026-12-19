@@ -1,0 +1,11 @@
+{% include "common/header.html" %}
+<ol class="steps" data-fit>
+  {% for step in slots.steps %}
+  <li>
+    <span class="number">{{ loop.index }}</span>
+    {% if step.label %}<p class="label">{{ step.label }}</p>{% endif %}
+    <h2>{{ step.heading }}</h2>
+    {% if step.text %}<p class="text">{{ step.text }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ol>

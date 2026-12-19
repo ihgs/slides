@@ -1,0 +1,77 @@
+version: 1
+id: template-gallery
+title: 社内ナレッジ共有の見直し
+summary: 全テンプレートの見本を兼ねた架空の提案資料
+audience: 部門長。日々の業務は知っているが、情報管理には詳しくない
+goal: 2 部署での試行に合意してもらう
+duration_min: 15
+theme: default
+status: approved
+open_questions: []
+pages:
+- id: cover
+  role: cover
+  title: 社内ナレッジ共有の見直し
+  message: 探す時間を減らし、知見を再利用できる形にする
+  summary: 表紙
+  selected_draft: a
+- id: agenda
+  role: agenda
+  title: 本日の内容
+  message: 現状、提案、進め方の順に説明する
+  summary: 目次
+  selected_draft: a
+- id: section-current
+  role: section
+  title: 現状の課題
+  message: 情報はあるのに、見つけられない状態が続いている
+  summary: 章の区切り
+  selected_draft: a
+- id: search-cost
+  role: content
+  title: 資料探しが業務時間を圧迫している
+  message: 探しものは個人の手間ではなく、組織の損失である
+  summary: 調査結果の数値を示す
+  selected_draft: a
+- id: causes
+  role: content
+  title: 見つからない原因は 3 つある
+  message: 原因は検索機能ではなく、残し方にある
+  summary: 原因を並列に示す
+  selected_draft: a
+- id: key-message
+  role: content
+  title: 探し方ではなく、残し方を変える
+  message: 新しい検索ツールを入れても、残し方がばらばらなままでは見つからない。
+  summary: 最も伝えたい主張
+  selected_draft: a
+- id: new-flow
+  role: content
+  title: 資料は 1 か所に集まり、自動で整理される
+  message: 書く人の手間を増やさずに、見つかる状態を保つ
+  summary: 新しい流れ
+  selected_draft: a
+- id: before-after
+  role: content
+  title: 変わるのは、保存するときのひと手間だけ
+  message: 日々の作業を大きく変えずに始められる
+  summary: 前後の対比
+  selected_draft: a
+- id: options
+  role: content
+  title: 3 案のうち、既存ツールの活用を勧める
+  message: 費用を抑えつつ、半年以内に効果を出せる
+  summary: 案の比較
+  selected_draft: a
+- id: schedule
+  role: content
+  title: 3 か月で全部署に広げる
+  message: 小さく試してから広げることで、手戻りを防ぐ
+  summary: 進め方
+  selected_draft: a
+- id: closing
+  role: closing
+  title: まとめ
+  message: 残し方をそろえれば、探す時間は減らせる
+  summary: 要点と次の行動
+  selected_draft: a

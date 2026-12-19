@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 600px;
   column-gap: var(--sp-6);
-  align-items: center;
+  align-items: safe center;
 }
 .t-text-visual .side-left { grid-template-columns: 600px minmax(0, 1fr); }
 .t-text-visual .side-left .figure { order: -1; }

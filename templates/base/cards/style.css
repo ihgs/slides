@@ -1,0 +1,18 @@
+.t-cards .cards {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--sp-4);
+  align-content: safe center;
+}
+.t-cards li {
+  padding: var(--sp-4);
+  background: var(--c-surface);
+  border: 2px solid var(--c-border);
+  border-radius: var(--radius);
+}
+.t-cards .icon { display: block; width: 44px; height: 44px; margin-bottom: var(--sp-3); color: var(--c-primary); }
+.t-cards h2 { margin-bottom: var(--sp-2); font-size: var(--fs-body); line-height: 1.4; }
+.t-cards p { font-size: var(--fs-small); }
+/* 幅の狭い列では、文節で改行すると行の長さが不ぞろいになる */
+.t-cards p { word-break: normal; }

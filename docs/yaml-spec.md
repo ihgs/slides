@@ -218,6 +218,8 @@ slots:
 
 `build` は、検証でエラーがあると止まる。`check` と `pdf` は、毎回ビルドからやり直す。
 
+`build --drafts` は全ページの全ドラフトを並べた `drafts.html` を、`check --drafts` はそのはみ出し検査とドラフトごとのスクリーンショットを作る。
+
 `pdf` は、次のどれかが残っていると止まる。
 
 - `selected_draft` が `null` のページ

@@ -1,0 +1,15 @@
+version: 1
+page: causes
+concept: 原因を同じ重みで並べる案
+template: cards
+slots:
+  cards:
+  - icon: folders
+    heading: 置き場所が違う
+    text: 部署ごとに保管先が異なり、どこを探せばよいか分からない。
+  - icon: file-question-mark
+    heading: 名前で分からない
+    text: ファイル名の付け方が決まっておらず、開くまで中身が分からない。
+  - icon: clock
+    heading: 新旧が混ざる
+    text: 古い版が残り続け、どれが最新か判断できない。

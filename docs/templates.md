@@ -19,7 +19,7 @@
 |---|---|---|
 | `cover` | 表紙 | `title` `subtitle` `meta` |
 | `agenda` | 目次 | `title` `items`（3〜7） |
-| `section` | 章の区切り | `title` `lead` |
+| `section` | 章の区切り | `number` `title` `lead` |
 | `statement` | 1 つの主張を大きく見せる | `title` `body` |
 | `bullets` | 要点の列挙。他に合うものがないときに使う | `title` `lead` `points`（2〜5） |
 | `text-visual` | 説明と図を左右に並べる | `title` `lead` `points`（1〜4） `visual` |
@@ -29,7 +29,9 @@
 | `steps` | 手順、時系列 | `title` `lead` `steps`（3〜5） |
 | `metrics` | 数値を大きく見せる | `title` `lead` `metrics`（1〜4） |
 | `table` | 表 | `title` `lead` `table` |
-| `closing` | まとめと次の行動 | `title` `points`（1〜4） `next_actions` |
+| `closing` | まとめと次の行動 | `title` `lead` `points`（1〜4） `next_actions`（1〜3） |
+
+全テンプレートの見本は `examples/decks/template-gallery`（`text-visual` は `inventory-renewal`）にある。
 
 選び方の目安
 
@@ -83,7 +85,12 @@ slots:
 `use_when` と `avoid_when` は、`layout-designer` がテンプレートを選ぶときに読む。`max_chars` は全角を 1、半角を 0.5 と数える。`title` と `lead` は、それぞれ 1 行に収まる長さを上限にする。
 
 
-テンプレートごとに `samples/min.yaml`（文字数も項目数も最少の例）と `samples/max.yaml`（上限の例）を置く。`template-check <template-id>` は、定義の検証と、この 2 つの描画とはみ出し検査を行う。
+`template-check <template-id>` は、定義から次の 2 種類の例を自動で作り、`options` の全組み合わせで描画して検査する。例を手で書く必要はない。
+
+- 最少: 必須のスロットだけを、最少の項目数と短い文字で埋める
+- 上限: すべてのスロットを、最大の項目数と上限の文字数で埋める
+
+検査するのは、はみ出しと、`visual` の枠が `width` `height` で宣言した大きさで描画されること。
 
 ## スロットの型
 
@@ -94,7 +101,7 @@ slots:
 | `group` | `fields` で定めた項目を持つ 1 つの要素（`compare` の `left` など） |
 | `visual` | `{ ref: <visual-id> }` |
 | `icon` | Lucide のアイコン名 |
-| `table` | `{ columns: [...], rows: [[...], ...] }`。上限は `max_columns` `max_rows` `max_cell_chars` で定める |
+| `table` | `{ columns: [...], rows: [[...], ...] }`。上限は `max_columns` `max_rows` `max_cell_chars` で定める。空のセルは `""` と書く |
 
 `fields` の中にも、同じ型のスロットを書ける（`compare` の `left` に見出しと項目の配列を入れるなど）。
 

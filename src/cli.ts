@@ -3,16 +3,18 @@ import { deckDir, loadDeck } from "./deck.ts";
 import { searchIcons } from "./icons.ts";
 import { displayPath, formatIssue, type Issue } from "./issues.ts";
 import { deckStatus, formatStatus } from "./status.ts";
+import { checkTemplate } from "./template-check.ts";
 import { validateDeck } from "./validate.ts";
 
 const USAGE = `使い方: npm run slide -- <コマンド>
 
   validate <deck>        YAML / SVG を検証する
-  build <deck>           HTML を生成する
-  check <deck>           HTML を生成し、はみ出しを検査してスクリーンショットを撮る
+  build <deck> [--drafts]  HTML を生成する（--drafts で全ドラフトを並べる）
+  check <deck> [--drafts]  HTML を生成し、はみ出しを検査してスクリーンショットを撮る
   pdf <deck>             検査を通ったら PDF を生成する
   status <deck>          各ページの進み具合を表示する
   icons <英語の検索語>    アイコンを探す
+  template-check <template>  テンプレート単体を、最少と上限の内容で検査する
 
 <deck> は decks/ の中のデッキ ID、またはディレクトリのパス`;
 
@@ -33,7 +35,9 @@ function finish(issues: Issue[], outputs: string[] | undefined): number {
   return code;
 }
 
-async function main([command, ...args]: string[]): Promise<number> {
+async function main([command, ...rest]: string[]): Promise<number> {
+  const drafts = rest.includes("--drafts");
+  const args = rest.filter((arg) => arg !== "--drafts");
   const [target] = args;
   if (!command || !target) {
     console.error(USAGE);
@@ -43,11 +47,11 @@ async function main([command, ...args]: string[]): Promise<number> {
     case "validate":
       return printIssues(validateDeck(deckDir(target)));
     case "build": {
-      const { issues, output } = buildDeck(deckDir(target));
+      const { issues, output } = buildDeck(deckDir(target), { drafts });
       return finish(issues, output && [output.html]);
     }
     case "check": {
-      const { issues, output } = await checkDeck(deckDir(target));
+      const { issues, output } = await checkDeck(deckDir(target), { drafts });
       return finish(issues, output && [output.html, output.screenshots]);
     }
     case "pdf": {
@@ -59,6 +63,10 @@ async function main([command, ...args]: string[]): Promise<number> {
       if (issues.length > 0) printIssues(issues);
       if (deck) console.log(formatStatus(deck, deckStatus(deck)));
       return deck && issues.length === 0 ? 0 : 1;
+    }
+    case "template-check": {
+      const { issues, output } = await checkTemplate(target);
+      return finish(issues, output && [output.html, output.screenshots]);
     }
     case "icons": {
       const found = searchIcons(args);

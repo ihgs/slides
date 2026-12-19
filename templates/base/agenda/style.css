@@ -1,0 +1,10 @@
+.t-agenda .items { display: flex; flex-direction: column; }
+.t-agenda li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-4);
+  padding: var(--sp-3) 0;
+  border-top: 1px solid var(--c-border);
+}
+.t-agenda li:last-child { border-bottom: 1px solid var(--c-border); }
+.t-agenda .number { width: 1.5em; font-weight: 700; color: var(--c-primary); }

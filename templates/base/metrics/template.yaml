@@ -1,0 +1,27 @@
+version: 1
+id: metrics
+name: 数値
+use_when: 1〜4 個の数値そのものが伝えたいことである
+avoid_when: 数値を項目ごとに見比べる。その場合は table を使う
+roles: [content]
+slots:
+  title:
+    type: text
+    required: true
+    max_chars: 34
+    default_from: title
+  lead:
+    type: text
+    required: false
+    max_chars: 52
+    default_from: message
+  metrics:
+    type: items
+    required: true
+    min_items: 1
+    max_items: 4
+    fields:
+      value: { type: text, required: true, max_chars: 3 }
+      unit: { type: text, required: false, max_chars: 3 }
+      label: { type: text, required: true, max_chars: 18 }
+      note: { type: text, required: false, max_chars: 40 }

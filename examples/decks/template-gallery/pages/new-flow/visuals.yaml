@@ -1,0 +1,29 @@
+version: 1
+page: new-flow
+status: approved
+decision: 流れは図のほうが早く伝わる
+visuals:
+- id: flow
+  kind: diagram
+  purpose: 資料が書かれてから見つかるまでが、ひとつながりであることを示す
+  description: '左から右へ、書く、共通の場所、自動で整理、見つかる、の 4 つを矢印でつなぐ。
+
+    自動で行う「自動で整理」だけを塗りつぶして目立たせる。
+
+    '
+  labels:
+  - 書く
+  - ひな形を使う
+  - 保存する
+  - 共通の場所に置く
+  - 自動で整理
+  - 分類と更新日を管理
+  - 見つかる
+  - 検索ですぐ届く
+  icons:
+  - file-pen-line
+  - folder-open
+  - sparkles
+  - search
+  aspect: landscape
+  alt: 資料を書いて共通の場所に保存すると、自動で整理され、検索で見つかるようになる流れ図

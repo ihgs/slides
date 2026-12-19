@@ -1,0 +1,33 @@
+.t-steps .steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: var(--sp-4);
+  align-content: safe center;
+}
+.t-steps li { position: relative; }
+.t-steps .number {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--sp-3);
+  font-weight: 700;
+  color: var(--c-on-primary);
+  background: var(--c-primary);
+  border-radius: 50%;
+}
+.t-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: 60px;
+  right: calc(var(--sp-4) * -1 + 12px);
+  height: 2px;
+  background: var(--c-border);
+}
+.t-steps .label { font-size: var(--fs-small); color: var(--c-muted); }
+.t-steps h2 { font-size: var(--fs-body); line-height: 1.4; }
+.t-steps .text { margin-top: var(--sp-2); font-size: var(--fs-small); }
+/* 幅の狭い列では、文節で改行すると行の長さが不ぞろいになる */
+.t-steps .text { word-break: normal; }

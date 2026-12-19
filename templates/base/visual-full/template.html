@@ -1,0 +1,5 @@
+{% include "common/header.html" %}
+<div class="body" data-fit>
+  <div class="figure">{{ slots.visual }}</div>
+  {% if slots.caption %}<p class="caption">{{ slots.caption }}</p>{% endif %}
+</div>

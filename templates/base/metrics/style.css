@@ -1,0 +1,15 @@
+.t-metrics .metrics {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-content: safe center;
+}
+.t-metrics li { padding-top: var(--sp-4); border-top: 2px solid var(--c-border); }
+.t-metrics .figure { white-space: nowrap; line-height: 1.5; color: var(--c-primary); font-weight: 700; }
+.t-metrics .value { font-size: calc(var(--fs-display) * 1.1); }
+.t-metrics .unit { margin-left: var(--sp-1); font-size: var(--fs-body); }
+.t-metrics .label { font-weight: 700; }
+.t-metrics .note { margin-top: var(--sp-2); font-size: var(--fs-small); color: var(--c-muted); }
+/* 幅の狭い列では、文節で改行すると行の長さが不ぞろいになる */
+.t-metrics .note { word-break: normal; }

@@ -1,0 +1,10 @@
+{% include "common/header.html" %}
+<ul class="cards" data-fit>
+  {% for card in slots.cards %}
+  <li>
+    {{ card.icon }}
+    <h2>{{ card.heading }}</h2>
+    <p>{{ card.text }}</p>
+  </li>
+  {% endfor %}
+</ul>

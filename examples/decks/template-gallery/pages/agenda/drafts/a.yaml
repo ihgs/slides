@@ -1,0 +1,10 @@
+version: 1
+page: agenda
+concept: 番号付きの目次
+template: agenda
+slots:
+  items:
+  - text: 現状：探しものに時間を取られている
+  - text: 提案：置き場所と書き方をそろえる
+  - text: 進め方：3 か月で全部署に広げる
+  - text: まとめと次のアクション

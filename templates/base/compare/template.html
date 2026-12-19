@@ -1,0 +1,9 @@
+{% include "common/header.html" %}
+<div class="sides emphasis-{{ options.emphasis }}" data-fit>
+  {% for side in [slots.left, slots.right] %}
+  <div class="side">
+    <h2>{{ side.heading }}</h2>
+    <ul>{% for point in side.points %}<li>{{ point.text }}</li>{% endfor %}</ul>
+  </div>
+  {% endfor %}
+</div>

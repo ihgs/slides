@@ -1,0 +1,6 @@
+version: 1
+page: section-current
+concept: 章番号付きの区切り
+template: section
+slots:
+  number: '1'

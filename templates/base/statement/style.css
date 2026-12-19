@@ -1,0 +1,4 @@
+.t-statement { grid-template-rows: minmax(0, 1fr); padding: var(--sp-6) calc(var(--slide-pad) * 1.6); }
+.t-statement .main { display: flex; flex-direction: column; justify-content: safe center; }
+.t-statement .title { font-size: var(--fs-display); line-height: 1.4; text-wrap: balance; color: var(--c-primary); }
+.t-statement .body { margin-top: var(--sp-5); font-size: var(--fs-body); line-height: 1.7; }

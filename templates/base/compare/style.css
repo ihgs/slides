@@ -1,0 +1,26 @@
+.t-compare .sides { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-5); align-content: safe center; }
+.t-compare .side {
+  padding: var(--sp-4);
+  background: var(--c-surface);
+  border: 2px solid var(--c-border);
+  border-radius: var(--radius);
+}
+.t-compare h2 { margin-bottom: var(--sp-3); font-size: var(--fs-body); }
+.t-compare ul { display: flex; flex-direction: column; gap: var(--sp-3); }
+.t-compare li { position: relative; padding-left: 28px; }
+.t-compare li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 10px;
+  height: 10px;
+  background: var(--c-muted);
+  border-radius: 2px;
+}
+.t-compare .emphasis-left .side:first-child,
+.t-compare .emphasis-right .side:last-child { background: var(--c-bg); border-color: var(--c-primary); }
+.t-compare .emphasis-left .side:first-child h2,
+.t-compare .emphasis-right .side:last-child h2 { color: var(--c-primary); }
+.t-compare .emphasis-left .side:first-child li::before,
+.t-compare .emphasis-right .side:last-child li::before { background: var(--c-primary); }

@@ -1,0 +1,6 @@
+.t-table table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: var(--fs-small); line-height: 1.4; }
+.t-table th, .t-table td { padding: 6px 12px; text-align: left; border-bottom: 1px solid var(--c-border); word-break: auto-phrase; }
+.t-table tr { height: 52px; }
+.t-table th { background: var(--c-surface); border-bottom: 2px solid var(--c-primary); }
+.t-table td:first-child { font-weight: 700; }
+.t-table .align-right :is(th, td):not(:first-child) { text-align: right; }
