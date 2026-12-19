@@ -1,4 +1,4 @@
-import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, onTestFinished, test } from "vitest";
@@ -6,6 +6,7 @@ import { buildDeck, checkDeck } from "../src/build.ts";
 import { loadLibrary } from "../src/library.ts";
 import { ROOT } from "../src/paths.ts";
 import { checkTemplate } from "../src/template-check.ts";
+import { checkTheme, checkThemeFile } from "../src/theme-check.ts";
 import { validateDeck } from "../src/validate.ts";
 import { copyDeck, SAMPLE } from "./helpers.ts";
 
@@ -100,5 +101,50 @@ describe("ドラフトの比較", () => {
     expect(readdirSync(join(deck.dir, "build/screenshots-drafts"))).toEqual([
       "cover-a.png", "current-issue-a.png", "current-issue-b.png", "solution-a.png",
     ]);
+  }, TIMEOUT);
+});
+
+describe("theme-check", () => {
+  const THEME = join(ROOT, "themes/base/default/theme.css");
+  const themeIn = (replace: (css: string) => string) => {
+    const dir = mkdtempSync(join(tmpdir(), "slide-theme-"));
+    onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
+    const file = join(dir, "theme.css");
+    writeFileSync(file, replace(readFileSync(THEME, "utf8")));
+    return checkThemeFile(file);
+  };
+
+  test("標準のテーマは通る", async () => {
+    expect(checkThemeFile(THEME)).toEqual([]);
+    expect((await checkTheme("default")).issues).toEqual([]);
+  }, TIMEOUT);
+
+  test("変数の不足、読めない色、薄すぎる文字色、小さな文字、同梱でないフォントを見つける", () => {
+    expect(themeIn((css) => css.replace(/ *--c-border:.*\n/, ""))).toMatchObject([{ path: "--c-border" }]);
+    expect(themeIn((css) => css.replace("--c-muted: #5b6b7c", "--c-muted: gray"))).toMatchObject([{ message: expect.stringMatching(/#rrggbb/) }]);
+    expect(themeIn((css) => css.replace("--c-muted: #5b6b7c", "--c-muted: #aaaaaa")).map((i) => i.message)).toEqual([
+      expect.stringMatching(/--c-muted.*--c-bg.*2\.\d:1/),
+      expect.stringMatching(/--c-muted.*--c-surface/),
+    ]);
+    expect(themeIn((css) => css.replace("--fs-small: 20px", "--fs-small: 18px"))).toMatchObject([{ path: "--fs-small" }]);
+    expect(themeIn((css) => css.replace('--font-body: "Noto Sans JP"', '--font-body: "Meiryo"'))).toMatchObject([{ message: expect.stringMatching(/同梱されていません/) }]);
+  });
+
+  test("文字サイズを大きくしすぎてどれかのテンプレートがはみ出すと、エラーにする", async () => {
+    const root = mkdtempSync(join(tmpdir(), "slide-lib-"));
+    onTestFinished(() => {
+      rmSync(root, { recursive: true, force: true });
+      rmSync(join(ROOT, "build/themes/big"), { recursive: true, force: true });
+    });
+    mkdirSync(join(root, "themes/custom/big"), { recursive: true });
+    cpSync(join(ROOT, "templates"), join(root, "templates"), { recursive: true });
+    cpSync(join(ROOT, "themes/base"), join(root, "themes/base"), { recursive: true });
+    writeFileSync(
+      join(root, "themes/custom/big/theme.css"),
+      readFileSync(THEME, "utf8").replace("--fs-body: 24px", "--fs-body: 40px").replace("--fs-small: 20px", "--fs-small: 36px"),
+    );
+    const { issues } = await checkTheme("big", loadLibrary(root));
+    expect(issues.length).toBeGreaterThan(0);
+    expect(issues[0]).toMatchObject({ level: "error", message: expect.stringMatching(/はみ出/) });
   }, TIMEOUT);
 });

@@ -21,6 +21,7 @@ const FILLER =
 export async function checkTemplate(
   id: string,
   library: Library = loadLibrary(),
+  { theme = "default", outDir = join(ROOT, "build/templates", id) }: { theme?: string; outDir?: string } = {},
 ): Promise<{ issues: Issue[]; output?: { html: string; screenshots: string } }> {
   const entry = library.templates.get(id);
   if (!entry) {
@@ -30,8 +31,8 @@ export async function checkTemplate(
     return { issues };
   }
   const file = join(entry.dir, "template.yaml");
-  const deck = sampleDeck(entry.data, file);
-  const dir = join(ROOT, "build/templates", id);
+  const dir = outDir;
+  const deck = sampleDeck(entry.data, file, theme, dir);
   const html = join(dir, "index.html");
   const screenshots = join(dir, "screenshots");
   mkdirSync(dir, { recursive: true });
@@ -44,7 +45,7 @@ export async function checkTemplate(
   return { issues, output: { html, screenshots } };
 }
 
-function sampleDeck(template: Template, file: string): Deck {
+function sampleDeck(template: Template, file: string, theme: string, root: string): Deck {
   const yaml = <T>(data: T): YamlFile<T> => ({ file, data, issue: (level, _path, message) => ({ level, file, message }) });
   const combinations = Object.entries(template.options ?? {}).reduce<Record<string, string>[]>(
     (all, [name, { values }]) => all.flatMap((base) => values.map((value) => ({ ...base, [name]: value }))),
@@ -63,7 +64,7 @@ function sampleDeck(template: Template, file: string): Deck {
         slots: sampleFields(template.slots, size, visuals),
       };
       return {
-        dir: join(ROOT, "build/templates", template.id, "pages", id),
+        dir: join(root, "pages", id),
         outline: { id, role: template.roles[0]!, title: "題", message: "文", summary: "文", selected_draft: "a" },
         visualsFile: file,
         visuals: yaml({ version: 1 as const, page: id, status: "approved" as const, decision: "検査用", visuals }),
@@ -73,7 +74,7 @@ function sampleDeck(template: Template, file: string): Deck {
     }),
   );
   return {
-    dir: join(ROOT, "build/templates", template.id),
+    dir: root,
     outline: yaml({
       version: 1 as const,
       id: template.id,
@@ -81,7 +82,7 @@ function sampleDeck(template: Template, file: string): Deck {
       summary: "検査用",
       audience: "検査用",
       goal: "検査用",
-      theme: "default",
+      theme,
       status: "approved" as const,
       pages: pages.map((p) => p.outline),
     }),

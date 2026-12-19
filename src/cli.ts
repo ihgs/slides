@@ -7,6 +7,7 @@ import { searchIcons } from "./icons.ts";
 import { displayPath, formatIssue, type Issue } from "./issues.ts";
 import { deckStatus, formatStatus } from "./status.ts";
 import { checkTemplate } from "./template-check.ts";
+import { checkTheme } from "./theme-check.ts";
 import { validateDeck } from "./validate.ts";
 
 const USAGE = `使い方: npm run slide -- <コマンド>
@@ -20,6 +21,7 @@ const USAGE = `使い方: npm run slide -- <コマンド>
   status [deck]          各ページの進み具合を表示する（省略するとデッキの一覧）
   icons <英語の検索語>    アイコンを探す（a,b,c でまとめて検索）
   template-check <template>  テンプレート単体を、最少と上限の内容で検査する
+  theme-check <theme>    テーマの色と文字サイズを検査し、見本のデッキを描画してはみ出しを調べる
 
 <deck> は decks/ の中のデッキ ID、またはディレクトリのパス`;
 
@@ -76,6 +78,10 @@ async function main([command, ...rest]: string[]): Promise<number> {
       if (issues.length > 0) printIssues(issues);
       if (deck) console.log(formatStatus(deck, deckStatus(deck)));
       return deck && issues.length === 0 ? 0 : 1;
+    }
+    case "theme-check": {
+      const { issues, output } = await checkTheme(target);
+      return finish(issues, output && [output.html]);
     }
     case "template-check": {
       const { issues, output } = await checkTemplate(target);

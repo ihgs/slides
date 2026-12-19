@@ -4,7 +4,7 @@ import { dirname, join, sep } from "node:path";
 import { checkLayout, type Finding } from "./check.ts";
 import { loadDeck, type Deck } from "./deck.ts";
 import type { Issue } from "./issues.ts";
-import { loadLibrary } from "./library.ts";
+import { loadLibrary, type Library } from "./library.ts";
 import { ROOT } from "./paths.ts";
 import { htmlToPdf } from "./pdf.ts";
 import { renderDeck, renderDrafts, type RenderedDeck } from "./render.ts";
@@ -40,10 +40,11 @@ export interface BuildOptions {
   drafts?: boolean;
   /** このページだけを、build/pages/<page>/ に出力する。ほかのページのエラーは無視する */
   page?: string;
+  /** 既定（このリポジトリのテンプレートとテーマ）以外を使うとき */
+  library?: Library;
 }
 
-export function buildDeck(dir: string, { drafts = false, page }: BuildOptions = {}): BuildResult {
-  const library = loadLibrary();
+export function buildDeck(dir: string, { drafts = false, page, library = loadLibrary() }: BuildOptions = {}): BuildResult {
   let issues = validateDeck(dir, library);
   const { deck } = loadDeck(dir);
   if (deck && page !== undefined) {
