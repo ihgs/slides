@@ -8,12 +8,12 @@ slots:
   title:
     type: text
     required: true
-    max_chars: 40
+    max_chars: 34
     default_from: title
   lead:
     type: text
     required: false
-    max_chars: 70
+    max_chars: 52
     default_from: message
   points:
     type: items
@@ -22,4 +22,4 @@ slots:
     max_items: 5
     fields:
       text: { type: text, required: true, max_chars: 45 }
-      detail: { type: text, required: false, max_chars: 60 }
+      detail: { type: text, required: false, max_chars: 55 }

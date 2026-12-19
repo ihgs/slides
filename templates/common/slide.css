@@ -1,0 +1,82 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #d5dae0;
+  font-family: var(--font-body), sans-serif;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--c-text);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.slide {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  margin: var(--sp-4) auto;
+  padding: var(--slide-pad);
+  overflow: hidden;
+  background: var(--c-bg);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  row-gap: var(--sp-5);
+}
+
+@page { size: 1280px 720px; margin: 0; }
+@media print {
+  body { background: none; }
+  .slide { margin: 0; break-inside: avoid; }
+  .slide + .slide { break-before: page; }
+}
+
+.title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: var(--fs-title);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.lead {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-lead);
+  color: var(--c-muted);
+}
+.title, .lead, li, p { word-break: auto-phrase; overflow-wrap: anywhere; }
+
+ul, ol { list-style: none; }
+strong { font-weight: 700; color: var(--c-primary); }
+code {
+  padding: 0 0.3em;
+  font-family: var(--font-mono), monospace;
+  background: var(--c-surface);
+  border-radius: var(--sp-1);
+}
+
+.visual { width: 100%; height: 100%; }
+.visual > svg, .visual > img { display: block; width: 100%; height: 100%; }
+.visual > img { object-fit: contain; }
+.visual-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  overflow: hidden;
+  font-size: var(--fs-caption);
+  color: var(--c-muted);
+  background: var(--c-surface);
+  border: 2px dashed var(--c-border);
+  border-radius: var(--radius);
+}
+.visual-placeholder b { font-size: var(--fs-lead); color: var(--c-text); }
+.visual-placeholder p { white-space: pre-line; }
+
+.page-number {
+  position: absolute;
+  right: var(--slide-pad);
+  bottom: var(--sp-3);
+  font-size: var(--fs-caption);
+  color: var(--c-muted);
+}
+
+.slide-pending { align-content: center; grid-template-rows: auto auto; background: var(--c-surface); }

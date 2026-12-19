@@ -94,6 +94,7 @@ slide-generator/
 │   ├── cli.ts
 │   └── ...                   # validate / build / check / pdf / status / icons
 ├── templates/
+│   ├── common/               # 共通の部品とスタイル
 │   ├── base/<template-id>/
 │   │   ├── template.yaml     # 用途、スロット、文字数の上限
 │   │   ├── template.html
@@ -122,9 +123,11 @@ decks/<deck-id>/
 │   │   └── b.yaml
 │   └── svg/<visual-id>.svg
 ├── assets/                   # ユーザーが用意した写真、ロゴ
-└── build/                    # 生成物。git の管理対象外
+└── build/                    # 生成物。git の管理対象外。フォルダごと渡せば他の環境でも開ける
     ├── index.html
     ├── drafts.html           # 全ドラフトの比較表示
+    ├── fonts/ assets/        # フォントと画像の複製
+    ├── report.json           # 検査と PDF 化の記録。status が使う
     ├── screenshots/
     └── <deck-id>.pdf
 ```

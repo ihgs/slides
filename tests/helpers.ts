@@ -11,7 +11,7 @@ export function copyDeck() {
   const root = mkdtempSync(join(tmpdir(), "slide-deck-"));
   onTestFinished(() => rmSync(root, { recursive: true, force: true }));
   const dir = join(root, "inventory-renewal");
-  cpSync(SAMPLE, dir, { recursive: true });
+  cpSync(SAMPLE, dir, { recursive: true, filter: (path) => path !== join(SAMPLE, "build") });
   return {
     dir,
     /** ファイル内の文字列を 1 か所置き換える */

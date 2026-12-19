@@ -59,12 +59,12 @@ slots:
   title:
     type: text
     required: true
-    max_chars: 40
+    max_chars: 34
     default_from: title       # outline.yaml のページの title
   lead:
     type: text
     required: false
-    max_chars: 70
+    max_chars: 52
     default_from: message     # outline.yaml のページの message
   points:
     type: items
@@ -72,7 +72,7 @@ slots:
     min_items: 1
     max_items: 4
     fields:
-      text: { type: text, required: true, max_chars: 45 }
+      text: { type: text, required: true, max_chars: 36 }
   visual:
     type: visual
     required: true
@@ -80,7 +80,7 @@ slots:
     height: 460
 ```
 
-`use_when` と `avoid_when` は、`layout-designer` がテンプレートを選ぶときに読む。`max_chars` は全角を 1、半角を 0.5 と数える。上の値は仮のもので、実装時に実際の描画で決める。
+`use_when` と `avoid_when` は、`layout-designer` がテンプレートを選ぶときに読む。`max_chars` は全角を 1、半角を 0.5 と数える。`title` と `lead` は、それぞれ 1 行に収まる長さを上限にする。
 
 
 テンプレートごとに `samples/min.yaml`（文字数も項目数も最少の例）と `samples/max.yaml`（上限の例）を置く。`template-check <template-id>` は、定義の検証と、この 2 つの描画とはみ出し検査を行う。
@@ -102,13 +102,15 @@ slots:
 
 ## template.html
 
-- Nunjucks で書き、1 枚分の `<section class="slide">` だけを出力する。ページ番号などの共通部分はビルド側で付ける。
-- 自動エスケープを有効にする。本文の書式と SVG の埋め込みは、専用のフィルターを通す。
+- Nunjucks で書き、スライド 1 枚の中身だけを出力する。外側の `<section class="slide t-<template-id>">` とページ番号はビルド側で付ける。
+- `slots.<名前>` と `options.<名前>` を参照できる。スロットの値は、ビルド側で型に応じた HTML（書式付きの文字、埋め込み SVG、アイコン）に変換済みなので、`{{ slots.title }}` と書くだけでよい。
+- タイトルとリード文は、共通の部品 `{% include "common/header.html" %}` を使う。
+- 高さに限りがある領域には `data-fit` 属性を付ける。`check` は、この領域から中身がはみ出していないかを調べる。
 - 判断や計算を書かない。条件分岐は、任意のスロットの有無と `options` の切り替えに限る。
 
 ## style.css
 
-- セレクターは `.t-<template-id>` の下に限定する。
+- セレクターは `.t-<template-id>` の下に限定する。全テンプレート共通のスタイルは `templates/common/slide.css` に書く。
 - 色、文字サイズ、余白は必ずテーマの変数を使う。
 
 ## テーマ
@@ -119,10 +121,10 @@ slots:
 |---|---|
 | 色 | `--c-bg` `--c-surface` `--c-text` `--c-muted` `--c-border` `--c-primary` `--c-on-primary` `--c-accent` `--c-positive` `--c-negative` |
 | フォント | `--font-body` `--font-heading` `--font-mono` |
-| 文字サイズ | `--fs-display` `--fs-title` `--fs-lead` `--fs-body` `--fs-caption` |
+| 文字サイズ | `--fs-display` `--fs-title` `--fs-lead` `--fs-body` `--fs-small` `--fs-caption` |
 | 余白、形 | `--sp-1`〜`--sp-6` `--slide-pad` `--radius` |
 
-- 本文は 20px 以上、注記は 14px 以上。
+- 本文は 20px 以上（`--fs-small` が下限）、注記は 14px 以上。
 - 文字と背景のコントラスト比は 4.5:1 以上。
 - 日本語フォントは Noto Sans JP の Regular と Bold を `themes/fonts/` に同梱し、どの環境でも同じ見た目にする。使う太さは 400 と 700 だけ。
 - フォントを追加するときは可変フォントを使わない（理由は `themes/fonts/README.md`）。

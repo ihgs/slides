@@ -1,0 +1,9 @@
+{% include "common/header.html" %}
+<ul class="points" data-fit>
+  {% for point in slots.points %}
+  <li>
+    <p class="text">{{ point.text }}</p>
+    {% if point.detail %}<p class="detail">{{ point.detail }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>

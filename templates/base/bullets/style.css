@@ -1,0 +1,9 @@
+.t-bullets .points { display: flex; flex-direction: column; }
+.t-bullets li {
+  flex: 0 1 auto;
+  padding: calc(var(--sp-3) * 0.8) 0;
+  border-top: 1px solid var(--c-border);
+}
+.t-bullets li:last-child { border-bottom: 1px solid var(--c-border); }
+.t-bullets .text { font-size: var(--fs-body); }
+.t-bullets .detail { font-size: var(--fs-small); color: var(--c-muted); }

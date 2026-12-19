@@ -1,0 +1,3 @@
+/* ビルド時に、フォントと一緒に build/fonts/ へ複製する。 */
+@font-face { font-family: "Noto Sans JP"; font-weight: 400; src: url("NotoSansJP-Regular.ttf"); }
+@font-face { font-family: "Noto Sans JP"; font-weight: 700; src: url("NotoSansJP-Bold.ttf"); }

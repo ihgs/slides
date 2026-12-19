@@ -1,0 +1,7 @@
+{% include "common/header.html" %}
+<div class="body side-{{ options.visual_side }}" data-fit>
+  <ul class="points">
+    {% for point in slots.points %}<li>{{ point.text }}</li>{% endfor %}
+  </ul>
+  <div class="figure">{{ slots.visual }}</div>
+</div>

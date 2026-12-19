@@ -1,12 +1,16 @@
+import { buildDeck, checkDeck, exportPdf } from "./build.ts";
 import { deckDir, loadDeck } from "./deck.ts";
 import { searchIcons } from "./icons.ts";
-import { formatIssue, type Issue } from "./issues.ts";
+import { displayPath, formatIssue, type Issue } from "./issues.ts";
 import { deckStatus, formatStatus } from "./status.ts";
 import { validateDeck } from "./validate.ts";
 
 const USAGE = `使い方: npm run slide -- <コマンド>
 
   validate <deck>        YAML / SVG を検証する
+  build <deck>           HTML を生成する
+  check <deck>           HTML を生成し、はみ出しを検査してスクリーンショットを撮る
+  pdf <deck>             検査を通ったら PDF を生成する
   status <deck>          各ページの進み具合を表示する
   icons <英語の検索語>    アイコンを探す
 
@@ -22,7 +26,14 @@ function printIssues(issues: Issue[]): number {
   return errors.length > 0 ? 1 : 0;
 }
 
-function main([command, ...args]: string[]): number {
+function finish(issues: Issue[], outputs: string[] | undefined): number {
+  const code = printIssues(issues);
+  for (const path of outputs ?? []) console.log(`出力: ${displayPath(path)}`);
+  if (!outputs) console.log("エラーがあるため、出力しませんでした。");
+  return code;
+}
+
+async function main([command, ...args]: string[]): Promise<number> {
   const [target] = args;
   if (!command || !target) {
     console.error(USAGE);
@@ -31,6 +42,18 @@ function main([command, ...args]: string[]): number {
   switch (command) {
     case "validate":
       return printIssues(validateDeck(deckDir(target)));
+    case "build": {
+      const { issues, output } = buildDeck(deckDir(target));
+      return finish(issues, output && [output.html]);
+    }
+    case "check": {
+      const { issues, output } = await checkDeck(deckDir(target));
+      return finish(issues, output && [output.html, output.screenshots]);
+    }
+    case "pdf": {
+      const { issues, pdf } = await exportPdf(deckDir(target));
+      return finish(issues, pdf ? [pdf] : undefined);
+    }
     case "status": {
       const { deck, issues } = loadDeck(deckDir(target));
       if (issues.length > 0) printIssues(issues);
@@ -50,4 +73,4 @@ function main([command, ...args]: string[]): number {
   }
 }
 
-process.exitCode = main(process.argv.slice(2));
+process.exitCode = await main(process.argv.slice(2));

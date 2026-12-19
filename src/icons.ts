@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT } from "./paths.ts";
+import { parseXml, type XmlElement } from "./xml.ts";
 
 const LUCIDE = join(ROOT, "node_modules/lucide-static");
 
@@ -19,4 +20,9 @@ export function searchIcons(words: string[]): { name: string; tags: string[] }[]
     .filter(([name, tags]) => iconExists(name) && query.every((w) => name.includes(w) || tags.some((t) => t.includes(w))))
     .map(([name, tags]) => ({ name, tags }))
     .sort((a, b) => score(b.name) - score(a.name) || a.name.localeCompare(b.name));
+}
+
+/** アイコンを <svg> 要素として読む。 */
+export function readIcon(name: string): XmlElement {
+  return parseXml(readFileSync(join(LUCIDE, "icons", `${name}.svg`), "utf8"));
 }

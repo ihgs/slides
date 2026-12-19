@@ -54,5 +54,7 @@ slots:
   points: { type: items, required: true, min_items: 5, max_items: 2, fields: { text: { type: text, required: true, max_chars: 9 } } }
 `,
   );
+  writeFileSync(join(dir, "template.html"), "");
+  writeFileSync(join(dir, "style.css"), "");
   expect(loadLibrary(root).issues.map((i) => i.path)).toEqual(["options.side.default", "slots.points.min_items"]);
 });

@@ -17,9 +17,14 @@ export function formatPath(path: readonly PropertyKey[]): string {
   );
 }
 
+/** 作業フォルダの中なら相対パス、外なら絶対パスにする。 */
+export function displayPath(file: string): string {
+  const local = relative(process.cwd(), file);
+  return local.startsWith("..") ? file : local;
+}
+
 export function formatIssue(issue: Issue): string {
-  const local = relative(process.cwd(), issue.file);
-  const where = (local.startsWith("..") ? issue.file : local) + (issue.line ? `:${issue.line}` : "");
+  const where = displayPath(issue.file) + (issue.line ? `:${issue.line}` : "");
   const label = issue.level === "error" ? "エラー" : "警告";
   return `${label} ${where}${issue.path ? ` [${issue.path}]` : ""}\n  ${issue.message}`;
 }

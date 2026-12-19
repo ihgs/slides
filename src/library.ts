@@ -28,6 +28,11 @@ export function loadLibrary(root: string = ROOT): Library {
     library.issues.push(...issues);
     if (!value) continue;
     library.issues.push(...checkLimits(value));
+    for (const name of ["template.html", "style.css"]) {
+      if (!existsSync(join(dir, name))) {
+        library.issues.push({ level: "error", file: join(dir, name), message: "ファイルがありません。作成してください。" });
+      }
+    }
     const id = basename(dir);
     if (value.data.id !== id) {
       library.issues.push(value.issue("error", ["id"], `ディレクトリ名と同じ "${id}" にしてください。`));

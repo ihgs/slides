@@ -216,4 +216,10 @@ slots:
 - `open_questions` が残っている
 - 同じ `content` テンプレートが 3 ページ以上続いている
 
-`pdf` は、`selected_draft` が `null` のページや SVG が未作成の図が残っていると、エラーで止まる。
+`build` は、検証でエラーがあると止まる。`check` と `pdf` は、毎回ビルドからやり直す。
+
+`pdf` は、次のどれかが残っていると止まる。
+
+- `selected_draft` が `null` のページ
+- SVG が未作成の図
+- `check` で見つかったはみ出し

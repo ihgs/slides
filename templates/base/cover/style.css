@@ -1,0 +1,11 @@
+.t-cover {
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: var(--sp-6) calc(var(--slide-pad) * 1.6);
+  color: var(--c-on-primary);
+  background: var(--c-primary);
+}
+.t-cover .main { display: flex; flex-direction: column; justify-content: center; }
+.t-cover .title { font-size: var(--fs-display); text-wrap: balance; }
+.t-cover .subtitle { margin-top: var(--sp-4); font-size: var(--fs-body); }
+.t-cover .meta { font-size: var(--fs-lead); }
+.t-cover strong { color: inherit; }

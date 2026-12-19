@@ -12,7 +12,7 @@ function statusOf(deck: ReturnType<typeof copyDeck>) {
 test("工程 5 まで終わっていれば、次は slide-build", () => {
   const status = statusOf(copyDeck());
   expect(status.next).toBe("slide-build");
-  expect(status.steps.every((s) => s.done)).toBe(true);
+  expect(status.steps.filter((s) => !s.done).map((s) => s.skill)).toEqual(["slide-build", "slide-pdf"]);
   expect(status.pages).toEqual([
     { id: "cover", visuals: "not_needed", drafts: ["a"], selected: "a", svg: { done: 0, total: 0 } },
     { id: "current-issue", visuals: "approved", drafts: ["a", "b"], selected: "a", svg: { done: 1, total: 1 } },

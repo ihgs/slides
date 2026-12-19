@@ -1,11 +1,11 @@
-/* 標準テーマ。値は M2 で実際の描画を見て調整する。 */
+/* 標準テーマ */
 :root {
   --c-bg: #ffffff;
   --c-surface: #f3f6fa;
   --c-text: #1c2733;
   --c-muted: #5b6b7c;
   --c-border: #cfd8e3;
-  --c-primary: #1f5fa8;
+  --c-primary: #1d4f91;
   --c-on-primary: #ffffff;
   --c-accent: #b3541e;
   --c-positive: #1b7a4b;
@@ -16,9 +16,10 @@
   --font-mono: "Noto Sans JP";
 
   --fs-display: 52px;
-  --fs-title: 36px;
+  --fs-title: 34px;
   --fs-lead: 22px;
   --fs-body: 24px;
+  --fs-small: 20px;
   --fs-caption: 16px;
 
   --sp-1: 4px;
