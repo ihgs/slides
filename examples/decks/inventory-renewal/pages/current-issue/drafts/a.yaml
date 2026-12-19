@@ -1,0 +1,13 @@
+version: 1
+page: current-issue
+concept: 図を主役にして、分断の様子を直感的に見せる案
+template: text-visual
+options:
+  visual_side: right
+slots:
+  points:
+    - text: 拠点ごとに**別の表**で管理している
+    - text: 照合は**週 1 回**の手作業
+    - text: 差異に気づくのは欠品の後
+  visual:
+    ref: siloed-sites

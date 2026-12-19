@@ -1,0 +1,33 @@
+version: 1
+id: text-visual
+name: テキスト＋図
+use_when: 図で全体像を示しながら、要点を 1〜4 個説明する
+avoid_when: 図に細かい文字が多い。その場合は visual-full を使う
+roles: [content]
+options:
+  visual_side:
+    values: [left, right]
+    default: right
+slots:
+  title:
+    type: text
+    required: true
+    max_chars: 40
+    default_from: title
+  lead:
+    type: text
+    required: false
+    max_chars: 70
+    default_from: message
+  points:
+    type: items
+    required: true
+    min_items: 1
+    max_items: 4
+    fields:
+      text: { type: text, required: true, max_chars: 45 }
+  visual:
+    type: visual
+    required: true
+    width: 600
+    height: 460

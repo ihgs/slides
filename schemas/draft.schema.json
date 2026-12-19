@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "drafts/<draft-id>.yaml",
+  "description": "テンプレートの選択と、スロットに入れる内容。options と slots の中身はテンプレートごとに違うため、template.yaml の定義をもとにスクリプトで検査する",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "page", "concept", "template", "slots"],
+  "properties": {
+    "version": { "$ref": "common.schema.json#/$defs/version" },
+    "page": { "$ref": "common.schema.json#/$defs/id" },
+    "concept": { "$ref": "common.schema.json#/$defs/text" },
+    "template": { "$ref": "common.schema.json#/$defs/id" },
+    "options": { "type": "object", "additionalProperties": { "type": "string" } },
+    "slots": { "type": "object" }
+  }
+}

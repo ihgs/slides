@@ -1,0 +1,15 @@
+version: 1
+page: solution
+status: approved
+decision: 前のページの図と対比させると変化が伝わるため、同じ構図の図を使う
+visuals:
+  - id: unified-data
+    kind: diagram
+    purpose: 全拠点が 1 つの在庫データを使う姿を、前のページと対比して示す
+    description: |
+      左に 3 つの拠点を縦に並べ、右に共通の在庫データを置く。
+      拠点と在庫データを実線の矢印でつなぎ、途中に「自動で反映」の札を付ける。
+    labels: [東京倉庫, 大阪倉庫, 福岡倉庫, 在庫データ, 自動で反映]
+    icons: [warehouse, database]
+    aspect: landscape
+    alt: 3 つの倉庫の在庫が、1 つの在庫データに自動で反映される図

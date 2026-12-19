@@ -89,9 +89,9 @@ slide-generator/
 │   ├── slide-rules.md
 │   ├── skills/slide-*/       # 上記の 9 つ
 │   └── agents/               # 上記の 5 つ
+├── schemas/                  # YAML の JSON Schema
 ├── src/
 │   ├── cli.ts
-│   ├── schema/               # zod スキーマ
 │   └── ...                   # validate / build / check / pdf / status / icons
 ├── templates/
 │   ├── base/<template-id>/
@@ -153,3 +153,6 @@ decks/<deck-id>/
 
 **D7. テンプレートとテーマは `base` と `custom` に分ける。**
 汎用のベースを保ったまま、ユーザー独自のものを後から足せる。形式と検査は共通なので、ビルド側は両者を区別しない。
+
+**D8. YAML の形式は JSON Schema で定める。**
+特定の言語やライブラリに依存せず、エディターの入力補完や他のツールでも同じ定義を使える。

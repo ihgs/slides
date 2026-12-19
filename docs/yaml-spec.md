@@ -1,6 +1,15 @@
 # YAML / SVG 仕様
 
-実装後は、項目の有無と型は `src/schema/` の zod スキーマを正とする。この文書は意味と使い方を説明する。
+項目の有無、型、書式は `schemas/*.schema.json`（JSON Schema 2020-12）を正とし、`validate` はこれを使って検査する。この文書は意味と使い方を説明する。
+
+| ファイル | スキーマ |
+|---|---|
+| `outline.yaml` | `outline.schema.json` |
+| `visuals.yaml` | `visuals.schema.json` |
+| `drafts/*.yaml` | `draft.schema.json` |
+| `template.yaml` | `template.schema.json` |
+
+JSON Schema では表せない規則（ID の参照切れ、テンプレートごとのスロットの内容と文字数、SVG の規則）は、スクリプトで検査する。
 
 ## 共通ルール
 
@@ -99,7 +108,7 @@ pages:
 
 ## pages/\<page-id\>/visuals.yaml
 
-図の要否と、文字によるイメージ案を管理する。
+図の要否と、文字によるイメージ案を管理する。`role` が `content` のページには必ず作る。それ以外のページでは、図を使うときだけ作る。
 
 ```yaml
 version: 1
@@ -171,15 +180,17 @@ slots:
 ## SVG
 
 - `viewBox` は、使用するテンプレートの枠の寸法に合わせる。`width` と `height` は書かない。
-- 色は `var(--c-primary)` などテーマの変数だけを使う。
-- 文字は `<text>` で書き、16px 以上にする。長い文は入れず、本文の側に書く。
+- 使える要素は `svg` `g` `defs` `title` `desc` `path` `rect` `circle` `ellipse` `line` `polyline` `polygon` `text` `tspan` `use` `marker` `clipPath` `linearGradient` `radialGradient` `stop` だけ。
+- 色は `var(--c-primary)` などテーマの変数、`none`、`currentColor`、`url(#id)` だけを使う。
+- 文字は `<text>` で書き、`font-size` を必ず指定して 16 以上にする。長い文は入れず、本文の側に書く。
+- `style` 属性、`font-family` 属性、`on` で始まる属性は使わない。
 - アイコンは次のように参照する。ビルド時に Lucide の SVG に展開する。パスは自分で描かない。
 
 ```xml
 <use href="icon:warehouse" x="40" y="60" width="48" height="48"/>
 ```
 
-- `<script>`、`<style>`、`<foreignObject>`、外部 URL の参照は禁止。
+- `<use>` で参照できるのは、アイコンと同じ SVG 内の `#id` だけ。
 - `id` 属性は、他の図と衝突しないようビルド時に接頭辞を付ける。
 
 1 つの図を寸法の違う枠で使う場合は、縦横比を保って枠内に収める。縦横比が大きく違うときは検証で警告するので、別の図として作り直す。
@@ -192,13 +203,16 @@ slots:
 - 存在しない ID への参照（`relations`、`selected_draft`、`template`、`ref`、`icons`、`theme`）
 - ID とファイル名、ディレクトリ名の不一致
 - 文字数や項目数がテンプレートの上限を超えている
+- ページの `role` が、テンプレートの `roles` に含まれていない
 - SVG の規則違反
 
 `validate` が警告にするもの
 
 - 採用したドラフトの SVG がまだない（ビルドでは仮枠を表示する）
 - `labels` と SVG 内の文字の不一致
-- 図と枠の縦横比の大きな違い
+- 図と枠の縦横比の大きな違い（15% 超）
+- 枠に合わせて縮小した結果、図の文字が 16px 未満になる
+- `outline.yaml` にないページのディレクトリや、`visuals.yaml` にない SVG が残っている
 - `open_questions` が残っている
 - 同じ `content` テンプレートが 3 ページ以上続いている
 

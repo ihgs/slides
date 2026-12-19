@@ -1,0 +1,16 @@
+version: 1
+page: current-issue
+status: approved
+decision: 3 拠点の分断は文章より図のほうが早く伝わるため、図を使う
+visuals:
+  - id: siloed-sites
+    kind: diagram
+    purpose: 拠点間でデータがつながっていないことを一目で示す
+    description: |
+      左に 3 つの拠点を縦に並べ、それぞれに倉庫のアイコンを添える。
+      右に本部を置き、各拠点から点線の矢印を引く。
+      矢印の途中に「週 1 回・手作業」の札を付ける。
+    labels: [東京倉庫, 大阪倉庫, 福岡倉庫, 本部, 週 1 回・手作業]
+    icons: [warehouse, building-2]
+    aspect: landscape
+    alt: 3 つの倉庫の在庫表が、週 1 回の手作業で本部に集約されている図

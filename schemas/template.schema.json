@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "template.yaml",
+  "description": "テンプレートの用途、選択肢、スロット",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "id", "name", "use_when", "roles", "slots"],
+  "properties": {
+    "version": { "$ref": "common.schema.json#/$defs/version" },
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "name": { "$ref": "common.schema.json#/$defs/text" },
+    "use_when": { "$ref": "common.schema.json#/$defs/text" },
+    "avoid_when": { "$ref": "common.schema.json#/$defs/text" },
+    "roles": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/page_role" } },
+    "options": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/key" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["values", "default"],
+        "properties": {
+          "values": { "type": "array", "minItems": 2, "items": { "$ref": "common.schema.json#/$defs/text" } },
+          "default": { "$ref": "common.schema.json#/$defs/text" }
+        }
+      }
+    },
+    "slots": { "$ref": "#/$defs/slots" }
+  },
+  "$defs": {
+    "key": { "description": "snake_case の名前", "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "count": { "type": "integer", "minimum": 1 },
+    "slots": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/key" },
+      "additionalProperties": { "$ref": "#/$defs/slot" }
+    },
+    "slot": {
+      "type": "object",
+      "required": ["type"],
+      "properties": { "type": { "enum": ["text", "items", "group", "visual", "icon", "table"] } },
+      "discriminator": { "propertyName": "type" },
+      "oneOf": [
+        { "$ref": "#/$defs/text_slot" },
+        { "$ref": "#/$defs/items_slot" },
+        { "$ref": "#/$defs/group_slot" },
+        { "$ref": "#/$defs/visual_slot" },
+        { "$ref": "#/$defs/icon_slot" },
+        { "$ref": "#/$defs/table_slot" }
+      ]
+    },
+    "text_slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "required", "max_chars"],
+      "properties": {
+        "type": { "const": "text" },
+        "required": { "type": "boolean" },
+        "max_chars": { "$ref": "#/$defs/count" },
+        "default_from": { "enum": ["title", "message"] }
+      }
+    },
+    "items_slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "required", "min_items", "max_items", "fields"],
+      "properties": {
+        "type": { "const": "items" },
+        "required": { "type": "boolean" },
+        "min_items": { "$ref": "#/$defs/count" },
+        "max_items": { "$ref": "#/$defs/count" },
+        "fields": { "$ref": "#/$defs/slots" }
+      }
+    },
+    "group_slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "required", "fields"],
+      "properties": {
+        "type": { "const": "group" },
+        "required": { "type": "boolean" },
+        "fields": { "$ref": "#/$defs/slots" }
+      }
+    },
+    "visual_slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "required", "width", "height"],
+      "properties": {
+        "type": { "const": "visual" },
+        "required": { "type": "boolean" },
+        "width": { "$ref": "#/$defs/count" },
+        "height": { "$ref": "#/$defs/count" }
+      }
+    },
+    "icon_slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "required"],
+      "properties": { "type": { "const": "icon" }, "required": { "type": "boolean" } }
+    },
+    "table_slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "required", "max_columns", "max_rows", "max_cell_chars"],
+      "properties": {
+        "type": { "const": "table" },
+        "required": { "type": "boolean" },
+        "max_columns": { "$ref": "#/$defs/count" },
+        "max_rows": { "$ref": "#/$defs/count" },
+        "max_cell_chars": { "$ref": "#/$defs/count" }
+      }
+    }
+  }
+}

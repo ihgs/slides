@@ -1,0 +1,11 @@
+version: 1
+page: current-issue
+concept: 図を使わず、課題を 1 つずつ言葉で説明する案
+template: bullets
+slots:
+  points:
+    - text: 拠点ごとに**別の表**で管理している
+      detail: 東京、大阪、福岡で列の並びも品番の書き方も違う
+    - text: 照合は**週 1 回**の手作業
+      detail: 本部の担当者が 3 つの表を突き合わせている
+    - text: 差異に気づくのは欠品の後

@@ -1,0 +1,19 @@
+version: 1
+id: cover
+name: 表紙
+use_when: 資料の最初のページ
+roles: [cover]
+slots:
+  title:
+    type: text
+    required: true
+    max_chars: 40
+    default_from: title
+  subtitle:
+    type: text
+    required: false
+    max_chars: 50
+  meta:
+    type: text
+    required: false
+    max_chars: 50

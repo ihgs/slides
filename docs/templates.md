@@ -94,7 +94,9 @@ slots:
 | `group` | `fields` で定めた項目を持つ 1 つの要素（`compare` の `left` など） |
 | `visual` | `{ ref: <visual-id> }` |
 | `icon` | Lucide のアイコン名 |
-| `table` | `{ columns: [...], rows: [[...], ...] }` |
+| `table` | `{ columns: [...], rows: [[...], ...] }`。上限は `max_columns` `max_rows` `max_cell_chars` で定める |
+
+`fields` の中にも、同じ型のスロットを書ける（`compare` の `left` に見出しと項目の配列を入れるなど）。
 
 `default_from` のあるスロットを表示したくないときは、ドラフトで `null` を指定する（`required: true` のスロットでは不可）。
 

@@ -1,0 +1,27 @@
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { onTestFinished } from "vitest";
+import { ROOT } from "../src/paths.ts";
+
+export const SAMPLE = join(ROOT, "examples/decks/inventory-renewal");
+
+/** サンプルのデッキを一時フォルダに複製する。テストの終わりに消す。 */
+export function copyDeck() {
+  const root = mkdtempSync(join(tmpdir(), "slide-deck-"));
+  onTestFinished(() => rmSync(root, { recursive: true, force: true }));
+  const dir = join(root, "inventory-renewal");
+  cpSync(SAMPLE, dir, { recursive: true });
+  return {
+    dir,
+    /** ファイル内の文字列を 1 か所置き換える */
+    edit(file: string, from: string, to: string) {
+      const path = join(dir, file);
+      const before = readFileSync(path, "utf8");
+      if (!before.includes(from)) throw new Error(`${file} に "${from}" がありません`);
+      writeFileSync(path, before.replace(from, () => to));
+    },
+    write: (file: string, content: string) => writeFileSync(join(dir, file), content),
+    remove: (file: string) => rmSync(join(dir, file), { recursive: true }),
+  };
+}

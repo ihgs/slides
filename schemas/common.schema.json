@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "共通の定義",
+  "$defs": {
+    "version": { "description": "仕様の版", "const": 1 },
+    "id": {
+      "description": "英小文字で始まる kebab-case（例: current-issue）",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "draft_id": {
+      "description": "a、b、c のような英小文字 1 文字",
+      "type": "string",
+      "pattern": "^[a-z]$"
+    },
+    "text": { "description": "空白以外の文字を含む文字列", "type": "string", "pattern": "\\S" },
+    "icon_name": {
+      "description": "Lucide のアイコン名（例: building-2）",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "page_role": { "enum": ["cover", "agenda", "section", "content", "closing"] },
+    "approval": { "description": "ユーザーが承認したら approved", "enum": ["draft", "approved"] }
+  }
+}

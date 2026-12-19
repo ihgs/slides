@@ -1,0 +1,25 @@
+version: 1
+id: bullets
+name: 要点の列挙
+use_when: 2〜5 個の要点を言葉で説明する
+avoid_when: 対比、順序、数値など、要点どうしに決まった関係がある。その場合は関係に合うテンプレートを使う
+roles: [content]
+slots:
+  title:
+    type: text
+    required: true
+    max_chars: 40
+    default_from: title
+  lead:
+    type: text
+    required: false
+    max_chars: 70
+    default_from: message
+  points:
+    type: items
+    required: true
+    min_items: 2
+    max_items: 5
+    fields:
+      text: { type: text, required: true, max_chars: 45 }
+      detail: { type: text, required: false, max_chars: 60 }

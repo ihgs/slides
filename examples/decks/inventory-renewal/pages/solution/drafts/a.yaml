@@ -1,0 +1,11 @@
+version: 1
+page: solution
+concept: 前のページと図の位置をそろえ、変化した点だけを目立たせる案
+template: text-visual
+slots:
+  points:
+    - text: 全拠点が**同じ在庫データ**を使う
+    - text: 入出庫のたびに**自動で照合**する
+    - text: 欠品の前に**差異を通知**する
+  visual:
+    ref: unified-data

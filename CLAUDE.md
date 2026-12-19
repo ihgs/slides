@@ -25,7 +25,7 @@
 ## 技術構成
 
 - Node.js 24 / TypeScript。`.ts` を Node で直接実行し、ビルド工程は持たない（`enum` など型の除去だけで動かない構文は使わない）。
-- `yaml`（読み書き）、`zod`（検証）、`nunjucks`（HTML テンプレート）、`playwright`（表示検査と PDF 化）、`lucide-static`（アイコン）、`vitest`（テスト）
+- `yaml`（読み書き）、`ajv`（JSON Schema による YAML の検証）、`nunjucks`（HTML テンプレート）、`playwright`（表示検査と PDF 化）、`lucide-static`（アイコン）、`vitest`（テスト）
 - 依存を追加するときは、先にユーザーに理由を説明して了承を得る。
 
 ## コマンド
@@ -48,7 +48,7 @@ npm run slide -- template-check <template>  # テンプレート単体の検査
 
 1. **範囲を決める** — `docs/roadmap.md` の現在のマイルストーンから着手する項目を選ぶ。マイルストーンを飛ばさない。
 2. **仕様を先に直す** — YAML、テンプレート、エージェントの分担が変わるなら、先に `docs/` を更新してユーザーの合意を得る。
-3. **スキーマとサンプル** — `src/schema/` と `examples/` を仕様に合わせる。
+3. **スキーマとサンプル** — `schemas/`（JSON Schema）、`src/types.ts`、`examples/` を仕様に合わせる。
 4. **テストと実装** — スクリプトはテストを書いてから実装する。
 5. **目で確認する** — 見た目に関わる変更は `examples/` をビルドし、スクリーンショットを実際に開いて確認する。テストが通っただけでは完了にしない。
 6. **記録する** — `docs/roadmap.md` の進捗を更新する。設計判断を変えたときは `docs/architecture.md` の「設計判断」も直す。
@@ -59,7 +59,7 @@ npm run slide -- template-check <template>  # テンプレート単体の検査
 
 | 変更 | 完了条件 |
 |---|---|
-| スキーマ | 正しい例と誤った例の両方のテストがある。`examples/` が検証を通る。`docs/yaml-spec.md` と一致している |
+| スキーマ | 正しい例と誤った例の両方のテストがある。`examples/` が検証を通る。`src/types.ts` と `docs/yaml-spec.md` に一致している |
 | スクリプト | `npm test` と `npm run typecheck` が通る |
 | テンプレート、テーマ | 文字数が最少の例と上限の例の両方で `check` が通り、スクリーンショットを確認した |
 | スキル、エージェント | `examples/briefs/` の依頼文で実際に動かし、会話の進み方が共通ルールどおりで、出力が `validate` を通り、内容を読んで確認した |

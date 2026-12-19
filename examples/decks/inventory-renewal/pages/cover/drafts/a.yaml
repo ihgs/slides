@@ -1,0 +1,7 @@
+version: 1
+page: cover
+concept: 表題だけを置いた簡潔な表紙
+template: cover
+slots:
+  subtitle: 欠品を減らすための来期計画
+  meta: 経営会議資料　物流企画部

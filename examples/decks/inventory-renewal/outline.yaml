@@ -1,0 +1,41 @@
+version: 1
+id: inventory-renewal
+title: 在庫管理システム刷新のご提案
+summary: 手作業の在庫照合をなくし、欠品を減らすための刷新計画を示す。
+audience: 経営会議の参加者。業務には詳しいが、IT の専門家ではない
+goal: 来期予算での刷新着手を承認してもらう
+duration_min: 15
+tone: 落ち着いた、結論を先に述べる
+theme: default
+status: approved
+open_questions: []
+
+pages:
+  - id: cover
+    role: cover
+    title: 在庫管理システム刷新のご提案
+    message: 来期の刷新着手を提案する
+    summary: 表題、日付、部署名
+    selected_draft: a
+
+  - id: current-issue
+    role: content
+    title: 在庫照合の手作業が欠品の主因になっている
+    message: 欠品は担当者の問題ではなく、仕組みの問題である
+    summary: 3 つの拠点が別々の表で在庫を管理し、照合が週 1 回に限られている現状を示す
+    key_points:
+      - 拠点ごとに別の表で管理している
+      - 照合は週 1 回の手作業
+      - 差異に気づくのは欠品の後
+    relations:
+      - page: solution
+        type: leads_to
+        note: ここで挙げた 3 点に、次のページで 1 対 1 で答える
+    selected_draft: a
+
+  - id: solution
+    role: content
+    title: 在庫データを一元化し、照合を自動にする
+    message: 3 つの課題は、データの一元化でまとめて解決できる
+    summary: 刷新後の仕組みと、課題との対応を示す
+    selected_draft: a

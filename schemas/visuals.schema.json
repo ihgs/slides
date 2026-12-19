@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "visuals.yaml",
+  "description": "ページで使う図の要否とイメージ案",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "page", "status", "decision", "visuals"],
+  "properties": {
+    "version": { "$ref": "common.schema.json#/$defs/version" },
+    "page": { "$ref": "common.schema.json#/$defs/id" },
+    "status": { "$ref": "common.schema.json#/$defs/approval" },
+    "decision": { "$ref": "common.schema.json#/$defs/text" },
+    "visuals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind"],
+        "properties": { "kind": { "enum": ["diagram", "illustration", "image"] } },
+        "discriminator": { "propertyName": "kind" },
+        "oneOf": [{ "$ref": "#/$defs/drawn" }, { "$ref": "#/$defs/image" }]
+      }
+    }
+  },
+  "$defs": {
+    "aspect": { "enum": ["landscape", "square", "portrait"] },
+    "drawn": {
+      "description": "SVG で描く図",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "purpose", "description", "aspect", "alt"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "kind": { "enum": ["diagram", "illustration"] },
+        "purpose": { "$ref": "common.schema.json#/$defs/text" },
+        "description": { "$ref": "common.schema.json#/$defs/text" },
+        "labels": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/text" } },
+        "icons": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/icon_name" } },
+        "aspect": { "$ref": "#/$defs/aspect" },
+        "alt": { "$ref": "common.schema.json#/$defs/text" }
+      }
+    },
+    "image": {
+      "description": "ユーザーが用意した画像",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "purpose", "src", "aspect", "alt"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "kind": { "const": "image" },
+        "purpose": { "$ref": "common.schema.json#/$defs/text" },
+        "description": { "$ref": "common.schema.json#/$defs/text" },
+        "src": {
+          "description": "assets/ からの相対パス（URL、絶対パス、.. は使えない）",
+          "type": "string",
+          "pattern": "^(?![a-zA-Z]+:)(?![/\\\\])(?!(.*[/\\\\])?\\.\\.([/\\\\]|$)).*\\S"
+        },
+        "aspect": { "$ref": "#/$defs/aspect" },
+        "alt": { "$ref": "common.schema.json#/$defs/text" }
+      }
+    }
+  }
+}
