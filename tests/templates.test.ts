@@ -81,6 +81,15 @@ describe("ドラフトの比較", () => {
     expect(html).toContain("visual-placeholder");
   });
 
+  test("図の仮枠に入りきらない説明は、はみ出しとして扱わない", async () => {
+    const deck = copyDeck();
+    deck.remove("pages/current-issue/svg/siloed-sites.svg");
+    const file = "pages/current-issue/visuals.yaml";
+    deck.edit(file, "    description: |\n", `    description: |\n${"      長い説明の行です。\n".repeat(60)}`);
+    const { issues } = await checkDeck(deck.dir, { drafts: true });
+    expect(issues.filter((i) => i.level === "error")).toEqual([]);
+  }, TIMEOUT);
+
   test("採用していない案のはみ出しも見つけ、通常の検査の記録は変えない", async () => {
     const deck = copyDeck();
     const draft = "pages/current-issue/drafts/b.yaml";

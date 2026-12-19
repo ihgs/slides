@@ -52,6 +52,8 @@ function findOverflows(): Finding[] {
     while (texts.nextNode()) {
       const node = texts.currentNode;
       if (!node.textContent?.trim()) continue;
+      // 仮枠の説明文は、図を描けば消える
+      if (node.parentElement?.closest(".visual-placeholder")) continue;
       const svg = node.parentElement?.closest("svg");
       // 枠からのはみ出しとして報告済みなら、同じ原因を重ねて報告しない
       if (!svg && areaOverflowed) continue;

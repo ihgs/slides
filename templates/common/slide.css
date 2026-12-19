@@ -61,7 +61,7 @@ code {
 .visual-placeholder {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center; /* 説明が長くても、図の題名は必ず見せる */
   gap: var(--sp-3);
   padding: var(--sp-5);
   overflow: hidden;
@@ -71,8 +71,8 @@ code {
   border: 2px dashed var(--c-border);
   border-radius: var(--radius);
 }
-.visual-placeholder b { font-size: var(--fs-lead); color: var(--c-text); }
-.visual-placeholder p { white-space: pre-line; }
+.visual-placeholder b { flex: none; font-size: var(--fs-lead); color: var(--c-text); }
+.visual-placeholder p { min-height: 0; overflow: hidden; white-space: pre-line; }
 
 .page-number {
   position: absolute;

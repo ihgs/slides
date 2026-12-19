@@ -2,7 +2,7 @@
 
 先にスクリプト部分（手書きの YAML から PDF まで）を完成させ、その後にスキルとエージェントを載せる。出力に問題があったとき、原因がスクリプトかプロンプトかを切り分けられるようにするため。
 
-**現在: M5（`slide-layout` を開発中）。M0 はコンテナの作り直しの確認だけが残っている**
+**現在: M5（`slide-svg` を開発中）。M0 はコンテナの作り直しの確認だけが残っている**
 
 ## 設計
 
@@ -65,7 +65,8 @@
 
 - [x] `slide-visuals` と `visual-planner`（提案、報告、勉強会の 3 件で動作確認済み。提案と勉強会は承認まで）
 - [x] `slide-visuals` をユーザーが確認
-- [ ] `slide-layout` と `layout-designer`
+- [x] `slide-layout` と `layout-designer`（提案と勉強会の 2 件で、案の選択まで動作確認済み）
+- [x] `slide-layout` をユーザーが確認
 - [ ] `slide-svg` と `svg-illustrator`
 - [ ] `slide-build` と `slide-checker`
 
