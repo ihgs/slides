@@ -40,7 +40,7 @@ npm run slide -- build <deck> [--drafts]  # HTML 生成（--drafts で全ドラ�
 npm run slide -- check <deck> [--drafts]  # はみ出し検査とスクリーンショット
 npm run slide -- pdf <deck>             # PDF 生成
 npm run slide -- status [deck]          # 各ページの進み具合（省略でデッキ一覧）
-npm run slide -- icons <英語の検索語>    # アイコン検索
+npm run slide -- icons <英語の検索語>    # アイコン検索（bot,user のようにカンマ区切りでまとめて検索）
 npm run slide -- template-check <template>  # テンプレート単体の検査
 ```
 

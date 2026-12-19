@@ -16,12 +16,13 @@ const USAGE = `使い方: npm run slide -- <コマンド>
   check <deck> [--drafts]  HTML を生成し、はみ出しを検査してスクリーンショットを撮る
   pdf <deck>             検査を通ったら PDF を生成する
   status [deck]          各ページの進み具合を表示する（省略するとデッキの一覧）
-  icons <英語の検索語>    アイコンを探す
+  icons <英語の検索語>    アイコンを探す（a,b,c でまとめて検索）
   template-check <template>  テンプレート単体を、最少と上限の内容で検査する
 
 <deck> は decks/ の中のデッキ ID、またはディレクトリのパス`;
 
 const MAX_ICONS = 40;
+const MAX_ICONS_PER_QUERY = 10;
 
 function printIssues(issues: Issue[]): number {
   const errors = issues.filter((i) => i.level === "error");
@@ -77,10 +78,16 @@ async function main([command, ...rest]: string[]): Promise<number> {
       return finish(issues, output && [output.html, output.screenshots]);
     }
     case "icons": {
-      const found = searchIcons(args);
-      for (const { name, tags } of found.slice(0, MAX_ICONS)) console.log(`${name}  (${tags.join(", ")})`);
-      if (found.length > MAX_ICONS) console.log(`ほか ${found.length - MAX_ICONS} 件。検索語を足して絞り込めます。`);
-      if (found.length === 0) console.log("見つかりません。別の英単語で探してください。");
+      // カンマ区切りは別々の検索、空白区切りはすべてを含む検索
+      const queries = args.join(" ").split(",").map((q) => q.trim()).filter(Boolean);
+      const max = queries.length > 1 ? MAX_ICONS_PER_QUERY : MAX_ICONS;
+      for (const query of queries) {
+        const found = searchIcons(query.split(/\s+/));
+        if (queries.length > 1) console.log(`== ${query}`);
+        for (const { name, tags } of found.slice(0, max)) console.log(`${name}  (${tags.slice(0, 8).join(", ")})`);
+        if (found.length > max) console.log(`ほか ${found.length - max} 件。検索語を足して絞り込めます。`);
+        if (found.length === 0) console.log("見つかりません。別の英単語で探してください。");
+      }
       return 0;
     }
     default:
