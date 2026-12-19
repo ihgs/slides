@@ -23,7 +23,7 @@ description: 承認済みのイメージ案をもとに図やポンチ絵を SVG
 
 ## 3. 確かめる
 
-全部そろったら `npm run slide -- check <deck>` を実行し、`build/screenshots/` の図があるページをすべて自分の目で見る。
+全部そろったら、図があるページごとに `npm run slide -- check <deck> --page <page>` を実行する。全体の `check` は次の工程の仕事なので、ここでは実行しない。`build/pages/<page>/screenshots/<page>.png` をすべて自分の目で見る。
 
 - イメージ案どおりか。矢印の向き、つなぐ相手、線の種類に間違いがないか
 - 見せたい 1 か所が、最初に目に入るか
@@ -34,7 +34,7 @@ description: 承認済みのイメージ案をもとに図やポンチ絵を SVG
 
 ## 4. 見せる
 
-`build/index.html` のパスを伝え、ブラウザーで見られると案内する。続けて、図ごとに次を短く示す。
+`npm run slide -- build <deck>` を実行し、`build/index.html` のパスを伝えて、ブラウザーで全ページを見られると案内する。続けて、図ごとに次を短く示す。
 
 - ページ番号と、何を伝える図か
 - イメージ案から変えたところと、その理由
