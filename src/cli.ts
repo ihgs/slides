@@ -1,4 +1,7 @@
+import { join } from "node:path";
 import { buildDeck, checkDeck, exportPdf } from "./build.ts";
+import { listDirs } from "./library.ts";
+import { ROOT } from "./paths.ts";
 import { deckDir, loadDeck } from "./deck.ts";
 import { searchIcons } from "./icons.ts";
 import { displayPath, formatIssue, type Issue } from "./issues.ts";
@@ -12,7 +15,7 @@ const USAGE = `使い方: npm run slide -- <コマンド>
   build <deck> [--drafts]  HTML を生成する（--drafts で全ドラフトを並べる）
   check <deck> [--drafts]  HTML を生成し、はみ出しを検査してスクリーンショットを撮る
   pdf <deck>             検査を通ったら PDF を生成する
-  status <deck>          各ページの進み具合を表示する
+  status [deck]          各ページの進み具合を表示する（省略するとデッキの一覧）
   icons <英語の検索語>    アイコンを探す
   template-check <template>  テンプレート単体を、最少と上限の内容で検査する
 
@@ -39,6 +42,11 @@ async function main([command, ...rest]: string[]): Promise<number> {
   const drafts = rest.includes("--drafts");
   const args = rest.filter((arg) => arg !== "--drafts");
   const [target] = args;
+  if (command === "status" && !target) {
+    const decks = listDirs(join(ROOT, "decks"));
+    console.log(decks.length > 0 ? decks.join("\n") : "デッキはまだありません。");
+    return 0;
+  }
   if (!command || !target) {
     console.error(USAGE);
     return 1;
