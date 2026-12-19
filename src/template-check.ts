@@ -39,7 +39,7 @@ export async function checkTemplate(
   writeHtml(html, renderDeck(deck, library));
 
   const findings = await checkLayout(html, screenshots, ({ page }) => page);
-  const issues = findings.map((f): Issue => ({ level: "error", file, path: f.page, message: f.problem }));
+  const issues = findings.map((f): Issue => ({ level: f.level, file, path: f.page, message: f.problem }));
   issues.push(...(await checkVisualSizes(html, entry.data, file)));
   return { issues, output: { html, screenshots } };
 }

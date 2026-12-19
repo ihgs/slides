@@ -145,11 +145,12 @@ function checkPage(
         issues.push(draft.issue("error", use.path, notFound("図", use.ref, ids)));
         continue;
       }
-      if (id === page.outline.selected_draft && visual.kind !== "image" && !existsSync(visualFile(deck, page, visual))) {
+      const selected = page.outline.selected_draft;
+      if (id === selected && visual.kind !== "image" && !existsSync(visualFile(deck, page, visual))) {
         issues.push(draft.issue("warning", use.path, `図 "${use.ref}" の SVG がまだありません。ビルドでは仮枠を表示します。`));
       }
       const svg = svgs.get(use.ref);
-      if (svg) checkFit(draft, use, svg, issues);
+      if (svg && (selected === null || id === selected)) checkFit(draft, use, svg, issues);
     }
   }
 }

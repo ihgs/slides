@@ -13,7 +13,9 @@ const USAGE = `使い方: npm run slide -- <コマンド>
 
   validate <deck>        YAML / SVG を検証する
   build <deck> [--drafts]  HTML を生成する（--drafts で全ドラフトを並べる）
-  check <deck> [--drafts]  HTML を生成し、はみ出しを検査してスクリーンショットを撮る
+  check <deck> [--drafts] [--page <page>]
+                         HTML を生成し、はみ出しと図の重なりを検査してスクリーンショットを撮る
+                         （--page で 1 ページだけを build/pages/ に出力する）
   pdf <deck>             検査を通ったら PDF を生成する
   status [deck]          各ページの進み具合を表示する（省略するとデッキの一覧）
   icons <英語の検索語>    アイコンを探す（a,b,c でまとめて検索）
@@ -41,14 +43,16 @@ function finish(issues: Issue[], outputs: string[] | undefined): number {
 
 async function main([command, ...rest]: string[]): Promise<number> {
   const drafts = rest.includes("--drafts");
-  const args = rest.filter((arg) => arg !== "--drafts");
+  const pageAt = rest.indexOf("--page");
+  const page = pageAt >= 0 ? rest[pageAt + 1] : undefined;
+  const args = rest.filter((arg, i) => arg !== "--drafts" && (pageAt < 0 || (i !== pageAt && i !== pageAt + 1)));
   const [target] = args;
   if (command === "status" && !target) {
     const decks = listDirs(join(ROOT, "decks"));
     console.log(decks.length > 0 ? decks.join("\n") : "デッキはまだありません。");
     return 0;
   }
-  if (!command || !target) {
+  if (!command || !target || (pageAt >= 0 && (page === undefined || command !== "check"))) {
     console.error(USAGE);
     return 1;
   }
@@ -60,7 +64,7 @@ async function main([command, ...rest]: string[]): Promise<number> {
       return finish(issues, output && [output.html]);
     }
     case "check": {
-      const { issues, output } = await checkDeck(deckDir(target), { drafts });
+      const { issues, output } = await checkDeck(deckDir(target), { drafts, ...(page !== undefined && { page }) });
       return finish(issues, output && [output.html, output.screenshots]);
     }
     case "pdf": {

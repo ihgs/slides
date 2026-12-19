@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, sep } from "node:path";
 import { checkLayout, type Finding } from "./check.ts";
 import { loadDeck, type Deck } from "./deck.ts";
 import type { Issue } from "./issues.ts";
@@ -22,8 +22,8 @@ export interface BuildResult {
   output?: { deck: Deck; rendered: RenderedDeck; html: string; screenshots: string };
 }
 
-export function buildPaths(deckDir: string, deckId: string) {
-  const dir = join(deckDir, "build");
+export function buildPaths(deckDir: string, deckId: string, page?: string) {
+  const dir = page === undefined ? join(deckDir, "build") : join(deckDir, "build/pages", page);
   return {
     dir,
     html: join(dir, "index.html"),
@@ -38,16 +38,29 @@ export function buildPaths(deckDir: string, deckId: string) {
 export interface BuildOptions {
   /** 採用した案だけでなく、全ドラフトを比較用に並べる */
   drafts?: boolean;
+  /** このページだけを、build/pages/<page>/ に出力する。ほかのページのエラーは無視する */
+  page?: string;
 }
 
-export function buildDeck(dir: string, { drafts = false }: BuildOptions = {}): BuildResult {
+export function buildDeck(dir: string, { drafts = false, page }: BuildOptions = {}): BuildResult {
   const library = loadLibrary();
-  const issues = validateDeck(dir, library);
+  let issues = validateDeck(dir, library);
   const { deck } = loadDeck(dir);
+  if (deck && page !== undefined) {
+    const target = deck.pages.find((p) => p.outline.id === page);
+    if (!target) {
+      const ids = deck.pages.map((p) => p.outline.id).join(", ");
+      return { issues: [{ level: "error", file: deck.outline.file, message: `ページ "${page}" はありません。使えるもの: ${ids}` }] };
+    }
+    const others = join(dir, "pages") + sep;
+    issues = issues.filter((i) =>
+      i.file.startsWith(others) ? i.file.startsWith(target.dir + sep) : i.level === "error",
+    );
+  }
   if (!deck || issues.some((i) => i.level === "error")) return { issues };
 
-  const rendered = drafts ? renderDrafts(deck, library) : renderDeck(deck, library);
-  const paths = buildPaths(dir, deck.outline.data.id);
+  const rendered = drafts ? renderDrafts(deck, library, page) : renderDeck(deck, library, page);
+  const paths = buildPaths(dir, deck.outline.data.id, page);
   const html = drafts ? paths.draftsHtml : paths.html;
   writeHtml(html, rendered);
   return { issues, output: { deck, rendered, html, screenshots: drafts ? paths.draftsScreenshots : paths.screenshots } };
@@ -68,10 +81,10 @@ export async function checkDeck(dir: string, options: BuildOptions = {}): Promis
   const { deck, rendered, html, screenshots } = result.output;
   emptyDir(screenshots);
   const findings = await checkLayout(html, screenshots, ({ index, page, draft }) =>
-    options.drafts ? `${page}-${draft}` : `${String(index + 1).padStart(2, "0")}-${page}`,
+    options.drafts ? `${page}-${draft}` : options.page !== undefined ? page : `${String(index + 1).padStart(2, "0")}-${page}`,
   );
-  const found = findings.map((f): Issue => ({ level: "error", file: draftFile(deck, f), message: f.problem }));
-  if (options.drafts) return { ...result, issues: [...result.issues, ...found] };
+  const found = findings.map((f): Issue => ({ level: f.level, file: draftFile(deck, f), message: f.problem }));
+  if (options.drafts || options.page !== undefined) return { ...result, issues: [...result.issues, ...found] };
   updateReport(buildPaths(dir, deck.outline.data.id).report, {
     checked: { html: sha256(rendered.html), errors: found.filter((i) => i.level === "error").length },
   });

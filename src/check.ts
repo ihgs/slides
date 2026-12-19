@@ -2,6 +2,7 @@ import { join } from "node:path";
 import { withPage } from "./browser.ts";
 
 export interface Finding {
+  level: "error" | "warning";
   page: string;
   draft: string;
   problem: string;
@@ -35,8 +36,8 @@ function findOverflows(): Finding[] {
   for (const slide of document.querySelectorAll<HTMLElement>(".slide")) {
     const page = slide.dataset["page"]!;
     const draft = slide.dataset["draft"] ?? "";
-    const add = (problem: string, text = "") =>
-      findings.push({ page, draft, problem: problem + (text ? `（「${text}」付近）` : "") });
+    const add = (problem: string, text = "", level: Finding["level"] = "error") =>
+      findings.push({ level, page, draft, problem: problem + (text ? `（「${text}」付近）` : "") });
 
     let areaOverflowed = false;
     for (const area of slide.querySelectorAll<HTMLElement>("[data-fit]")) {
@@ -77,6 +78,56 @@ function findOverflows(): Finding[] {
         );
       }
     }
+
+    for (const svg of slide.querySelectorAll<SVGSVGElement>(".visual > svg")) checkOverlaps(svg, add);
   }
   return findings;
+
+  /** 図の中で、線や別の文字が文字に重なっている箇所を探す */
+  function checkOverlaps(svg: SVGSVGElement, add: (problem: string, text: string, level: "warning") => void): void {
+    type Box = { left: number; right: number; top: number; bottom: number };
+    const isAfter = (a: Node, b: Node) => !!(b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const texts = [...svg.querySelectorAll("text")].map((el) => {
+      const r = el.getBoundingClientRect();
+      // 文字の箱は上下に余白を含むので、見た目の文字の大きさまで縮める
+      return { el, label: short(el.textContent), box: { left: r.left + 2, right: r.right - 2, top: r.top + r.height * 0.2, bottom: r.bottom - r.height * 0.2 } };
+    });
+    const shapes = [...svg.querySelectorAll<SVGGeometryElement>("path, line, polyline, polygon, rect, circle, ellipse")]
+      .filter((el) => !el.closest("defs, marker, clipPath"))
+      .map((el) => ({ el, style: getComputedStyle(el) }));
+
+    texts.forEach((a, i) => {
+      for (const b of texts.slice(i + 1)) {
+        const width = Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left);
+        const height = Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top);
+        if (width > 0 && height > 0) add(`図の文字「${a.label}」と「${b.label}」が重なっています。位置をずらしてください。`, "", "warning");
+      }
+    });
+
+    const contains = (outer: DOMRect, inner: Box) =>
+      outer.left <= inner.left && outer.right >= inner.right && outer.top <= inner.top && outer.bottom >= inner.bottom;
+    const crossed = new Set<Element>();
+    for (const { el, style } of shapes) {
+      if (style.stroke === "none" && (style.fill === "none" || el.tagName === "line")) continue;
+      const matrix = el.getScreenCTM();
+      const length = el.getTotalLength();
+      if (!matrix || !(length > 0)) continue;
+      const steps = Math.min(2000, Math.ceil(length / 4));
+      for (let n = 0; n <= steps; n++) {
+        const p = el.getPointAtLength((length * n) / steps).matrixTransform(matrix);
+        for (const { el: text, box, label } of texts) {
+          if (crossed.has(text) || p.x <= box.left || p.x >= box.right || p.y <= box.top || p.y >= box.bottom) continue;
+          // 線の上に塗りのある図形を置き、その上に文字を書いていれば読める
+          const covered = shapes.some(
+            (s) =>
+              s.style.fill !== "none" && !/^(path|line|polyline)$/.test(s.el.tagName) &&
+              isAfter(s.el, el) && isAfter(text, s.el) && contains(s.el.getBoundingClientRect(), box),
+          );
+          if (covered) continue;
+          crossed.add(text);
+          add("図の文字に線や図形の縁が重なっています。位置をずらすか、文字の下に塗りのある札を敷いてください。", label, "warning");
+        }
+      }
+    }
+  }
 }

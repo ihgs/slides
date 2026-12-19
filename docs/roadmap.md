@@ -2,7 +2,7 @@
 
 先にスクリプト部分（手書きの YAML から PDF まで）を完成させ、その後にスキルとエージェントを載せる。出力に問題があったとき、原因がスクリプトかプロンプトかを切り分けられるようにするため。
 
-**現在: M5（`slide-svg` を開発中）。M0 はコンテナの作り直しの確認だけが残っている**
+**現在: M5（`slide-build` を開発中）。M0 はコンテナの作り直しの確認だけが残っている**
 
 ## 設計
 
@@ -67,7 +67,10 @@
 - [x] `slide-visuals` をユーザーが確認
 - [x] `slide-layout` と `layout-designer`（提案と勉強会の 2 件で、案の選択まで動作確認済み）
 - [x] `slide-layout` をユーザーが確認
-- [ ] `slide-svg` と `svg-illustrator`
+- [x] `slide-svg` と `svg-illustrator`（提案と勉強会の 2 件、計 6 点の図で、描画と修正まで動作確認済み）
+- [x] 1 ページだけの検査（`check --page`）と、図の文字の重なり検査
+- [x] `slide-svg` をユーザーが確認
+- [ ] `status` は検査だけで工程 6 を完了とみなし、`slide-build` を飛ばして案内する。`slide-build` を作るときに直す
 - [ ] `slide-build` と `slide-checker`
 
 完了条件: 承認済みの構成から、YAML や SVG をユーザーが手で直すことなく HTML まで到達する。

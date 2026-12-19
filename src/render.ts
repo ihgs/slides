@@ -23,10 +23,11 @@ type Safe = nunjucks.runtime.SafeString;
 const safe = (html: string): Safe => new nunjucks.runtime.SafeString(html);
 
 /** 採用したドラフトを並べたスライドを作る。検証でエラーのないデッキを渡すこと。同じ入力からは同じ結果になる。 */
-export function renderDeck(deck: Deck, library: Library): RenderedDeck {
+export function renderDeck(deck: Deck, library: Library, only?: string): RenderedDeck {
   const renderer = createRenderer(deck, library);
-  const slides = deck.pages.map((page, i) => {
+  const slides = deck.pages.flatMap((page, i) => {
     const { id, title, selected_draft: selected } = page.outline;
+    if (only !== undefined && id !== only) return [];
     if (selected !== null) return renderer.slide(page, i, selected);
     renderer.result.pendingPages.push(id);
     return (
@@ -38,9 +39,10 @@ export function renderDeck(deck: Deck, library: Library): RenderedDeck {
 }
 
 /** 全ページの全ドラフトを並べて比べるページを作る。 */
-export function renderDrafts(deck: Deck, library: Library): RenderedDeck {
+export function renderDrafts(deck: Deck, library: Library, only?: string): RenderedDeck {
   const renderer = createRenderer(deck, library);
-  const pages = deck.pages.map((page, i) => {
+  const pages = deck.pages.flatMap((page, i) => {
+    if (only !== undefined && page.outline.id !== only) return [];
     const { title, message, selected_draft: selected } = page.outline;
     const drafts = [...page.drafts].map(([id, { data }]) => {
       const mark = id === selected ? '<span class="selected">採用</span>' : "";

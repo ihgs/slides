@@ -75,7 +75,62 @@ describe("check", () => {
     const deck = copyDeck();
     deck.edit("pages/current-issue/svg/siloed-sites.svg", 'x="505" y="268"', 'x="595" y="268"');
     const { issues } = await checkDeck(deck.dir);
-    expect(issues.map((i) => i.message)).toEqual([expect.stringMatching(/図の範囲.*本部/)]);
+    const errors = issues.filter((i) => i.level === "error");
+    expect(errors.map((i) => i.message)).toEqual([expect.stringMatching(/図の範囲.*本部/)]);
+  }, TIMEOUT);
+});
+
+describe("図の中の重なり", () => {
+  const SVG = "pages/current-issue/svg/siloed-sites.svg";
+  const check = async (added: string) => {
+    const deck = copyDeck();
+    deck.edit(SVG, "</svg>", `${added}</svg>`);
+    return (await checkDeck(deck.dir)).issues;
+  };
+  const text = (y: number, s: string) => `<text x="300" y="${y}" font-size="20" fill="var(--c-text)">${s}</text>`;
+  const line = '<line x1="250" y1="23" x2="420" y2="23" stroke="var(--c-text)"/>';
+  // labels にない文字の警告を除く
+  const overlaps = (issues: { level: string; message: string }[]) => issues.filter((i) => /重なって/.test(i.message));
+
+  test("線が文字を横切ると警告する", async () => {
+    expect(overlaps(await check(line + text(30, "重なる線")))).toEqual([
+      expect.objectContaining({ level: "warning", message: expect.stringMatching(/線や図形.*重なる線/) }),
+    ]);
+  }, TIMEOUT);
+
+  test("塗りのある札を挟めば警告しない", async () => {
+    const badge = '<rect x="290" y="8" width="110" height="32" fill="var(--c-bg)"/>';
+    expect(overlaps(await check(line + badge + text(30, "重なる線")))).toEqual([]);
+  }, TIMEOUT);
+
+  test("文字どうしが重なると警告する", async () => {
+    expect(overlaps(await check(text(30, "ひとつめ") + text(34, "ふたつめ")))).toEqual([
+      expect.objectContaining({ level: "warning", message: expect.stringMatching(/ひとつめ.*ふたつめ/) }),
+    ]);
+  }, TIMEOUT);
+});
+
+describe("check --page", () => {
+  test("ほかのページのエラーを無視し、そのページだけを別の場所に出力する", async () => {
+    const deck = copyDeck();
+    deck.write("pages/solution/svg/unified-data.svg", "<svg>");
+    const { issues, output } = await checkDeck(deck.dir, { page: "current-issue" });
+    expect(issues.filter((i) => i.level === "error")).toEqual([]);
+    expect(output!.html).toBe(join(deck.dir, "build/pages/current-issue/index.html"));
+    expect(output!.rendered.html).toContain('<span class="page-number">2</span>');
+    expect(readdirSync(output!.screenshots)).toEqual(["current-issue.png"]);
+    expect(existsSync(join(deck.dir, "build/report.json"))).toBe(false);
+  }, TIMEOUT);
+
+  test("そのページのエラーでは止まる", async () => {
+    const deck = copyDeck();
+    deck.write("pages/current-issue/svg/siloed-sites.svg", "<svg>");
+    expect((await checkDeck(deck.dir, { page: "current-issue" })).output).toBeUndefined();
+  }, TIMEOUT);
+
+  test("存在しないページ", async () => {
+    const { issues } = await checkDeck(copyDeck().dir, { page: "none" });
+    expect(issues[0]?.message).toMatch(/使えるもの: cover/);
   }, TIMEOUT);
 });
 

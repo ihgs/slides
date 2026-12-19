@@ -1,4 +1,4 @@
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, test } from "vitest";
 import { validateDeck } from "../src/validate.ts";
@@ -131,4 +131,15 @@ describe("警告", () => {
     deck.write("pages/extra/drafts/a.yaml", "version: 1\npage: extra\nconcept: 追加\ntemplate: text-visual\nslots:\n  points: [{ text: あ }]\n  visual: { ref: p }\n");
     expect(validateDeck(deck.dir).map((i) => i.message)).toContainEqual(expect.stringMatching(/3 ページ続いています/));
   });
+});
+
+test("選ばなかった案では、図と枠の寸法の違いを警告しない", () => {
+  const deck = copyDeck();
+  deck.edit(SVG, "0 0 600 460", "0 0 600 300");
+  expect(summarize(deck)).toContain(`warning ${DRAFT} slots.visual.ref`);
+  // 2 ページ目を、図を使わない b に替える
+  const file = join(deck.dir, "outline.yaml");
+  let n = 0;
+  writeFileSync(file, readFileSync(file, "utf8").replace(/selected_draft: a/g, (s) => (++n === 2 ? "selected_draft: b" : s)));
+  expect(summarize(deck)).not.toContain(`warning ${DRAFT} slots.visual.ref`);
 });

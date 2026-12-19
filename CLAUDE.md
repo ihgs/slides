@@ -38,6 +38,7 @@ npm run typecheck                       # 型検査
 npm run slide -- validate <deck>        # YAML / SVG の検証
 npm run slide -- build <deck> [--drafts]  # HTML 生成（--drafts で全ドラフトを並べて表示）
 npm run slide -- check <deck> [--drafts]  # はみ出し検査とスクリーンショット
+npm run slide -- check <deck> --page <page>  # 1 ページだけ検査（図を描くときに使う）
 npm run slide -- pdf <deck>             # PDF 生成
 npm run slide -- status [deck]          # 各ページの進み具合（省略でデッキ一覧）
 npm run slide -- icons <英語の検索語>    # アイコン検索（bot,user のようにカンマ区切りでまとめて検索）
