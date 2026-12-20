@@ -1,0 +1,25 @@
+version: 1
+id: agenda-lead
+name: 目次（副題と強調つき）
+use_when: 資料全体の流れを最初に示し、副題で今日の進め方を伝えたい。時間配分の中で、ワークなど目立たせたい行がある
+avoid_when: 副題も強調も要らない。その場合はベースの agenda を使う
+roles: [agenda]
+slots:
+  title:
+    type: text
+    required: true
+    max_chars: 34
+    default_from: title
+  lead:
+    type: text
+    required: false
+    max_chars: 52
+    default_from: message
+  items:
+    type: items
+    required: true
+    min_items: 3
+    max_items: 7
+    fields:
+      text: { type: text, required: true, max_chars: 30 }
+      tag: { type: text, required: false, max_chars: 4 }

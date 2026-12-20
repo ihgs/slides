@@ -1,0 +1,4 @@
+{% include "common/header.html" %}
+<ol class="items" data-fit>
+  {% for item in slots.items %}<li{% if item.tag %} class="marked"{% endif %}><span class="number">{{ loop.index }}</span><span class="text">{{ item.text }}</span>{% if item.tag %}<span class="tag">{{ item.tag }}</span>{% endif %}</li>{% endfor %}
+</ol>

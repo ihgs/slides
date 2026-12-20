@@ -1,0 +1,20 @@
+.t-agenda-lead .items { display: flex; flex-direction: column; }
+.t-agenda-lead li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-3);
+  border-top: 1px solid var(--c-border);
+}
+.t-agenda-lead li:last-child { border-bottom: 1px solid var(--c-border); }
+.t-agenda-lead .number { width: 1.5em; font-weight: 700; color: var(--c-primary); }
+.t-agenda-lead .text { flex: 1; }
+.t-agenda-lead li.marked { background: var(--c-surface); font-weight: 700; }
+.t-agenda-lead .tag {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--c-on-primary);
+  background: var(--c-primary);
+  border-radius: var(--radius);
+  padding: 0 var(--sp-3);
+}
