@@ -85,3 +85,30 @@ test("show: サーバーは YAML を毎回読み直す", async () => {
   expect((await fetchText(port)).body).toContain("直したあとのタイトル");
   expect((await fetchText(port, "/nothing")).status).toBe(404);
 });
+
+test("show: /drafts と /slides は描画した HTML を返し、フォントも配る", async () => {
+  const deck = copyDeck();
+  server = serveShow(deck.dir, 0);
+  await new Promise((resolve) => server!.once("listening", resolve));
+  const port = (server.address() as AddressInfo).port;
+  const drafts = await fetchText(port, "/drafts");
+  expect(drafts.status).toBe(200);
+  expect(drafts.body).toContain('class="draft-page"');
+  expect(drafts.body).toContain('href="/slides"');
+  const slides = await fetchText(port, "/slides");
+  expect(slides.status).toBe(200);
+  expect(slides.body).toContain('class="slide');
+  expect((await fetchText(port, "/fonts/fonts.css")).status).toBe(200);
+  expect((await fetchText(port, "/fonts/../package.json")).status).toBe(404);
+});
+
+test("show: エラーのあるデッキは、直し方つきのエラーを表示する", async () => {
+  const deck = copyDeck();
+  deck.edit("outline.yaml", "selected_draft: a", "selected_draft: zzz");
+  server = serveShow(deck.dir, 0);
+  await new Promise((resolve) => server!.once("listening", resolve));
+  const port = (server.address() as AddressInfo).port;
+  const result = await fetchText(port, "/drafts");
+  expect(result.status).toBe(500);
+  expect(result.body).toContain("selected_draft");
+});

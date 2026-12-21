@@ -41,7 +41,7 @@ npm run slide -- check <deck> [--drafts]  # はみ出し検査とスクリーン
 npm run slide -- check <deck> --page <page>  # 1 ページだけ検査（図を描くときに使う）
 npm run slide -- pdf <deck>             # PDF 生成
 npm run slide -- status [deck]          # 各ページの進み具合（省略でデッキ一覧）
-npm run show -- <deck> [--port <port>]  # 構成案と図のイメージ案をページごとに並べてブラウザーで見る
+npm run show -- <deck> [--port <port>]  # ブラウザーで見るサーバー（/ 構成案と図のイメージ案、/drafts ドラフトの比較、/slides 全体）
 npm run slide -- icons <英語の検索語>    # アイコン検索（bot,user のようにカンマ区切りでまとめて検索）
 npm run slide -- template-check <template>  # テンプレート単体の検査
 npm run slide -- theme-check <theme>    # テーマの色と文字サイズの検査、見本デッキの描画

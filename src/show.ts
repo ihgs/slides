@@ -1,8 +1,23 @@
-import { existsSync, readFileSync } from "node:fs";
-import { createServer, type Server } from "node:http";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { createServer, type Server, type ServerResponse } from "node:http";
+import { extname, join } from "node:path";
 import { loadDeck, visualFile, type Deck, type DeckPage } from "./deck.ts";
+import { formatIssue } from "./issues.ts";
 import { loadLibrary } from "./library.ts";
+import { ROOT } from "./paths.ts";
+import { renderDeck, renderDrafts, type RenderedDeck } from "./render.ts";
+import { validateDeck } from "./validate.ts";
 import type { Visual } from "./types.ts";
+
+/** 画面の切り替え。path は serveShow が返す URL のパス */
+const VIEWS = [
+  { path: "/", name: "構成案と図のイメージ案" },
+  { path: "/drafts", name: "ドラフトの比較" },
+  { path: "/slides", name: "スライド全体" },
+] as const;
+
+const viewLinks = (current: string): string =>
+  VIEWS.map((v) => (v.path === current ? `<b>${v.name}</b>` : `<a href="${v.path}">${v.name}</a>`)).join(" ・ ");
 
 const escapeHtml = (text: string): string =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -13,6 +28,8 @@ const APPROVAL = { draft: "未承認", approved: "承認済み" };
 const CSS = `
 body { margin: 0; font: 15px/1.7 "Noto Sans JP", system-ui, sans-serif; color: #1c2733; background: #f3f6fa; }
 nav { position: fixed; inset: 0 auto 0 0; width: 280px; overflow-y: auto; padding: 16px; background: #fff; border-right: 1px solid #cfd8e3; box-sizing: border-box; }
+nav .views { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #cfd8e3; font-size: 13px; line-height: 2; }
+nav .views a { display: inline; padding: 0; }
 nav a { display: block; padding: 6px 8px; border-radius: 6px; color: inherit; text-decoration: none; }
 nav a:hover { background: #f3f6fa; }
 nav small { display: block; color: #5b6b7c; }
@@ -108,7 +125,7 @@ export function renderShow(deck: Deck): string {
     : "";
   return `<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><title>${escapeHtml(o.title)}（構成案と図のイメージ案）</title><style>${themeCss(deck)}</style><style>${CSS}</style></head>
-<body><nav>${nav}</nav><main>
+<body><nav><div class="views">${viewLinks("/")}</div>${nav}</nav><main>
 <h1>${escapeHtml(o.title)} <code>${escapeHtml(o.id)}</code> ${tags([APPROVAL[o.status]])}</h1>
 <p>${escapeHtml(o.summary)}</p>
 <p><strong>読者</strong> ${escapeHtml(o.audience)}<br><strong>ゴール</strong> ${escapeHtml(o.goal)}</p>
@@ -118,18 +135,66 @@ ${deck.pages.map((p, i) => pageHtml(deck, p, i + 1)).join("\n")}
 `;
 }
 
-/** リクエストのたびに YAML を読み直すので、ファイルを直したら再読み込みするだけで反映される。 */
+const MIME: Record<string, string> = {
+  ".css": "text/css; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".ttf": "font/ttf",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".gif": "image/gif",
+};
+
+const FONTS = join(ROOT, "themes/fonts");
+
+/** 画面の切り替えを、描画済みの HTML の右下に重ねる。 */
+function withViewLinks(html: string, current: string): string {
+  const bar =
+    `<div style="position:fixed;right:12px;bottom:12px;z-index:9999;padding:6px 12px;border-radius:8px;` +
+    `background:#fff;border:1px solid #cfd8e3;font:13px/1.8 system-ui,sans-serif;color:#1c2733">${viewLinks(current)}</div>`;
+  return html.replace("<body>", () => `<body>${bar}`);
+}
+
+const send = (res: ServerResponse, status: number, type: string, body: string | Buffer) =>
+  res.writeHead(status, { "content-type": type, "cache-control": "no-store" }).end(body);
+
+const errorPage = (text: string) => `<!DOCTYPE html><meta charset="utf-8"><pre style="white-space:pre-wrap">${escapeHtml(text)}</pre>`;
+
+/**
+ * リクエストのたびに YAML を読み直すので、ファイルを直したら再読み込みするだけで反映される。
+ * /drafts と /slides は build/ に書き出さず、描画した HTML をそのまま返す（検査やスクリーンショットは check を使う）。
+ */
 export function serveShow(dir: string, port: number): Server {
+  /** 最後に描画した HTML が参照する画像（URL のパス → ファイル） */
+  let assets = new Map<string, string>();
+
+  const render = (path: string): { status: number; html: string } => {
+    const { deck, issues } = loadDeck(dir);
+    if (!deck) return { status: 500, html: errorPage(issues.map(formatIssue).join("\n\n")) };
+    if (path === "/") return { status: 200, html: renderShow(deck) };
+    const library = loadLibrary();
+    const errors = [...library.issues, ...validateDeck(dir, library)].filter((i) => i.level === "error");
+    if (errors.length > 0) {
+      const text = `エラーがあるため表示できません。直してから再読み込みしてください。\n\n${errors.map(formatIssue).join("\n\n")}`;
+      return { status: 500, html: errorPage(text) };
+    }
+    const rendered: RenderedDeck = path === "/drafts" ? renderDrafts(deck, library) : renderDeck(deck, library);
+    assets = new Map([...rendered.assets].map(([name, file]) => [`/${name}`, file]));
+    return { status: 200, html: withViewLinks(rendered.html, path) };
+  };
+
   const server = createServer((req, res) => {
-    if (req.url?.split("?")[0] !== "/") {
-      res.writeHead(404).end("Not Found");
+    const path = decodeURIComponent((req.url ?? "/").split("?")[0]!);
+    if (VIEWS.some((v) => v.path === path)) {
+      const { status, html } = render(path);
+      send(res, status, "text/html; charset=utf-8", html);
       return;
     }
-    const { deck, issues } = loadDeck(dir);
-    const body = deck
-      ? renderShow(deck)
-      : `<!DOCTYPE html><meta charset="utf-8"><pre>${escapeHtml(issues.map((i) => i.message).join("\n"))}</pre>`;
-    res.writeHead(deck ? 200 : 500, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" }).end(body);
+    const font = path.startsWith("/fonts/") ? path.slice("/fonts/".length) : undefined;
+    const file = font !== undefined && readdirSync(FONTS).includes(font) ? join(FONTS, font) : assets.get(path);
+    if (file && existsSync(file)) send(res, 200, MIME[extname(file).toLowerCase()] ?? "application/octet-stream", readFileSync(file));
+    else send(res, 404, "text/plain; charset=utf-8", "Not Found");
   });
   return server.listen(port, "127.0.0.1");
 }

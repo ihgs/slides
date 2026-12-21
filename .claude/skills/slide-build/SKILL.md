@@ -56,7 +56,7 @@ description: スライド全体を HTML にして検査し、はみ出しや読�
 
 エラーがなくなり、ユーザーが了承したら、次を伝える。
 
-- `build/index.html` のパス（ブラウザーで全ページを見られる）
+- `http://localhost:4300/slides`（`npm run show -- <deck>` を起動しておく。ブラウザーで全ページを見られる）。`build/index.html` はファイルとして渡すときのもの
 - 残した警告とその理由
 - 「次は `/slide-refine` で細かい修正ができます。修正がなければ `/slide-pdf` で PDF にします」
 
