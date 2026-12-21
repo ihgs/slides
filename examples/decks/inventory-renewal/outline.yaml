@@ -5,7 +5,7 @@ summary: 手作業の在庫照合をなくし、欠品を減らすための刷�
 audience: 経営会議の参加者。業務には詳しいが、IT の専門家ではない
 goal: 来期予算での刷新着手を承認してもらう
 duration_min: 15
-tone: 落ち着いた、結論を先に述べる
+tone: 結論型。落ち着いた、結論を先に述べる
 theme: default
 status: approved
 open_questions: []

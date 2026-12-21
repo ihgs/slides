@@ -30,7 +30,7 @@ summary: 手作業の在庫照合をなくし、欠品を減らすための刷�
 audience: 経営会議の参加者。業務には詳しいが、IT の専門家ではない
 goal: 来期予算での刷新着手を承認してもらう
 duration_min: 15
-tone: 落ち着いた、結論を先に述べる
+tone: 結論型。落ち着いた、結論を先に述べる
 theme: default
 status: draft                 # draft | approved
 open_questions:
@@ -75,7 +75,7 @@ pages:
 | `id` | ○ | デッキのディレクトリ名と同じにする |
 | `title` `summary` | ○ | 全体のタイトルと概要 |
 | `audience` `goal` | ○ | 想定読者と、読後にどうなってほしいか。レビューの判断基準になる |
-| `duration_min` `tone` | | 発表時間、文章の調子 |
+| `duration_min` `tone` | | 発表時間、文章の調子。`tone` の先頭には構成スタイル（「見出し型。」など）を書く |
 | `theme` | ○ | テーマの ID（ベース、カスタムのどちらも可） |
 | `status` | ○ | ユーザーが構成を承認したら `approved`。承認前は工程 3 に進まない |
 | `open_questions` | | ユーザーに未確認の事項。事実や数値が不明なら、作らずにここへ書く |
@@ -87,7 +87,7 @@ pages:
 |---|---|---|
 | `id` | ○ | 内容を表す名前。番号は入れない |
 | `role` | ○ | `cover` `agenda` `section` `content` `closing` |
-| `title` | ○ | ページのタイトル。`content` では結論を書く |
+| `title` | ○ | ページのタイトル。書き方はデッキの構成スタイル（`tone` の先頭に書く）に従う。標準の見出し型では短い見出しにし、結論は `message` に書く。構成スタイルは `.claude/skills/slide-outline/references/` にある |
 | `message` | ○ | このページで伝えたいこと。1 文で 1 つだけ |
 | `summary` | ○ | 載せる内容の概要 |
 | `key_points` | | 必ず載せる事実や論点 |
