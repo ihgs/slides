@@ -62,14 +62,18 @@ describe("template-check が見つける問題", () => {
   });
 });
 
-test("見本のデッキは検証を通り、サンプルと合わせて全テンプレートを使っている", () => {
+// カスタムテンプレートはユーザーが slide-template で増やすものなので、見本で網羅する対象はベースだけにする
+test("見本のデッキは検証を通り、サンプルと合わせて全ベーステンプレートを使っている", () => {
   expect(validateDeck(GALLERY)).toEqual([]);
   const used = [GALLERY, SAMPLE].flatMap((dir) =>
     readdirSync(join(dir, "pages"), { recursive: true, encoding: "utf8" })
       .filter((name) => /drafts\/\w\.yaml$/.test(name))
       .map((name) => /^template: (.+)$/m.exec(readFileSync(join(dir, "pages", name), "utf8"))?.[1]),
   );
-  expect([...new Set(used)].sort()).toEqual([...loadLibrary().templates.keys()].sort());
+  const baseDir = join(ROOT, "templates", "base");
+  const base = [...loadLibrary().templates].filter(([, t]) => t.dir.startsWith(baseDir)).map(([id]) => id);
+  expect(base).toContain("agenda");
+  expect([...new Set(used)].filter((id) => base.includes(id ?? "")).sort()).toEqual(base.sort());
 });
 
 describe("ドラフトの比較", () => {
