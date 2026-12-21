@@ -33,6 +33,7 @@
 
 - [x] `default` テーマ
 - [x] `red` テーマ（主色が赤。M7 の後に追加）
+- [x] `show` コマンド（M7 の後に追加。構成案と図のイメージ案を並べて見るローカルサーバー）
 - [x] テンプレート 3 種（`cover` `bullets` `text-visual`）
 - [x] `build` `check` `pdf`
 - [x] `status` を工程 6 以降に対応させる

@@ -39,6 +39,7 @@ Claude Code をこのフォルダーで開き、次のスキルを順に使い�
 ```bash
 npm run slide -- status              # デッキの一覧
 npm run slide -- status <deck>       # 各工程とページの進み具合、次に使うスキル
+npm run show -- <deck>               # 構成案と図のイメージ案を、ページ ID 付きで並べてブラウザーで見る
 ```
 
 ## コマンド
@@ -50,6 +51,7 @@ npm run slide -- status <deck>       # 各工程とページの進み具合、�
 | `npm run slide -- check <deck> [--drafts] [--page <page>]` | はみ出しと図の重なりを検査し、スクリーンショットを撮る |
 | `npm run slide -- pdf <deck>` | 検査を通ったら PDF にする |
 | `npm run slide -- status [deck]` | 進み具合を見る |
+| `npm run show -- <deck> [--port <port>]` | `outline.yaml` と各ページの `visuals.yaml` を並べて、ブラウザーで見る（`http://localhost:4300/`、Ctrl+C で止める）。読み取り専用で、YAML は再読み込みのたびに読み直す |
 | `npm run slide -- icons <英語の検索語>` | アイコンを探す（`bot,user` のようにカンマ区切りでまとめて検索） |
 | `npm run slide -- template-check <template>` | テンプレート単体を、最少と上限の内容で検査する |
 | `npm run slide -- theme-check <theme>` | テーマの色と文字サイズを検査し、全テンプレートで描画を確かめる |

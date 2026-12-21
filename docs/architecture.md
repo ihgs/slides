@@ -92,7 +92,7 @@ slide-generator/
 ├── schemas/                  # YAML の JSON Schema
 ├── src/
 │   ├── cli.ts
-│   └── ...                   # validate / build / check / pdf / status / icons
+│   └── ...                   # validate / build / check / pdf / status / show / icons
 ├── templates/
 │   ├── common/               # 共通の部品とスタイル
 │   ├── base/<template-id>/

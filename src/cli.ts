@@ -5,6 +5,7 @@ import { ROOT } from "./paths.ts";
 import { deckDir, loadDeck } from "./deck.ts";
 import { searchIcons } from "./icons.ts";
 import { displayPath, formatIssue, type Issue } from "./issues.ts";
+import { serveShow } from "./show.ts";
 import { deckStatus, formatStatus } from "./status.ts";
 import { checkTemplate } from "./template-check.ts";
 import { checkTheme } from "./theme-check.ts";
@@ -18,6 +19,8 @@ const USAGE = `使い方: npm run slide -- <コマンド>
                          HTML を生成し、はみ出しと図の重なりを検査してスクリーンショットを撮る
                          （--page で 1 ページだけを build/pages/ に出力する）
   pdf <deck>             検査を通ったら PDF を生成する
+  show <deck> [--port <port>]
+                         構成案と図のイメージ案をページごとに並べて、ブラウザーで見る（ローカルサーバーを起動する）
   status [deck]          各ページの進み具合を表示する（省略するとデッキの一覧）
   icons <英語の検索語>    アイコンを探す（a,b,c でまとめて検索）
   template-check <template>  テンプレート単体を、最少と上限の内容で検査する
@@ -47,12 +50,19 @@ async function main([command, ...rest]: string[]): Promise<number> {
   const drafts = rest.includes("--drafts");
   const pageAt = rest.indexOf("--page");
   const page = pageAt >= 0 ? rest[pageAt + 1] : undefined;
-  const args = rest.filter((arg, i) => arg !== "--drafts" && (pageAt < 0 || (i !== pageAt && i !== pageAt + 1)));
+  const portAt = rest.indexOf("--port");
+  const port = portAt >= 0 ? Number(rest[portAt + 1]) : 4300;
+  const skip = new Set([pageAt, portAt].filter((i) => i >= 0).flatMap((i) => [i, i + 1]));
+  const args = rest.filter((arg, i) => arg !== "--drafts" && !skip.has(i));
   const [target] = args;
   if (command === "status" && !target) {
     const decks = listDirs(join(ROOT, "decks"));
     console.log(decks.length > 0 ? decks.join("\n") : "デッキはまだありません。");
     return 0;
+  }
+  if (portAt >= 0 && (command !== "show" || !Number.isInteger(port) || port < 0 || port > 65535)) {
+    console.error(USAGE);
+    return 1;
   }
   if (!command || !target || (pageAt >= 0 && (page === undefined || command !== "check"))) {
     console.error(USAGE);
@@ -72,6 +82,14 @@ async function main([command, ...rest]: string[]): Promise<number> {
     case "pdf": {
       const { issues, pdf } = await exportPdf(deckDir(target));
       return finish(issues, pdf ? [pdf] : undefined);
+    }
+    case "show": {
+      const { deck, issues } = loadDeck(deckDir(target));
+      if (!deck) return printIssues(issues);
+      const server = serveShow(deck.dir, port);
+      await new Promise((resolve) => server.once("listening", resolve));
+      console.log(`http://localhost:${(server.address() as { port: number }).port}/ で表示しています。止めるときは Ctrl+C。`);
+      return await new Promise<number>((resolve) => server.once("close", () => resolve(0)));
     }
     case "status": {
       const { deck, issues } = loadDeck(deckDir(target));
