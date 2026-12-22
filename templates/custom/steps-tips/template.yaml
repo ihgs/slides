@@ -1,0 +1,32 @@
+version: 1
+id: steps-tips
+name: 手順（Tips つき）
+use_when: 順序のある 3〜4 段階の手順を示し、手順とは別に、前もっての準備やコツなど補足を 1 つ添えたい
+avoid_when: 補足がない（ベースの steps を使う）、補足が 2 つ以上ある、または補足が手順の 1 段として順序に入る
+roles: [content]
+slots:
+  title:
+    type: text
+    required: true
+    max_chars: 34
+    default_from: title
+  lead:
+    type: text
+    required: false
+    max_chars: 52
+    default_from: message
+  steps:
+    type: items
+    required: true
+    min_items: 3
+    max_items: 4
+    fields:
+      label: { type: text, required: false, max_chars: 10 }
+      heading: { type: text, required: true, max_chars: 16 }
+      text: { type: text, required: false, max_chars: 45 }
+  tips:
+    type: group
+    required: true
+    fields:
+      label: { type: text, required: true, max_chars: 8 }
+      text: { type: text, required: true, max_chars: 70 }

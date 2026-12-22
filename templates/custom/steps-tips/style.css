@@ -1,0 +1,56 @@
+.t-steps-tips .body {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  row-gap: var(--sp-4);
+  min-height: 0;
+}
+.t-steps-tips .steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: var(--sp-4);
+  align-content: safe center;
+}
+.t-steps-tips li { position: relative; }
+.t-steps-tips .number {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--sp-3);
+  font-weight: 700;
+  color: var(--c-on-primary);
+  background: var(--c-primary);
+  border-radius: 50%;
+}
+.t-steps-tips li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: 60px;
+  right: calc(var(--sp-4) * -1 + 12px);
+  height: 2px;
+  background: var(--c-border);
+}
+.t-steps-tips .label { font-size: var(--fs-small); color: var(--c-muted); }
+.t-steps-tips h2 { font-size: var(--fs-body); line-height: 1.4; }
+.t-steps-tips .text { margin-top: var(--sp-2); font-size: var(--fs-small); }
+/* 幅の狭い列では、文節で改行すると行の長さが不ぞろいになる */
+.t-steps-tips .text { word-break: normal; }
+
+.t-steps-tips .tips {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-4);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--c-surface);
+  border-left: var(--sp-1) solid var(--c-primary);
+  border-radius: var(--radius);
+}
+.t-steps-tips .tips-label {
+  flex: none;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--c-primary);
+}
+.t-steps-tips .tips-text { font-size: var(--fs-small); }
