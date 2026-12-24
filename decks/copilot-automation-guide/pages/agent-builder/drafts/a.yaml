@@ -1,0 +1,18 @@
+version: 1
+page: agent-builder
+concept: できることと限界を 4 点で並べ、Copilot Studio への出口を添える案。
+template: bullets-src
+slots:
+  points:
+    - text: 文章の指示で宣言型エージェントを作る
+      detail: 知識源は SharePoint と Copilot コネクター
+    - text: スキルを追加できる
+      detail: カスタムスキルはプレビュー
+    - text: 外部サービスと連携するアクションは作れない
+      detail: 必要なら Copilot Studio にコピーする
+    - text: 顧客向けの外部チャネルには出せない
+      detail: 公開は組織内の共有と org カタログ経由
+  sources:
+    - name: Agent Builder overview
+      url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/agent-builder
+      date: 更新日 2026-11-16

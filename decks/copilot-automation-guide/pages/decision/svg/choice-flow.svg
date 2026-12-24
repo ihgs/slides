@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 360">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-primary)"/>
+    </marker>
+  </defs>
+
+  <!-- 質問どうしを結ぶ矢印 -->
+  <g stroke="var(--c-primary)" stroke-width="3" fill="none">
+    <path d="M186 50 L218 50" marker-end="url(#arrow)"/>
+    <path d="M390 50 L434 50" marker-end="url(#arrow)"/>
+    <path d="M690 50 L758 50" marker-end="url(#arrow)"/>
+    <path d="M970 50 L1028 50" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- 答えへの幹線 -->
+  <g stroke="var(--c-muted)" stroke-width="2" fill="none">
+    <path d="M20 92 L20 286 M20 162 L34 162 M20 286 L34 286"/>
+    <path d="M252 92 L252 193 M280 131 L290 131 M280 193 L290 193"/>
+    <path d="M473 92 L473 317 M506 131 L516 131 M506 193 L516 193 M506 255 L516 255 M506 317 L516 317"/>
+    <path d="M791 92 L791 255 M818 255 L828 255"/>
+  </g>
+  <path d="M919 92 L919 112" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="3 5" fill="none"/>
+
+  <!-- 質問の箱 -->
+  <g fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2">
+    <rect x="10" y="8" width="170" height="84" rx="10"/>
+    <rect x="224" y="8" width="160" height="84" rx="10"/>
+    <rect x="440" y="8" width="244" height="84" rx="10"/>
+    <rect x="764" y="8" width="200" height="84" rx="10"/>
+  </g>
+  <g font-size="18" font-weight="700" fill="var(--c-primary)" text-anchor="middle">
+    <text x="95" y="29">質問 1</text>
+    <text x="304" y="29">質問 2</text>
+    <text x="562" y="29">質問 3</text>
+    <text x="864" y="29">質問 4</text>
+  </g>
+  <g font-size="20" fill="var(--c-text)" text-anchor="middle">
+    <text x="95" y="56">対話か、<tspan x="95" dy="22">決まった処理か</tspan></text>
+    <text x="304" y="56">外部チャネル・<tspan x="304" dy="22">操作</tspan></text>
+    <text x="562" y="68">手順は決まって短い？</text>
+    <text x="864" y="56">Microsoft 以外の</text>
+    <text x="864" y="78">サービスを使う</text>
+  </g>
+
+  <!-- 答えの札 -->
+  <g fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2">
+    <rect x="224" y="116" width="56" height="30" rx="15"/>
+    <rect x="224" y="178" width="56" height="30" rx="15"/>
+    <rect x="440" y="116" width="66" height="30" rx="15"/>
+    <rect x="440" y="178" width="66" height="30" rx="15"/>
+    <rect x="440" y="240" width="66" height="30" rx="15"/>
+    <rect x="440" y="302" width="66" height="30" rx="15"/>
+    <rect x="764" y="240" width="54" height="30" rx="15"/>
+  </g>
+  <g font-size="18" fill="var(--c-text)" text-anchor="middle">
+    <text x="252" y="137">要る</text>
+    <text x="252" y="199">不要</text>
+    <text x="473" y="137">はい</text>
+    <text x="473" y="199">いいえ</text>
+    <text x="473" y="261">はい</text>
+    <text x="473" y="323">いいえ</text>
+    <text x="791" y="261">使う</text>
+  </g>
+
+  <!-- エージェント: 角丸、bot、主役の色の縁 -->
+  <g fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="2">
+    <rect x="34" y="135" width="164" height="54" rx="14"/>
+    <rect x="290" y="104" width="128" height="54" rx="14"/>
+    <rect x="290" y="166" width="128" height="54" rx="14" stroke-dasharray="7 4"/>
+    <rect x="516" y="104" width="222" height="54" rx="14"/>
+    <rect x="516" y="166" width="222" height="54" rx="14"/>
+  </g>
+  <g color="var(--c-primary)">
+    <use href="icon:bot" x="42" y="146" width="32" height="32"/>
+    <use href="icon:bot" x="298" y="115" width="32" height="32"/>
+    <use href="icon:bot" x="298" y="177" width="32" height="32"/>
+    <use href="icon:bot" x="524" y="115" width="32" height="32"/>
+    <use href="icon:bot" x="524" y="177" width="32" height="32"/>
+  </g>
+
+  <!-- ワークフロー: 角の立った長方形、workflow、副の色の縁 -->
+  <g fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="2">
+    <rect x="34" y="259" width="164" height="54"/>
+    <rect x="516" y="228" width="222" height="54"/>
+    <rect x="516" y="290" width="222" height="54"/>
+    <rect x="828" y="228" width="194" height="54" stroke-dasharray="7 4"/>
+  </g>
+  <g color="var(--c-accent)">
+    <use href="icon:workflow" x="42" y="270" width="32" height="32"/>
+    <use href="icon:workflow" x="524" y="239" width="32" height="32"/>
+    <use href="icon:workflow" x="524" y="301" width="32" height="32"/>
+    <use href="icon:workflow" x="836" y="239" width="32" height="32"/>
+  </g>
+
+  <!-- 答えの文字 -->
+  <g font-size="18" fill="var(--c-text)">
+    <text x="80" y="168">対話</text>
+    <text x="80" y="292">決まった処理</text>
+    <text x="336" y="125">Copilot<tspan x="336" dy="22">Studio</tspan></text>
+    <text x="336" y="187">Agent<tspan x="336" dy="22">Builder</tspan></text>
+    <text x="562" y="137">標準ハーネス</text>
+    <text x="562" y="182">Microsoft Copilot<tspan x="562" dy="22">ハーネス</tspan></text>
+    <text x="562" y="261">エージェントフロー</text>
+    <text x="562" y="323">新ワークフロー</text>
+    <text x="874" y="250">Power Automate<tspan x="874" dy="22">も候補</tspan></text>
+  </g>
+
+  <!-- 注記 -->
+  <rect x="814" y="112" width="210" height="38" rx="19" fill="var(--c-bg)" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="2 4"/>
+  <text x="919" y="137" text-anchor="middle" font-size="18" fill="var(--c-muted)">Workflows は非対応</text>
+
+  <!-- 締めの札 -->
+  <rect x="1034" y="8" width="124" height="336" rx="12" fill="var(--c-primary)"/>
+  <text x="1096" y="168" text-anchor="middle" font-size="22" font-weight="700" fill="var(--c-on-primary)">候補は<tspan x="1096" dy="34">1〜2 機能</tspan></text>
+</svg>

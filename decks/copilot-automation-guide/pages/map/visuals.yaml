@@ -1,0 +1,20 @@
+version: 1
+page: map
+status: approved
+decision: 7 機能が「Copilot Studio の 4 種類」と「別枠の 3 つ」に分かれ、さらに 2 組のハーネスの組があることは、包含関係と対応を図にすると文章より早く伝わるため、図を使う
+visuals:
+  - id: feature-map
+    kind: diagram
+    purpose: 7 機能の分け方（枠の内と外）と、標準ハーネスとエージェントフロー、Microsoft Copilot ハーネスと新ワークフローがそれぞれ組になっていることを一目で示す
+    description: |
+      【形の約束（全ページ共通）】エージェントは角を丸くした長方形に bot のアイコンを添え、主役の色にする。ワークフローは角の立った長方形に workflow のアイコンを添え、副の色にする。別枠は塗りのない破線の枠で囲む。
+      左 3 分の 2 に、実線の大きな枠「Copilot Studio」を置き、枠の見出しは左上に付ける。枠の内側は 2 列 × 2 行。
+      上の行は左から「標準ハーネス」「Microsoft Copilot ハーネス」（どちらもエージェントの形）。
+      下の行は同じ列に「エージェントフロー」（標準ハーネスの下）「新ワークフロー」（Microsoft Copilot ハーネスの下）（どちらもワークフローの形）。
+      同じ列の上下は、短い実線でつなぎ、ハーネスの組であることを示す。左端に「エージェント」「ワークフロー」の行見出しを控えめに添える。
+      右 3 分の 1 に、破線の枠「別枠」を置く。内側に上から「Agent Builder」（エージェントの形）、「Workflows」（ワークフローの形）、「Power Automate」（ワークフローの形）を縦に並べる。
+      目立たせるのは「Copilot Studio」の枠（枠線を太くする）。別枠のほうは控えめにする。
+    labels: [Copilot Studio, 別枠, エージェント, ワークフロー, 標準ハーネス, Microsoft Copilot ハーネス, エージェントフロー, 新ワークフロー, Agent Builder, Workflows, Power Automate]
+    icons: [bot, workflow]
+    aspect: landscape
+    alt: Copilot Studio の枠に標準ハーネスとエージェントフロー、Microsoft Copilot ハーネスと新ワークフローの 2 組があり、枠の外の別枠に Agent Builder、Workflows、Power Automate がある図

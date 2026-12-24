@@ -1,0 +1,11 @@
+version: 1
+page: map
+concept: 7 機能の分け方を図 1 枚で見せ、出典を下に添える案。
+template: visual-full-src
+slots:
+  visual:
+    ref: feature-map
+  sources:
+    - name: Harnesses in Copilot Studio
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview
+      date: 更新日 2026-11-27

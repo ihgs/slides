@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 360">
+  <!-- Copilot Studio の枠 -->
+  <rect x="10" y="10" width="760" height="340" rx="12" fill="none" stroke="var(--c-muted)" stroke-width="2"/>
+  <text x="30" y="42" font-size="22" font-weight="700" fill="var(--c-text)">Copilot Studio</text>
+
+  <!-- 上の行: エージェントの形 -->
+  <rect x="28" y="66" width="350" height="75" rx="18" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:bot" x="42" y="85.5" width="36" height="36" color="var(--c-primary)"/>
+  <text x="86" y="110.5" font-size="20" fill="var(--c-text)">標準ハーネス</text>
+  <rect x="402" y="66" width="350" height="75" rx="18" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:bot" x="416" y="85.5" width="36" height="36" color="var(--c-primary)"/>
+  <text x="460" y="110.5" font-size="20" fill="var(--c-text)">Microsoft Copilot ハーネス</text>
+
+  <!-- 組をつなぐ線 -->
+  <path d="M203 141 L203 191" stroke="var(--c-muted)" stroke-width="2"/>
+  <path d="M577 141 L577 191" stroke="var(--c-muted)" stroke-width="2"/>
+
+  <!-- 下の行: ワークフローの形 -->
+  <rect x="28" y="191" width="350" height="75" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="5"/>
+  <use href="icon:workflow" x="44" y="210.5" width="36" height="36" color="var(--c-accent)"/>
+  <text x="90" y="235.5" font-size="20" font-weight="700" fill="var(--c-text)">エージェントフロー</text>
+  <rect x="402" y="191" width="350" height="75" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="5"/>
+  <use href="icon:workflow" x="418" y="210.5" width="36" height="36" color="var(--c-accent)"/>
+  <text x="464" y="235.5" font-size="20" font-weight="700" fill="var(--c-text)">新ワークフロー</text>
+
+  <!-- 札 -->
+  <rect x="35" y="282" width="336" height="40" rx="20" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="203" y="307.9" text-anchor="middle" font-size="17" fill="var(--c-text)">標準ハーネスの機能</text>
+  <rect x="409" y="282" width="336" height="40" rx="20" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="577" y="307.9" text-anchor="middle" font-size="17" fill="var(--c-text)">Microsoft Copilot ハーネスの機能</text>
+
+  <!-- 別枠 -->
+  <rect x="870" y="10" width="288" height="340" rx="12" fill="none" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="890" y="42" font-size="22" font-weight="700" fill="var(--c-text)">別枠</text>
+  <rect x="890" y="100" width="248" height="75" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="5"/>
+  <use href="icon:workflow" x="906" y="119.5" width="36" height="36" color="var(--c-accent)"/>
+  <text x="952" y="144.5" font-size="20" font-weight="700" fill="var(--c-text)">Workflows</text>
+  <rect x="930" y="195" width="168" height="40" rx="20" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="1014" y="220.9" text-anchor="middle" font-size="17" fill="var(--c-text)">Frontier 先行提供</text>
+  <rect x="930" y="245" width="168" height="40" rx="20" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="1014" y="270.9" text-anchor="middle" font-size="17" fill="var(--c-text)">共有できない</text>
+
+  <!-- 枠の外であることを示す札 -->
+  <rect x="774" y="121" width="92" height="32" rx="16" fill="var(--c-bg)" stroke="var(--c-accent)" stroke-width="2"/>
+  <text x="820" y="143" text-anchor="middle" font-size="17" fill="var(--c-text)">別の機能</text>
+</svg>

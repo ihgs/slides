@@ -1,0 +1,14 @@
+version: 1
+page: standard-orchestration
+concept: クラシックと生成型の動き方の違いを、図で見せる案。
+template: visual-full-src
+slots:
+  visual:
+    ref: classic-vs-generative
+  sources:
+    - name: Understand orchestration patterns
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/understand-harnesses
+      date: 更新日 2026-11-24
+    - name: Orchestrate agent behavior with generative AI
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions
+      date: 更新日 2026-11-10

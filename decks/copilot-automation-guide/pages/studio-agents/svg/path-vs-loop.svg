@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 360">
+  <defs>
+    <marker id="ah-muted" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-muted)"/>
+    </marker>
+    <marker id="ah-primary" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-primary)"/>
+    </marker>
+  </defs>
+
+  <!-- region frames -->
+  <rect x="10" y="10" width="564" height="340" rx="14" fill="none" stroke="var(--c-border)" stroke-width="2"/>
+  <rect x="594" y="10" width="564" height="340" rx="14" fill="none" stroke="var(--c-primary)" stroke-width="3"/>
+
+  <!-- headings (agents) -->
+  <rect x="142" y="24" width="300" height="58" rx="16" fill="var(--c-primary)"/>
+  <use href="icon:bot" x="160" y="35" width="36" height="36" color="var(--c-on-primary)"/>
+  <text x="312" y="60" text-anchor="middle" font-size="22" font-weight="700" fill="var(--c-on-primary)">標準ハーネス</text>
+  <rect x="656" y="24" width="440" height="58" rx="16" fill="var(--c-primary)"/>
+  <use href="icon:bot" x="674" y="35" width="36" height="36" color="var(--c-on-primary)"/>
+  <text x="896" y="60" text-anchor="middle" font-size="22" font-weight="700" fill="var(--c-on-primary)">Microsoft Copilot ハーネス</text>
+
+  <!-- left: straight path -->
+  <rect x="30" y="168" width="140" height="62" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="100" y="206" text-anchor="middle" font-size="22" fill="var(--c-text)">トピック</text>
+  <rect x="222" y="168" width="140" height="62" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="292" y="206" text-anchor="middle" font-size="22" fill="var(--c-text)">規則</text>
+  <rect x="414" y="168" width="140" height="62" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="484" y="206" text-anchor="middle" font-size="22" fill="var(--c-text)">決めた経路</text>
+  <path d="M178 199 L214 199" stroke="var(--c-muted)" stroke-width="3" fill="none" marker-end="url(#ah-muted)"/>
+  <path d="M370 199 L406 199" stroke="var(--c-muted)" stroke-width="3" fill="none" marker-end="url(#ah-muted)"/>
+  <text x="292" y="332" text-anchor="middle" font-size="22" fill="var(--c-muted)">決めた経路に従う</text>
+
+  <!-- right: loop (clockwise) -->
+  <rect x="690" y="104" width="160" height="62" rx="8" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="2"/>
+  <text x="770" y="142" text-anchor="middle" font-size="22" fill="var(--c-text)">考える</text>
+  <rect x="902" y="104" width="160" height="62" rx="8" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="2"/>
+  <text x="982" y="142" text-anchor="middle" font-size="22" fill="var(--c-text)">道具を呼ぶ</text>
+  <rect x="902" y="232" width="160" height="62" rx="8" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="2"/>
+  <text x="982" y="270" text-anchor="middle" font-size="22" fill="var(--c-text)">結果を見る</text>
+  <rect x="690" y="232" width="160" height="62" rx="8" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="2"/>
+  <text x="770" y="270" text-anchor="middle" font-size="22" fill="var(--c-text)">次を決める</text>
+
+  <!-- 考える -> 道具を呼ぶ -->
+  <path d="M858 135 L894 135" stroke="var(--c-primary)" stroke-width="3" fill="none" marker-end="url(#ah-primary)"/>
+  <!-- 道具を呼ぶ -> 結果を見る -->
+  <path d="M982 174 L982 224" stroke="var(--c-primary)" stroke-width="3" fill="none" marker-end="url(#ah-primary)"/>
+  <!-- 結果を見る -> 次を決める -->
+  <path d="M894 263 L858 263" stroke="var(--c-primary)" stroke-width="3" fill="none" marker-end="url(#ah-primary)"/>
+  <!-- 次を決める -> 考える (return, thick) -->
+  <path d="M770 224 L770 176" stroke="var(--c-primary)" stroke-width="6" fill="none" marker-end="url(#ah-primary)"/>
+
+  <!-- repeat icon in the center -->
+  <use href="icon:repeat" x="848" y="171" width="56" height="56" color="var(--c-primary)"/>
+  <text x="876" y="332" text-anchor="middle" font-size="22" fill="var(--c-muted)">経路を決めない</text>
+</svg>

@@ -1,0 +1,14 @@
+version: 1
+page: studio-agents
+concept: 経路を決める標準と推論を繰り返す Microsoft Copilot の違いを、図で見せる案。
+template: visual-full-src
+slots:
+  visual:
+    ref: path-vs-loop
+  sources:
+    - name: Compare Copilot Studio agent harnesses
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness
+      date: 更新日 2026-12-21
+    - name: Harnesses in Copilot Studio
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview
+      date: 更新日 2026-11-27

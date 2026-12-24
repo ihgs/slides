@@ -1,0 +1,5 @@
+version: 1
+page: agent-builder
+status: approved
+decision: できることとできないことの列挙で、関係や流れの図がなくても message が伝わる。箇条書きか compare（できる、できない）で見せられるため、図は使わない
+visuals: []

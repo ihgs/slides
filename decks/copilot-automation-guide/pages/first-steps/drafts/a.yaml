@@ -1,0 +1,13 @@
+version: 1
+page: first-steps
+concept: 試し方の要点と、管理者に確認する 3 点を分けて示し、行動につなげる案。
+template: closing
+slots:
+  points:
+    - text: 自分の業務を 1 つ選び、4 つの質問で候補を 1〜2 機能に絞る（提案）
+    - text: プレビューや Frontier の機能は、本番に入れる前に最新の状態を確認する
+    - text: 見直し方は、出典一覧のページに書いてある
+  next_actions:
+    - text: 管理者に確認、ライセンスと Copilot クレジットの容量
+    - text: 管理者に確認、DLP と環境の設定
+    - text: 管理者に確認、日本のテナントでの提供状況

@@ -1,0 +1,33 @@
+version: 1
+page: good-fit
+concept: 7 機能の得意な作業を、機能名つきの 1 行ずつで縦に並べる案。
+template: rows-src
+slots:
+  rows:
+    - label: Agent Builder
+      text: 承認済みの社内資料にもとづく新人向け案内、プロジェクト情報の質問応答
+    - label: 標準ハーネス
+      text: 人事への問い合わせの受付と振り分け、社内ヘルプデスクの定型対応
+    - label: Microsoft Copilot ハーネス
+      text: 顧客との打ち合わせ準備、買掛金の照合と例外処理、運用監査
+    - label: エージェントフロー
+      text: マネージャーからメールが届いたら Teams に通知する、決まった手順の自動化
+    - label: 新ワークフロー
+      text: 承認、記録の作成、通知のような、手順が決まった処理
+    - label: Workflows
+      text: メールとリマインダーの送信、予定の管理、チームへの連絡の共有
+    - label: Power Automate
+      text: メール到着や毎日の SharePoint へのデータ登録など、予測できる繰り返し処理
+  sources:
+    - name: Compare Copilot Studio agent harnesses
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness
+      date: 更新日 2026-12-21
+    - name: Agent flows overview
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview
+      date: 更新日 2026-11-12
+    - name: Overview of cloud flows
+      url: https://learn.microsoft.com/en-us/power-automate/overview-cloud
+      date: 更新日 2026-12-02
+    - name: M365 Copilot now enables you to build apps and workflows
+      url: https://www.microsoft.com/en-us/microsoft-365/blog/2025/10/28/microsoft-365-copilot-now-enables-you-to-build-apps-and-workflows
+      date: 公開日 2025-10-28

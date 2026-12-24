@@ -1,0 +1,5 @@
+version: 1
+page: power-automate
+status: approved
+decision: クラウドフローの 3 種類とライセンスの数値の整理で、cards（3 種類）や metrics（1 日のアクション数）で見せられる。連携は integration のページで図にするため、ここでは図は使わない
+visuals: []

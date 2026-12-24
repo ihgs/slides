@@ -1,0 +1,314 @@
+version: 1
+id: copilot-automation-guide
+title: Copilot の自動化機能 使い分けガイド
+summary: Agent Builder、Copilot Studio のエージェント 2 種類とワークフロー 2 種類、Microsoft 365 Copilot の Workflows、Power Automate の機能差、向き不向き、連携を、出典と更新日つきで整理する。
+audience: 社内の推進担当と情報システム部門。Microsoft 365 は使っているが、Copilot Studio や Power Automate の違いは整理できていない
+goal: 業務の自動化に、どの機能を最初に試すかを自分で判断できるようになる
+tone: 見出し型。読んでもらう資料。落ち着いた、根拠を示す調子。機能は更新が速いので、各ページに出典と更新日を添える
+theme: default
+status: approved
+open_questions:
+  - 「エージェント 2 種類」を標準ハーネスと Microsoft Copilot ハーネスと仮定した（Customer Conversation ハーネスは 5 ページ目の補足だけ）
+  - 「ワークフロー 2 種類」を Copilot Studio のエージェントフローと新しいワークフロー形式と仮定した。Microsoft 365 Copilot の Workflows は別枠で扱う
+  - 自社のライセンス（Microsoft 365 Copilot、Copilot Studio の容量、Power Automate）が分からないため、課金は一般論にとどめる
+  - Microsoft Copilot ハーネスと新しいワークフロー形式が、一般提供かプレビューか、公式ページで確認できていない
+  - 更新日は Microsoft Learn のページのメタデータの日付で、本文の変更日とは限らない。サポート記事は月までの表示しかない
+  - 日本語環境と日本のテナントでの提供状況は確認できていない
+
+pages:
+  - id: cover
+    role: cover
+    title: Copilot の自動化機能 使い分けガイド
+    message: エージェントとワークフローを、調査日 2026-12-22 時点で整理しました
+    summary: 表題、調査日、副題（Agent Builder、Copilot Studio、Power Automate の比較）
+    selected_draft: a
+
+  - id: premise
+    role: content
+    title: この資料の前提
+    message: 機能は頻繁に変わるため、出典と更新日を付けて、調査日時点の内容を整理しています。
+    summary: 調べ方と読み方を示す。更新日は公式ページのメタデータの日付であり、本文が変わった日とは限らないことを伝える。月までしか分からない出典があることも断る
+    key_points:
+      - 調査日は 2026-12-22
+      - 出典は Microsoft Learn、Microsoft サポート、Microsoft ブログの公式ページ
+      - 各ページの下に、出典の名前、URL、更新日を同じ形で載せる
+      - Microsoft Learn の更新日は、ページのメタデータ（updated_at）の日付
+      - Microsoft サポート記事は月までの更新表示（2026 年 4 月）、ブログは公開日で、更新日とは性質が違う
+      - 公式ページに書かれていないことは断定せず、「公式ページに記載なし」と示す
+    selected_draft: a
+
+  - id: map
+    role: content
+    title: 全体マップ
+    message: 7 つの機能は、Copilot Studio の 4 種類と、別枠の 3 つに分けて整理できます。
+    summary: 対象の 7 機能を、依頼の軸（Copilot Studio のエージェント 2 種類とワークフロー 2 種類）と、別枠の 3 つに分けて一覧にする。標準ハーネスとエージェントフロー、Microsoft Copilot ハーネスと新ワークフローが、それぞれ同じハーネスの組になっていることも示す
+    key_points:
+      - Copilot Studio のエージェント 2 種類は、標準ハーネスと Microsoft Copilot ハーネス
+      - Copilot Studio のワークフロー 2 種類は、エージェントフロー（標準ハーネス側）と新しいワークフロー形式（Microsoft Copilot ハーネス側）
+      - 別枠 1 は Agent Builder（Microsoft 365 Copilot の中で作るエージェント。必要なら Copilot Studio にコピーする）
+      - 別枠 2 は Microsoft 365 Copilot の Workflows エージェント（Frontier 先行提供。自然言語でフローを作る）
+      - 別枠 3 は Power Automate のクラウドフロー
+      - 出典 Harnesses in Copilot Studio｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview｜更新日 2026-11-27
+    selected_draft: a
+
+  - id: agent-builder
+    role: content
+    title: Agent Builder
+    message: Microsoft 365 内で手軽に作れますが、外部サービスの操作は作れません。
+    summary: Agent Builder で何ができて、何ができないかを示す。組織内への共有と org カタログへの提出ができること、Copilot Studio へのコピーという出口があることを伝える
+    key_points:
+      - 宣言型エージェントを、文章での指示で作る。SharePoint と Copilot コネクターを知識源にできる
+      - スキルを追加できる（カスタムスキルはプレビュー）
+      - 外部サービスと連携するアクションは作れない。必要なら Copilot Studio にコピーする
+      - Teams のグループチャットと 1 対 1 チャットでは使えない
+      - 顧客向けの外部チャネルには出せず、組織内の共有と org カタログ経由の公開になる
+      - Dataverse の保存容量は消費しない
+      - 出典 Agent Builder overview｜https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/agent-builder｜更新日 2026-11-16
+    selected_draft: a
+
+  - id: studio-agents
+    role: content
+    title: Copilot Studio のエージェント
+    message: 標準は経路を作り込んで動かし、Microsoft Copilot は目標から次の手を自分で決めます。
+    summary: 標準ハーネスと Microsoft Copilot ハーネスの違いを示す。補足として Customer Conversation ハーネス（顧客向けの音声とチャット）にも触れる。標準ハーネスの動かし方（クラシックと生成型）は次のページで扱う
+    key_points:
+      - 標準ハーネスは、トピックと規則で決めた経路に従う。短く範囲の決まった作業、確立したチャネル、明示的な制御に向く
+      - Microsoft Copilot ハーネスの推論ループは、考える、道具を呼ぶ、結果を見る、次を決める、を繰り返し、経路を事前に決めない
+      - Microsoft Copilot ハーネスは、目標を手順に分解し、失敗時に再試行や別の経路を選ぶ。長時間の作業、大きなファイル、永続メモリ、Word、Excel、PowerPoint、PDF の作成と編集に対応する
+      - 単純な作業に Microsoft Copilot ハーネスを使うと、遅延と Copilot クレジットの消費が増え、成果は変わらないことがある
+      - 動いている標準ハーネスのエージェントは、明確な利点がない限り移行しなくてよい
+      - 補足、Customer Conversation ハーネスは、Web サイトのチャットや電話で顧客に応対し、人への引き継ぎができる
+      - 出典 Compare Copilot Studio agent harnesses｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness｜更新日 2026-12-21
+      - 出典 Harnesses in Copilot Studio｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview｜更新日 2026-11-27
+    relations:
+      - page: standard-orchestration
+        type: leads_to
+        note: 標準ハーネスの中身を、動かし方の 2 つのモードで詳しく見る
+    selected_draft: a
+
+  - id: standard-orchestration
+    role: content
+    title: 標準ハーネスの動かし方
+    message: 標準ハーネスは、トリガーフレーズで動くクラシックか、AI が計画する生成型を選べます。
+    summary: 標準ハーネスの 2 つのオーケストレーション（クラシックと生成型）を比べる。切り替え方と注意点を添える。Microsoft Copilot ハーネスの推論ループとの違いも示す
+    key_points:
+      - クラシックは、発話をトリガーフレーズと照合してトピックを動かす。一致しなければ知識検索、それもなければフォールバックのトピックの順。ツールはトピックの中からだけ呼べる。原則 1 つのトピックを選ぶ
+      - 生成型は新規作成の既定。トピック、ツール、他のエージェント、知識源の説明文をもとに AI が計画を立て、足りない入力を聞き返し、結果を 1 つの回答にまとめる。1 つの発話の複数の依頼にも対応できる
+      - 切り替えは、エージェントの設定の「生成 AI」で行う。管理者が環境で生成型を無効にすると、その環境ではクラシックだけになる
+      - 生成型は計画を繰り返すため、応答が遅くなることがある。既存のエージェントを切り替える前に、既知の制限（たとえばカスタムエンティティを入力に使えない）を確認する
+      - 標準ハーネスの生成型は、先に計画を立てて実行する。Microsoft Copilot ハーネスは、結果を見ながら次を決める
+      - 出典 Understand orchestration patterns｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/understand-harnesses｜更新日 2026-11-24
+      - 出典 Orchestrate agent behavior with generative AI｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions｜更新日 2026-11-10
+    relations:
+      - page: workflows
+        type: leads_to
+        note: 生成型のエージェントは、エージェントフローをツールとして呼び出せる。決まった処理はワークフローに任せる
+    selected_draft: a
+
+  - id: workflows
+    role: content
+    title: ワークフローの 2 種類
+    message: エージェントフローは標準ハーネス側、新ワークフローは Microsoft Copilot 側の形式です。
+    summary: Copilot Studio の 2 種類のワークフローを比べ、Microsoft 365 Copilot の Workflows との違いも示す。名前が似ているので混同しないように整理する
+    key_points:
+      - エージェントフローは標準ハーネスの機能。クラシックなエージェントと同じ画面で作り、Power Automate のクラウドフローから変換できる（変換は一方向で、元に戻せない）
+      - 新しいワークフロー形式は Microsoft Copilot ハーネスの機能。新しいキャンバス、AI アクション、エージェントへの引き継ぎ、ノード単位のテストがある。Power Automate のフローは新形式に変換できない
+      - 新ワークフローには Python コードのステップがある（プレビュー）
+      - どちらも、エージェントから呼び出すトリガーを付けるとエージェントのツールになる。実行したアクションごとに Copilot Studio の容量を消費する
+      - Microsoft 365 Copilot の Workflows は別の機能。Frontier 先行提供で、自然言語で作る。共有できず、Microsoft 以外のコネクターとカスタムコネクターには対応しない
+      - 出典 Agent flows overview｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview｜更新日 2026-11-12
+      - 出典 Workflows overview (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview｜更新日 2026-12-07
+      - 出典 Get started with Workflows in Microsoft Copilot（Microsoft サポート記事）｜https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-workflows-in-microsoft-365-copilot｜更新表示 2026 年 4 月（月まで）
+    selected_draft: a
+
+  - id: power-automate
+    role: content
+    title: Power Automate
+    message: プレミアムコネクターやカスタムコネクターまで扱える、フローの基盤です。
+    summary: クラウドフローの種類、コネクターとライセンスの考え方を示す。Copilot Studio のフローとの関係は連携のページで扱う
+    key_points:
+      - クラウドフローは自動、インスタント、スケジュールの 3 種類
+      - Free ライセンスは標準コネクターのみで、共有はできない。Premium ライセンスは標準、プレミアム、カスタムのコネクターが使える
+      - Process ライセンスはクラウドフロー単位に割り当てる容量ライセンス。1 ライセンスで 1 日 25 万アクション。プレミアムとカスタムのコネクターも、起動したユーザーのライセンスに関係なく使える
+      - Premium ライセンスは 1 ユーザーあたり 1 日 4 万アクション
+      - デスクトップフロー（RPA）も扱える
+      - 出典 Overview of cloud flows｜https://learn.microsoft.com/en-us/power-automate/overview-cloud｜更新日 2026-12-02
+      - 出典 Types of Power Automate licenses｜https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types｜更新日 2026-09-22
+    selected_draft: a
+
+  - id: comparison-agents
+    role: content
+    title: エージェントの機能差
+    message: エージェント 3 つは、作る場所、外部連携、公開先、課金で分かれます。
+    summary: エージェント 3 つ（Agent Builder、標準ハーネス、Microsoft Copilot ハーネス）を横に並べた比較表。観点は作る場所、外部連携、公開先、課金と管理。公式ページに書かれていない欄は「公式ページに記載なし」とする
+    key_points:
+      - Agent Builder は Microsoft 365 Copilot の画面で作り、外部アクションは作れず、Microsoft 365 のエージェント管理で統制する。公開先は組織内の共有と org カタログ
+      - Copilot Studio は Power Platform の環境とコネクターの管理で統制し、社内外のユーザーに出せる（公開先はハーネスによる）
+      - 標準ハーネスの課金は従来の Copilot Studio ライセンス、Microsoft Copilot ハーネスは使用量課金（Copilot クレジット）
+      - 出典 Choose between Agent Builder and Copilot Studio｜https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience｜更新日 2026-11-16
+      - 出典 Compare Copilot Studio agent harnesses｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness｜更新日 2026-12-21
+    relations:
+      - page: comparison-flows
+        type: leads_to
+        note: エージェントの比較のあと、フローの 4 つを同じ観点で比べる
+    selected_draft: a
+
+  - id: comparison-flows
+    role: content
+    title: フローの機能差
+    message: フロー 4 つは、動く基盤、課金、使えるコネクター、共有で分かれます。
+    summary: フロー 4 つ（エージェントフロー、新ワークフロー、Microsoft 365 Copilot の Workflows、Power Automate のクラウドフロー）を横に並べた比較表。観点は動く基盤、課金、コネクター、共有、変換。公式ページに書かれていない欄は「公式ページに記載なし」とする
+    key_points:
+      - エージェントフローは標準ハーネス側。実行したアクションごとに Copilot Studio の容量を使う。Power Automate のクラウドフローから変換できる（一方向）。コネクターは Microsoft 365、Microsoft 以外、カスタム
+      - 新ワークフローは Microsoft Copilot ハーネス側。実行したアクションごとに Copilot Studio の容量を使う。Power Automate のフローからは変換できない。コネクターは Microsoft 365、Microsoft 以外、カスタム
+      - Microsoft 365 Copilot の Workflows は Frontier 先行提供。共有できず、Microsoft 以外のコネクターとカスタムコネクターには対応しない。Power Platform の環境に保存され、Power Automate には表示されない
+      - Power Automate のクラウドフローは Power Automate のライセンスで動く（コネクターとライセンスの詳細は 8 ページ目）
+      - 出典 Agent flows overview｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview｜更新日 2026-11-12
+      - 出典 Workflows overview (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview｜更新日 2026-12-07
+      - 出典 Get started with Workflows in Microsoft Copilot（Microsoft サポート記事）｜https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-workflows-in-microsoft-365-copilot｜更新表示 2026 年 4 月（月まで）
+    relations:
+      - page: map
+        type: details
+        note: 全体マップのうち、ワークフローと別枠の 4 つを、同じ観点で比べる
+    selected_draft: a
+
+  - id: good-fit
+    role: content
+    title: 向いている作業
+    message: 個人の質問応答から、定型処理、長い業務まで、得意な作業が機能ごとに違います。
+    summary: 7 機能すべてについて、公式ページの例をもとに向いている作業を示す。公式ページに例がないものは、作らずに「公式ページに記載なし」と書く
+    key_points:
+      - Agent Builder は、承認済みの社内資料にもとづく新人向け案内やプロジェクト情報の質問応答（公式の例）
+      - 標準ハーネスは、人事への問い合わせの受付と振り分け、社内ヘルプデスクの定型対応（公式の例）
+      - Microsoft Copilot ハーネスは、顧客との打ち合わせ準備、買掛金の照合と例外処理、運用監査（公式の例）
+      - エージェントフローは、マネージャーからメールが届いたら Teams に通知する、のような決まった手順の自動化（公式の例）。トリガーはオンデマンド、スケジュール、イベント
+      - 新ワークフローは、承認、記録の作成、通知のような、手順が決まった処理（買掛金処理の例で、決まった部分をワークフローに残す）。トリガーはオンデマンド、スケジュール、イベント
+      - Microsoft 365 Copilot の Workflows は、メールとリマインダーの送信、予定の管理、チームへの連絡の共有（ブログの例）
+      - Power Automate は、メールの到着や毎日の SharePoint へのデータ登録のような、予測できる繰り返し処理（公式の例）
+      - 出典 Compare Copilot Studio agent harnesses｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness｜更新日 2026-12-21
+      - 出典 Agent flows overview｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview｜更新日 2026-11-12
+      - 出典 Overview of cloud flows｜https://learn.microsoft.com/en-us/power-automate/overview-cloud｜更新日 2026-12-02
+      - 出典 Microsoft 365 Copilot now enables you to build apps and workflows（Microsoft ブログ）｜https://www.microsoft.com/en-us/microsoft-365/blog/2025/10/28/microsoft-365-copilot-now-enables-you-to-build-apps-and-workflows/｜公開日 2025-10-28（更新日の表示なし）
+    selected_draft: a
+
+  - id: poor-fit
+    role: content
+    title: 向いていない作業
+    message: 苦手な作業を知っておくと、最初から別の機能を選べます。
+    summary: 7 機能すべてについて、公式ページで制約として書かれていることを示し、その場合に選ぶ機能を添える。公式ページに「向かない作業」の記載がないものは、そう書いたうえで、確認できた制約だけを載せる
+    key_points:
+      - Agent Builder は、外部サービスの操作、顧客向けチャネル、Teams のグループチャットと 1 対 1 チャットでの利用に向かない。代わりに Copilot Studio
+      - 標準ハーネスは、長時間で複数のシステムをまたぐ作業や、想定外の状況への対応に向かない。例外の処理を自分で作り込む必要がある。代わりに Microsoft Copilot ハーネス
+      - Microsoft Copilot ハーネスは、軽い応答や単純な作業に向かない。遅延とクレジット消費が増える。公式ページは、必要な機能とチャネルを自分で確認するよう求めている
+      - エージェントフローは、向かない作業の記載が公式ページにない。確認できた制約は、容量（Copilot クレジット）がない環境では新しい実行がブロックされること
+      - 新ワークフローは、向かない作業の記載が公式ページにない。確認できた制約は、Power Automate のフローから変換できないこと（変換できるのはエージェントフローだけ）と、容量がないとテスト実行もブロックされること
+      - Microsoft 365 Copilot の Workflows は、Microsoft 以外のサービス、カスタムコネクター、共有に向かない。代わりに Power Automate
+      - Power Automate は、向かない作業の記載が、確認したページにない。確認できた制約は、Free ライセンスではプレミアムコネクターを使えないこと
+      - 出典 Compare Copilot Studio agent harnesses｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness｜更新日 2026-12-21
+      - 出典 Agent flows overview｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview｜更新日 2026-11-12
+      - 出典 Workflows overview (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview｜更新日 2026-12-07
+      - 出典 Types of Power Automate licenses｜https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types｜更新日 2026-09-22
+      - 出典 Get started with Workflows in Microsoft Copilot（Microsoft サポート記事）｜https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-workflows-in-microsoft-365-copilot｜更新表示 2026 年 4 月（月まで）
+    selected_draft: a
+
+  - id: integration
+    role: content
+    title: 機能間の連携
+    message: 機能は組み合わせて使えます。ただし、戻せない変換もあります。
+    summary: 機能どうしのつながりを、方向つきで示す。コピー、呼び出し、変換のどれにあたるかと、戻せるかどうかを添える
+    key_points:
+      - Agent Builder から Copilot Studio へコピーできる。コピーは同期されない別の複製で、一部の知識源と機能は再設定が必要
+      - Copilot Studio のエージェントは、「エージェントが呼び出す」トリガーを持つエージェントフローまたは新ワークフローを、ツールとして使える
+      - フローの中で「エージェントを呼ぶ」アクションを使える（AI アクション）
+      - Power Automate のクラウドフローは、ソリューションに入れてプランを Copilot Studio に変えると、エージェントフローに変換できる。一方向で、元に戻せない。変換後も Power Automate から開ける
+      - Power Automate のフローから、自律型のエージェントを起動できる（実行分は課金対象になりうる）
+      - Microsoft 365 Copilot の Workflows で作ったフローは、Power Platform の環境に保存され、Workflows の画面には出るが、Power Automate には表示されない
+      - 出典 Agent flows overview｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview｜更新日 2026-11-12
+      - 出典 Choose between Agent Builder and Copilot Studio｜https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience｜更新日 2026-11-16
+      - 出典 Workflows agent privacy and data subject request (DSR) FAQ｜https://learn.microsoft.com/en-us/copilot/manage/flow-builder-privacy-data-subject-request-faq｜更新日 2026-11-03
+    relations:
+      - page: decision
+        type: leads_to
+        note: 連携を踏まえて、どの機能から始めるかを決める
+    selected_draft: a
+
+  - id: decision
+    role: content
+    title: 選び方の道筋
+    message: 4 つの質問に答えると、最初に試す候補が 1〜2 機能に絞れます。
+    summary: 質問に答えて候補を絞る図の元になる内容。最初に、対話する相手（エージェント）か決まった処理（ワークフロー）かを選び、次に外部チャネルや外部サービスの要否、手順の長さ、Microsoft 以外のサービスの要否を聞く
+    key_points:
+      - 質問 1、作るのは対話する相手（エージェント）か、決まった処理（ワークフロー）か（こちらの整理）
+      - 質問 2、顧客向けの外部チャネルや、外部サービスの操作と業務の流れ（承認など）が要るか。要るなら Copilot Studio。要らず、指示と知識だけで足りるなら、エージェントは Agent Builder（公式の判断手順）
+      - 質問 3、手順が決まっていて短いか。決まっていて短いなら、エージェントは標準ハーネス、ワークフローはエージェントフロー。長く状況で変わるなら、エージェントは Microsoft Copilot ハーネス、ワークフローは新ワークフロー（公式の比較をもとにした整理）
+      - 質問 4、Microsoft 以外のサービスやプレミアムコネクターを使うか。使うなら、質問 1 から 3 の候補に加えて Power Automate も候補にする。Microsoft 365 Copilot の Workflows は Microsoft 以外のコネクターに対応しない（こちらの整理）
+      - 候補が複数残ったときは、今動いている仕組みと、確認できるライセンスと容量で決める
+      - 出典 Choose between Agent Builder and Copilot Studio｜https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience｜更新日 2026-11-16
+      - 出典 Compare Copilot Studio agent harnesses｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness｜更新日 2026-12-21
+      - 出典 Get started with Workflows in Microsoft Copilot（Microsoft サポート記事）｜https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-workflows-in-microsoft-365-copilot｜更新表示 2026 年 4 月（月まで）
+    selected_draft: a
+
+  - id: cautions
+    role: content
+    title: 導入前の注意
+    message: 課金と管理画面が機能ごとに違うため、導入前に管理者と確認が必要です。
+    summary: 導入前に確認する、課金、管理、状態、提供地域の観点を示す。日本のテナントでの提供状況は未確認であることも伝える
+    key_points:
+      - 課金、Agent Builder は、テナントに割り当てたライセンスで使える機能が決まる。標準ハーネスは従来の Copilot Studio ライセンス、Microsoft Copilot ハーネスと各ワークフローは Copilot クレジット、クラウドフローは Power Automate のライセンス
+      - エージェントフローをトピックから動かすと「クラシックの回答」1 回分、生成型で動かすと「自律的なアクション」1 回分とフローのアクション分を消費する
+      - Copilot クレジットが尽きると、新しいフローの実行はブロックされる（実行中のものは完了する）。従量課金の有効化を検討する
+      - 管理、Agent Builder は Microsoft 365 管理センター、Copilot Studio は Power Platform の環境とコネクターの管理
+      - Workflows は DLP ポリシーに SharePoint、Approvals、Teams、Planner、Outlook などのコネクターを含める必要がある
+      - 状態、Workflows は Frontier 先行提供で、米国と英語から。Agent Builder のカスタムスキル、新ワークフローのコードノードはプレビュー
+      - 提供地域、日本語環境と日本のテナントでの提供状況は、確認できていない。管理者に確認する
+      - 出典 Agent flows overview｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview｜更新日 2026-11-12
+      - 出典 Choose between Agent Builder and Copilot Studio｜https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience｜更新日 2026-11-16
+      - 出典 Get started with Workflows in Microsoft Copilot（Microsoft サポート記事）｜https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-workflows-in-microsoft-365-copilot｜更新表示 2026 年 4 月（月まで）
+    selected_draft: a
+
+  - id: sources
+    role: content
+    title: 出典一覧（1）
+    message: 各ページの根拠は、次の公式ページです。ここでは 13 件のうち、前半の 7 件を示します。
+    summary: 使った出典 13 件のうち、前半 7 件の一覧（名前、種類、更新日、URL、使ったページ）。後半は次のページ
+    key_points:
+      - Choose between Agent Builder and Copilot Studio｜Learn｜https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience｜2026-11-16
+      - Agent Builder overview｜Learn｜https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/agent-builder｜2026-11-16
+      - Harnesses in Copilot Studio｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview｜2026-11-27
+      - Compare Copilot Studio agent harnesses｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness｜2026-12-21
+      - Understand orchestration patterns｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/understand-harnesses｜2026-11-24
+      - Orchestrate agent behavior with generative AI｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions｜2026-11-10
+      - Agent flows overview｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview｜2026-11-12
+    selected_draft: a
+
+  - id: sources-more
+    role: content
+    title: 出典一覧（2）と見直し方
+    message: 後半の 6 件です。更新日が調査日より新しい出典から見直してください。
+    summary: 使った出典 13 件のうち、後半 6 件の一覧（名前、種類、更新日、URL、使ったページ）。一覧の下に、見直すときの手順を添える
+    key_points:
+      - Workflows overview (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview｜2026-12-07
+      - Overview of cloud flows｜Learn｜https://learn.microsoft.com/en-us/power-automate/overview-cloud｜2026-12-02
+      - Types of Power Automate licenses｜Learn｜https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types｜2026-09-22
+      - Workflows agent privacy and data subject request (DSR) FAQ｜Learn｜https://learn.microsoft.com/en-us/copilot/manage/flow-builder-privacy-data-subject-request-faq｜2026-11-03
+      - Get started with Workflows in Microsoft Copilot｜Microsoft サポート記事｜https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-workflows-in-microsoft-365-copilot｜更新表示 2026 年 4 月（月まで）
+      - Microsoft 365 Copilot now enables you to build apps and workflows｜Microsoft ブログ｜https://www.microsoft.com/en-us/microsoft-365/blog/2025/10/28/microsoft-365-copilot-now-enables-you-to-build-apps-and-workflows/｜公開日 2025-10-28（更新日の表示なし）
+      - 見直し方、更新日が 2026-12-22 より新しい出典を探し、そのページを使っているスライドを読み直す
+      - 先に見直すのは、プレビューや Frontier と書かれた機能（新ワークフロー、Workflows、カスタムスキル）
+    selected_draft: a
+
+  - id: first-steps
+    role: closing
+    title: 最初の一歩
+    message: 4 つの質問で候補を絞り、管理者への確認を済ませてから、小さく試しましょう。
+    summary: 選び方のページと導入前の注意のページを受けて、読者が次にとる行動をまとめる。新しい事実は足さない。管理者に確認する点と、試し方の提案を示す
+    key_points:
+      - 管理者に確認する 3 点、ライセンスと Copilot クレジットの容量、DLP と環境の設定、日本のテナントでの提供状況
+      - 自分の業務を 1 つ選び、選び方のページの 4 つの質問に当てはめて、候補を 1〜2 機能に絞る（こちらの提案）
+      - 状態がプレビューや Frontier の機能は、本番の業務に入れる前に、公式ページの最新の状態を確認する
+      - 見直し方は、出典一覧（2）のページに書いてある
+    relations:
+      - page: decision
+        type: supports
+        note: 選び方の結果を、確認と試行の行動につなげる
+    selected_draft: a

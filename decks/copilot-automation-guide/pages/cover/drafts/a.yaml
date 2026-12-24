@@ -1,0 +1,7 @@
+version: 1
+page: cover
+concept: 表題と調査日だけを示す、落ち着いた表紙。
+template: cover
+slots:
+  subtitle: Agent Builder、Copilot Studio、Power Automate の比較
+  meta: 調査日 2026-12-22

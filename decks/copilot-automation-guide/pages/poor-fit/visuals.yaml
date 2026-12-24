@@ -1,0 +1,5 @@
+version: 1
+page: poor-fit
+status: approved
+decision: 7 機能の制約と、代わりに選ぶ機能を並べる内容で、表のほうが比べやすい。table で見せ、図は使わない
+visuals: []

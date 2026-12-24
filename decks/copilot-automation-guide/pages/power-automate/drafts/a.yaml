@@ -1,0 +1,25 @@
+version: 1
+page: power-automate
+concept: フローの種類とライセンスの 4 区分を、同じ重みのカードで並べる案。
+template: cards-src
+slots:
+  cards:
+    - icon: workflow
+      heading: クラウドフロー
+      text: 自動、インスタント、スケジュールの 3 種類。デスクトップフロー（RPA）も扱える
+    - icon: user
+      heading: Free ライセンス
+      text: 標準コネクターのみで、共有はできない
+    - icon: crown
+      heading: Premium ライセンス
+      text: 標準、プレミアム、カスタムが使える。1 ユーザー 1 日 4 万アクション
+    - icon: gauge
+      heading: Process ライセンス
+      text: クラウドフロー単位の容量。1 ライセンスで 1 日 25 万アクション
+  sources:
+    - name: Overview of cloud flows
+      url: https://learn.microsoft.com/en-us/power-automate/overview-cloud
+      date: 更新日 2026-12-02
+    - name: Types of Power Automate licenses
+      url: https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types
+      date: 更新日 2026-09-22
