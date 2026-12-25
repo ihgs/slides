@@ -4,7 +4,7 @@ concept: 公式の例、役割分担、ツールにする方法、トリガー�
 template: rows2-src
 slots:
   rows:
-    - label: 【公式】公式の例
+    - label: 【公式】例（買掛金）
       text: 買掛金の照合は代表例。Excel の照合ファイルと承認用の資料を作り、予測できる承認、記録、通知の手順は、決まったワークフローに残せる
     - label: 【公式】役割分担
       text: スキルは組織の手順、ツールとワークフローはシステムへのアクセスと繰り返しの実行、メモリはユーザーごとの好みや訂正の保持
@@ -13,7 +13,7 @@ slots:
     - label: 【公式】トリガーと動作
       text: トリガーはオンデマンド、スケジュール、イベント。アクションは AI、人による情報の要求、制御、コード（Python、プレビュー）、コネクター
     - label: 【提案】作る順番
-      text: 1 成果と境界を決める 2 記録、通知、情報の要求を新ワークフローにする 3 手順をスキルにし、ツールを接続 4 不足のある請求書でテスト
+      text: ①成果と境界を決める ②記録、通知、情報の要求を新ワークフローに（承認は【未確認】、公式ページに記載なし）③手順をスキルにし、ツールを接続 ④不足のある請求書でテスト
   sources:
     - name: Compare Copilot Studio agent harnesses
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness

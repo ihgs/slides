@@ -8,6 +8,12 @@ tone: 見出し型。読んでもらう資料。落ち着いた、根拠を示�
 theme: default
 status: approved
 open_questions:
+  - 付録（標準ハーネスのナレッジソース）の出典の取得日は 2026-12-25。ナレッジソースの設定のページは、更新日が取得日と同じ日で、直前に変わった可能性がある
+  - 付録の「ナレッジソースの選び方」は、公式の比較表と制約から、こちらで整理したもので、公式の判断手順ではない
+  - 付録では、Power Platform コネクターをナレッジにする機能（プレビュー）と、ファイルグループ、コードインタープリター、Dataverse の複数行テキストとファイル列の検索（プレビュー）を扱わない
+  - 付録は、標準ハーネスだけが対象。Microsoft Copilot ハーネスのナレッジの扱いは確認していない。Agent Builder と Customer Conversation ハーネスは対象外
+  - 付録の生成型の「25 件」（サポートする入力数）と、「ナレッジソースの総数が 25 を超えると絞り込む」の関係は、公式ページに記載がない
+  - ナレッジを使う要求の課金（Microsoft Copilot の生成型回答のメッセージ料金）と、第 1 章の導入前の注意に書いたライセンスと容量との関係は、公式ページに記載がない
   - 「エージェント 2 種類」を標準ハーネスと Microsoft Copilot ハーネスと仮定した（Customer Conversation ハーネスは、Copilot Studio のエージェントのページの補足だけ）
   - 第 2 章のシナリオの業務の設定（部署、課題、データ）は、こちらで作った想定例で、実在の業務や公式の事例ではない。使う機能の説明と制約だけが、公式ページにもとづく
   - 第 2 章の設計の細部（新ワークフローの承認の扱い、変換したフローのトリガーの変更など）は、公式ページで確認できた範囲だけを書く。確認できないものは「公式ページに記載なし」とする
@@ -21,7 +27,7 @@ pages:
   - id: cover
     role: cover
     title: Copilot の自動化機能 使い分けガイド
-    message: エージェントとワークフローを、調査日 2026-12-22（第 1 章）と 2026-12-24（第 2 章）時点で整理しました
+    message: エージェントとワークフローを、調査日 2026-12-22（第 1 章）、2026-12-24（第 2 章）、2026-12-25（付録）時点で整理しました
     summary: 表題、調査日、副題（Agent Builder、Copilot Studio、Power Automate の比較）
     selected_draft: a
 
@@ -37,7 +43,7 @@ pages:
       - Microsoft Learn の更新日は、ページのメタデータ（updated_at）の日付
       - Microsoft サポート記事は月までの更新表示（2026 年 4 月）、ブログは公開日で、更新日とは性質が違う
       - 公式ページに書かれていないことは断定せず、「公式ページに記載なし」と示す
-      - 第 2 章の業務シナリオは、こちらで作った想定例。使う機能の説明と制約だけが公式ページにもとづく。第 2 章で追加した出典は、取得日が 2026-12-24
+      - 第 2 章の業務シナリオは、こちらで作った想定例。使う機能の説明と制約だけが公式ページにもとづく。第 2 章で追加した出典は取得日が 2026-12-24、付録で追加した出典は 2026-12-25
     selected_draft: a
 
   - id: chapter1
@@ -285,13 +291,13 @@ pages:
     role: section
     title: 第 2 章 業務シナリオ 5 本
     message: 7 機能を、単独と組み合わせで使う想定例を、設計まで示します。
-    summary: 第 2 章の扉。業務の設定は想定例で、使う機能の説明だけが公式ページにもとづくことを断る。各シナリオの構成（2 ページ）を予告する
+    summary: 第 2 章の扉。業務の設定は想定例で、使う機能の説明だけが公式ページにもとづくことを断る。各シナリオの構成（シナリオ 1、2 は 2 ページ、シナリオ 3〜5 は 3 ページ）を予告する
     key_points:
       - 凡例、【想定】はこちらで作った業務の設定。【公式】は公式ページで確認できた事実。【提案】はこちらの提案や整理で、公式の判断手順ではない。【未確認】は公式ページで確認できていないこと
       - 業務の設定（部署、課題、データ）は、こちらで作った想定例。実在の業務や公式の事例ではない
       - 使う機能の説明と制約は、公式ページで確認できたものだけ。確認できない設定は「公式ページに記載なし」と書く
-      - 第 2 章で追加した出典の取得日は 2026-12-24（第 1 章は 2026-12-22）
-      - 各シナリオは 2 ページ。1 ページ目は業務と機能の選び方、2 ページ目は設計（トリガー、作る順番、向かない点）
+      - 第 2 章で追加した出典の取得日は 2026-12-24（第 1 章は 2026-12-22、付録は 2026-12-25）
+      - シナリオ 1、2 は 2 ページ、シナリオ 3〜5 は 3 ページ。1 ページ目は業務と機能の選び方、その後は設計（トリガー、作る順番）と、向かない点や制約
     relations:
       - page: cautions
         type: leads_to
@@ -408,6 +414,9 @@ pages:
       - page: scenario3-design
         type: leads_to
         note: 選んだ機能で、どう作るかを見る
+      - page: appendix-choice
+        type: supports
+        note: 標準ハーネスにナレッジを足すときの選び方は、付録で詳しく示す
     selected_draft: a
 
   - id: scenario3-design
@@ -465,7 +474,7 @@ pages:
   - id: scenario4-design
     role: content
     title: シナリオ 4 の設計（1）部品と構成
-    message: 手順ではなく成果と規則を渡す設計です。
+    message: 判断は成果と境界で任せ、決まった手順はスキルとワークフローに置きます。
     summary: 役割分担、ワークフローをツールにする方法、トリガーとアクション、作る順番を示す。未確認の点と向かない点は、次のページ
     key_points:
       - 【公式】役割分担、スキルは組織の手順を書き込む。ツールとワークフローは、システムへのアクセスと繰り返しの実行を担う。メモリは、ユーザーごとの好みや訂正を、実行をまたいで保持する
@@ -570,11 +579,167 @@ pages:
         note: 第 1 章の導入前の注意が、5 本すべてにあてはまる
     selected_draft: a
 
+  - id: first-steps
+    role: closing
+    title: 最初の一歩
+    message: 4 つの質問で候補を絞り、管理者への確認を済ませてから、小さく試しましょう。
+    summary: 選び方のページと導入前の注意のページを受けて、読者が次にとる行動をまとめる。新しい事実は足さない。管理者に確認する点と、試し方の提案を示す。付録の存在を 1 行で知らせる
+    key_points:
+      - 管理者に確認する 3 点、ライセンスと Copilot クレジットの容量、DLP と環境の設定、日本のテナントでの提供状況
+      - 自分の業務を 1 つ選び、第 1 章の「選び方の道筋」の 4 つの質問に当てはめて、候補を 1〜2 機能に絞る（こちらの提案）
+      - 状態がプレビューや Frontier の機能は、本番の業務に入れる前に、公式ページの最新の状態を確認する
+      - 第 2 章の 5 本のうち、自分の業務に近い 1 本を選び、設計のページの「作る順番」と「向かない点」を当てはめて、試す範囲を決める（こちらの提案）
+      - 標準ハーネスのエージェントにナレッジを足すときは、付録の「ナレッジソースの選び方」を使う
+      - 見直し方は、出典一覧（5）のページに書いてある
+    relations:
+      - page: decision
+        type: supports
+        note: 選び方の結果を、確認と試行の行動につなげる
+      - page: chapter2-summary
+        type: supports
+        note: 第 2 章の 5 本から、試す範囲を決める
+      - page: appendix-choice
+        type: leads_to
+        note: ナレッジソースの選び方は、付録で詳しく示す
+    selected_draft: a
+
+  - id: appendix
+    role: section
+    title: 付録 標準ハーネスのナレッジソース
+    message: 標準ハーネスのナレッジソースを、選ぶ観点で整理します。
+    summary: 付録の扉。対象が標準ハーネスのナレッジソースであること、取得日、凡例を示す。対象外と扱わない機能は、次のページに書く
+    key_points:
+      - 対象は、Copilot Studio の標準ハーネスのナレッジソース
+      - 出典の取得日は 2026-12-25
+      - 凡例は第 2 章と同じ。【公式】は公式ページで確認した事実、【提案】はこちらの整理、【未確認】は確認できていないこと
+    selected_draft: a
+
+  - id: appendix-premise
+    role: content
+    title: 付録の対象と前提
+    message: 付録は標準ハーネスの参照用で、対象外と扱わない機能があります。
+    summary: 付録の位置づけ、対象、対象外、扱わない機能、流れを示す。読者が、付録の範囲を誤解しないようにする
+    key_points:
+      - 位置づけ、本編は第 2 章までで完結する。付録は、標準ハーネスのエージェントにナレッジを足すときの参照用
+      - 【公式】対象は、Copilot Studio の標準ハーネスのナレッジソース。公式ページが、標準ハーネスの機能と明記している。本編の「知識源」は、この付録の「ナレッジ」と同じもの
+      - 対象外、Agent Builder と Customer Conversation ハーネスのナレッジ。【未確認】Microsoft Copilot ハーネスのナレッジの扱いは確認していない
+      - 扱わない機能、Power Platform コネクターをナレッジにする機能（プレビュー）、ファイルグループ、コードインタープリター、Dataverse の複数行テキストとファイル列の検索（プレビュー）。公式ページを読んでいない、または本編の範囲外のため
+      - 流れ、全体像、種類ごとの違い、ナレッジソースの選び方、制限（上限）、設定と課金
+      - 出典 Knowledge sources summary｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio｜更新日 2026-12-04
+    relations:
+      - page: appendix-map
+        type: leads_to
+        note: 付録の本文は、全体像から始まる
+    selected_draft: a
+
+  - id: appendix-map
+    role: content
+    title: ナレッジソースの全体像
+    message: 5 つの種類は、データの置き場所と認証で分かれます。
+    summary: 標準ハーネスのナレッジソース 5 種類を、外部と内部、認証の有無で整理する。ほかにファイルやナレッジ記事をアップロードして使う方法があることと、扱わない機能を断る
+    key_points:
+      - 【公式】種類は 5 つ、公開 Web サイト（外部）、手元から直接アップロードしたファイル（公式の表では「ドキュメント」、内部）、SharePoint（内部）、Dataverse（内部）、コネクターによる企業データ（内部）
+      - 【公式】認証、公開 Web サイトとドキュメントは認証なし。SharePoint、Dataverse、コネクターは、エージェントの利用者の Microsoft Entra ID 認証で、利用者がアクセスできる内容だけが答えに出る
+      - 【公式】追加の場所、エージェントの「ナレッジ」ページか、トピックの生成型回答ノード
+      - 【公式】OneDrive と SharePoint のファイルとフォルダーは、「ファイルのアップロード」から Dataverse に取り込める。問い合わせのたびに元の場所で権限を確かめるので、手元から直接アップロードしたファイルと違い、利用者の認証が要る。Salesforce、ServiceNow、Confluence、Zendesk のナレッジ記事も、取り込める
+      - 【公式】取り込んだデータの保存と索引は、利用者の保存容量を使う。課金は、制限と設定のページに示す
+      - 出典 Knowledge sources summary｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio｜更新日 2026-12-04
+      - 出典 Unstructured data as a knowledge source｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data｜更新日 2026-11-05
+      - 出典 Add Copilot connectors as a knowledge source｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-connectors｜更新日 2026-12-04
+    relations:
+      - page: appendix-compare
+        type: leads_to
+        note: 5 種類それぞれの向く内容と制約を比べる
+    selected_draft: a
+
+  - id: appendix-compare
+    role: content
+    title: 種類ごとの違い
+    message: 向く内容と、いちばん効く制約が、種類ごとに違います。
+    summary: 5 種類を 1 行ずつ並べ、向く内容と、いちばん効く制約を見比べる。SharePoint の 2 つの選択肢の違いは、次の選び方のページに回す。件数の細かい上限は、制限と設定のページに回す
+    key_points:
+      - 【公式】公開 Web サイト、自社が公開している Web サイトを、Bing で検索して答える。認証が要るサイトと、Bing に載っていないサイトは使えない。URL は 2 階層まで。日本語など複数バイトの文字は、検索の長さが 2,048 文字を超えやすく、超えると検索がスキップされる
+      - 【公式】手元から直接アップロードしたファイル、手元の資料（Word、Excel、PowerPoint、PDF、テキストなど）を Dataverse に保存して使う。認証はなし。1 ファイル 512 MB まで、500 ファイルまで。秘密度ラベルやパスワードで暗号化されたファイルは使えない。画像は PDF に埋め込まれたものだけ
+      - 【公式】SharePoint、既存のサイト、ページ、リスト、ファイルを、利用者の権限どおりに検索する。Microsoft 365 Copilot のライセンスがないと、ファイルは 7 MB 未満に限られる。ファイル名での検索や、ファイル数の集計には答えられない
+      - 【公式】Dataverse、標準表とアクティビティ表の業務データを使う。Microsoft 認証が必須。1 つのソースに表は 15 まで。数値だけの列には、意味を説明する類義語が要る
+      - 【公式】Copilot コネクター、テナント管理者が先に設定した、Microsoft 以外のシステムの企業データを使う。権限は元のシステムに従う。Microsoft 365 Copilot のライセンスがあると、検索の質が上がる
+      - 【公式】ファイルと Dataverse は、環境で Dataverse 検索が有効であることが前提。管理者への確認が要る
+      - 出典 Knowledge sources summary｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio｜更新日 2026-12-04
+      - 出典 Add a public website as a knowledge source｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-public-website｜更新日 2026-09-30
+      - 出典 Upload files as a knowledge source｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-file-upload｜更新日 2026-09-30
+      - 出典 Add SharePoint as a knowledge source｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint｜更新日 2026-12-04
+      - 出典 Add Dataverse tables as a knowledge source｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-dataverse｜更新日 2026-09-30
+      - 出典 Quotas and limits｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas｜更新日 2026-12-04
+    relations:
+      - page: appendix-choice
+        type: leads_to
+        note: 違いを、選ぶ質問に変える
+    selected_draft: a
+
+  - id: appendix-choice
+    role: content
+    title: ナレッジソースの選び方
+    message: データの置き場所と権限の質問で、候補を絞れます。
+    summary: 公式の比較表と制約から、こちらで整理した選び方。公式の判断手順ではない。第 1 章の「選び方の道筋」とは別のもの。3 つの質問を順にたどり、候補を絞る。SharePoint の 2 つの方式の違いは、質問 2 で示す。動作モードによる上限は、次のページで確かめる
+    key_points:
+      - 【提案】質問 1、データはどこにあるか。公開 Web、手元の資料、Microsoft 365 のファイルやサイト、表形式の業務データ、Microsoft 以外のシステムの順に、公開 Web サイト、ファイルのアップロード、SharePoint、Dataverse、コネクターが候補になる
+      - 【提案】質問 2、質問 1 で SharePoint を選んだ人だけが通る。SharePoint 以外なら、質問 3 へ進む。SharePoint には 2 つの方式がある。【公式】Dataverse に取り込む方式（「ファイルのアップロード」の SharePoint）は、Dataverse に複製して意味検索し、4〜6 時間ごとに同期する。Dataverse の保存容量を使う。問い合わせのたびに元の場所で権限を確かめる。【公式】直接検索する方式（フル機能の SharePoint）は、SharePoint を直接検索し、内容は即時に反映される。Dataverse の容量は使わず、作成者や更新日での絞り込みと、秘密度ラベルに対応する。【提案】特定のファイルやフォルダーだけを使い、4〜6 時間の遅れが許せるなら取り込む方式、即時の反映や絞り込みが要るなら直接検索する方式を選ぶ
+      - 【提案】質問 3、利用者ごとに見える範囲を変えるか。変えるなら、利用者の権限で絞られる、SharePoint（どちらの方式も）、OneDrive から取り込んだファイル、Dataverse、コネクターを選ぶ。公式の表で認証が「なし」の、公開 Web サイトと、手元から直接アップロードしたファイルは、権限で出し分けられないものとして、載せる内容を選ぶ
+      - 【提案】最後に、管理者への確認、Dataverse 検索の有効化、Microsoft 認証、Microsoft 365 Copilot のライセンスの有無を確かめる。続けて、動作モード（生成型かクラシックか）で件数の上限が変わることを、次のページで確かめる
+      - 出典 Unstructured data as a knowledge source｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data｜更新日 2026-11-05
+      - 出典 Add SharePoint as a knowledge source｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint｜更新日 2026-12-04
+      - 出典 Knowledge sources summary｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio｜更新日 2026-12-04
+      - 出典 Configure knowledge source settings｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-source-settings｜更新日 2026-12-25（取得日と同じ日）
+    relations:
+      - page: appendix-limits
+        type: leads_to
+        note: 選んだ後に確かめる制限と設定（動作モードによる上限を含む）
+      - page: decision
+        type: supports
+        note: 第 1 章の選び方の道筋とは別。こちらは、ナレッジソースを足すときの選び方
+    selected_draft: a
+
+  - id: appendix-limits
+    role: content
+    title: 制限 動作モードごとの上限
+    message: 動作モードによって、使えるナレッジの数が変わります。
+    summary: 動作モードごとの入力数の表と、共通の制約、生成型の絞り込みを示す。上限の数字は、公式の表のとおりに載せる
+    key_points:
+      - 【公式】動作モードごとの入力数（公式の表の「サポートする入力数」）、公開 Web サイトは生成型が 25 件、クラシックが 4 件。SharePoint は生成型が 25 件、クラシックが 4 件。Dataverse は生成型が無制限、クラシックが 2 ソース（各 15 表）。コネクターは生成型が無制限、クラシックが 2 つ
+      - 【公式】共通の制約、1 つのエージェントに、ナレッジは全体で 500 件まで。アップロードしたファイルは、別に 500 ファイルまで。SharePoint や Dataverse などの異なる種類を、同時に 5 つまで使える
+      - 【公式】生成型では、ナレッジソースの総数が 25 を超えると、検索の前に、説明文をもとにソースを絞る。アップロードしたファイルは、この 25 に数えない。【未確認】上の入力数との関係は、公式ページに記載なし
+      - 出典 Knowledge sources summary｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio｜更新日 2026-12-04
+      - 出典 Unstructured data as a knowledge source｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data｜更新日 2026-11-05
+      - 出典 Quotas and limits｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas｜更新日 2026-12-04
+    relations:
+      - page: appendix-settings
+        type: leads_to
+        note: 上限の次に、回答の出方に効く設定と課金を確かめる
+    selected_draft: a
+
+  - id: appendix-settings
+    role: content
+    title: 設定と課金の注意
+    message: 設定と取り込みの挙動によって、回答の出方と課金が変わります。
+    summary: 回答の出方に効く設定（無根拠な回答、Web 検索、公式ソース、カスタムデータ）、権限、課金を示す
+    key_points:
+      - 【公式】設定「Official source（公式ソース）」は、信頼できるソースの回答に、目印を付ける機能。生成型では使えない
+      - 【公式】生成型は、カスタムデータと Bing Custom Search に対応しない。使うときは、トピックの生成型回答ノードに入れる
+      - 【公式】「無根拠な回答を許可」をオフにすると、ナレッジやツールを使わなかったターンの回答は、ブロックされる。引用のない回答が保留されることもあるので、指示に「必ず引用を付ける」と書くとよい
+      - 【公式】Web 検索の設定をオンにすると、Bing の公開 Web 全体も検索する。追加した公開 Web サイトの検索と並行して動く
+      - 【公式】「ファイルのアップロード」で取り込んだ OneDrive と SharePoint のファイルは、元で削除すると同期後に回答から消える。手動の同期はできない。権限は問い合わせのたびに元で確かめるので、同期を待たずに効く（出典 Unstructured data as a knowledge source、更新日 2026-11-05）
+      - 【公式】利用者に権限がないと「結果なし」と答える。Microsoft 365 Copilot のライセンスがない利用者の検索の質を上げる「テナントグラフの意味検索」は、追加費用がかかる
+      - 【公式】課金、公式の原文は、ナレッジを使うすべての要求を「Microsoft Copilot の生成型回答のメッセージ料金」で課金するとしている。取り込んだデータの保存と索引は、保存容量の枠を使う。【未確認】第 1 章の導入前の注意に書いた、標準ハーネスのライセンスと容量との関係は、公式ページに記載なし
+      - 出典 Configure knowledge source settings｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-source-settings｜更新日 2026-12-25（取得日と同じ日）
+      - 出典 Unstructured data as a knowledge source｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data｜更新日 2026-11-05
+      - 出典 Knowledge sources summary｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio｜更新日 2026-12-04
+    selected_draft: a
+
   - id: sources
     role: content
     title: 出典一覧（1）
-    message: 各ページの根拠は、次の公式ページです。15 件を 3 ページに分け、ここでは最初の 5 件を示します。
-    summary: 使った出典 15 件のうち、最初の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。残りは次のページ以降
+    message: 各ページの根拠は、次の公式ページです。24 件を 5 ページに分け、ここでは最初の 5 件を示します。
+    summary: 使った出典 24 件のうち、最初の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。残りは次のページ以降
     key_points:
       - Choose between Agent Builder and Copilot Studio｜Learn｜https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience｜2026-11-16
       - Agent Builder overview｜Learn｜https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/agent-builder｜2026-11-16
@@ -587,7 +752,7 @@ pages:
     role: content
     title: 出典一覧（2）
     message: 次の 5 件です。ワークフローとエージェントフローの出典が中心です。
-    summary: 使った出典 15 件のうち、中ほどの 5 件の一覧（名前、種類、更新日、URL、使ったページ）
+    summary: 使った出典 24 件のうち、2 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）
     key_points:
       - Understand orchestration patterns｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/understand-harnesses｜2026-11-24
       - Orchestrate agent behavior with generative AI｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions｜2026-11-10
@@ -598,35 +763,40 @@ pages:
 
   - id: sources-more
     role: content
-    title: 出典一覧（3）と見直し方
-    message: 最後の 5 件です。更新日が調査日より新しい出典から見直してください。
-    summary: 使った出典 15 件のうち、最後の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。一覧の下に、見直すときの手順を添える
+    title: 出典一覧（3）
+    message: 次の 5 件です。Power Automate、プライバシー、先行提供の機能の出典です。
+    summary: 使った出典 24 件のうち、3 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）
     key_points:
       - Overview of cloud flows｜Learn｜https://learn.microsoft.com/en-us/power-automate/overview-cloud｜2026-12-02
       - Types of Power Automate licenses｜Learn｜https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types｜2026-09-22
       - Workflows agent privacy and data subject request (DSR) FAQ｜Learn｜https://learn.microsoft.com/en-us/copilot/manage/flow-builder-privacy-data-subject-request-faq｜2026-11-03
       - Get started with Workflows in Microsoft Copilot｜Microsoft サポート記事｜https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-workflows-in-microsoft-365-copilot｜更新表示 2026 年 4 月（月まで）
       - Microsoft 365 Copilot now enables you to build apps and workflows｜Microsoft ブログ｜https://www.microsoft.com/en-us/microsoft-365/blog/2025/10/28/microsoft-365-copilot-now-enables-you-to-build-apps-and-workflows/｜公開日 2025-10-28（更新日の表示なし）
-      - 見直し方、更新日が調査日（第 1 章の出典は 2026-12-22、第 2 章で追加した出典は 2026-12-24）より新しい出典を探し、そのページを使っているスライドを読み直す
-      - 先に見直すのは、プレビューや Frontier と書かれた機能（新ワークフロー、Workflows、カスタムスキル）
     selected_draft: a
 
-  - id: first-steps
-    role: closing
-    title: 最初の一歩
-    message: 4 つの質問で候補を絞り、管理者への確認を済ませてから、小さく試しましょう。
-    summary: 選び方のページと導入前の注意のページを受けて、読者が次にとる行動をまとめる。新しい事実は足さない。管理者に確認する点と、試し方の提案を示す
+  - id: sources-appendix
+    role: content
+    title: 出典一覧（4）
+    message: 次の 5 件です。付録（標準ハーネスのナレッジソース）の出典の前半です。
+    summary: 使った出典 24 件のうち、4 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。取得日は 2026-12-25
     key_points:
-      - 管理者に確認する 3 点、ライセンスと Copilot クレジットの容量、DLP と環境の設定、日本のテナントでの提供状況
-      - 自分の業務を 1 つ選び、選び方のページの 4 つの質問に当てはめて、候補を 1〜2 機能に絞る（こちらの提案）
-      - 状態がプレビューや Frontier の機能は、本番の業務に入れる前に、公式ページの最新の状態を確認する
-      - 第 2 章の 5 本のうち、自分の業務に近い 1 本を選び、設計のページの「作る順番」と「向かない点」を当てはめて、試す範囲を決める（こちらの提案）
-      - 見直し方は、出典一覧（3）のページに書いてある
-    relations:
-      - page: decision
-        type: supports
-        note: 選び方の結果を、確認と試行の行動につなげる
-      - page: chapter2-summary
-        type: supports
-        note: 第 2 章の 5 本から、試す範囲を決める
+      - Knowledge sources summary｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio｜2026-12-04
+      - Add a public website as a knowledge source｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-public-website｜2026-09-30
+      - Upload files as a knowledge source｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-file-upload｜2026-09-30
+      - Add SharePoint as a knowledge source｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint｜2026-12-04
+      - Add Dataverse tables as a knowledge source｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-dataverse｜2026-09-30
+    selected_draft: a
+
+  - id: sources-appendix2
+    role: content
+    title: 出典一覧（5）と見直し方
+    message: 最後の 4 件です。更新日が調査日より新しい出典から見直してください。
+    summary: 使った出典 24 件のうち、最後の 4 件の一覧（名前、種類、更新日、URL、使ったページ）。一覧の下に、見直すときの手順を添える
+    key_points:
+      - Add Copilot connectors as a knowledge source｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-connectors｜2026-12-04
+      - Unstructured data as a knowledge source｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data｜2026-11-05
+      - Configure knowledge source settings｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-source-settings｜2026-12-25（取得日と同じ日）
+      - Quotas and limits｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas｜2026-12-04
+      - 見直し方、更新日が調査日（第 1 章の出典は 2026-12-22、第 2 章は 2026-12-24、付録は 2026-12-25）より新しい出典を探し、そのページを使っているスライドを読み直す
+      - 先に見直すのは、取得日と同じ日に更新されたページ（ナレッジソースの設定。取得の直前に変わった可能性がある）と、プレビューや Frontier と書かれた機能（新ワークフロー、Workflows、カスタムスキル）
     selected_draft: a

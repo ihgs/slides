@@ -1,6 +1,6 @@
 version: 1
 page: sources-mid
-concept: 出典の中ほどの 5 件を、同じ形で縦に並べる案。
+concept: 出典の 6〜10 件目を、同じ形で縦に並べる案。
 template: sources-list
 slots:
   entries:

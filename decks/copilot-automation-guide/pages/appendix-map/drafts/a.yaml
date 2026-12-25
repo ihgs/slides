@@ -1,0 +1,17 @@
+version: 1
+page: appendix-map
+concept: 5 種類の置き場所、認証、Dataverse への取り込み経路を、図 1 枚で見せる案。
+template: visual-full-src
+slots:
+  visual:
+    ref: knowledge-paths
+  sources:
+    - name: Knowledge sources summary
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio
+      date: 更新日 2026-12-04
+    - name: Unstructured data as a knowledge source
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data
+      date: 更新日 2026-11-05
+    - name: Add Copilot connectors as a knowledge source
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-connectors
+      date: 更新日 2026-12-04

@@ -1,0 +1,5 @@
+version: 1
+page: appendix-settings
+status: approved
+decision: 設定ごとの動き、権限、課金を、1 項目ずつ説明する内容で、説明つきの一覧で足りる。数値のグラフは作らず、図は使わない
+visuals: []

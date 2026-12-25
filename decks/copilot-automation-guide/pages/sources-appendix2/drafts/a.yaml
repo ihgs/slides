@@ -1,0 +1,29 @@
+version: 1
+page: sources-appendix2
+concept: 出典の最後の 4 件を並べ、下に見直し方を 2 点添える案。
+template: sources-list
+slots:
+  entries:
+    - name: Add Copilot connectors as a knowledge source
+      kind: Learn
+      date: 更新日 2026-12-04
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-connectors
+      used_in: p.36
+    - name: Unstructured data as a knowledge source
+      kind: Learn
+      date: 更新日 2026-11-05
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data
+      used_in: p.36・38〜40
+    - name: Configure knowledge source settings
+      kind: Learn
+      date: 更新日 2026-12-25
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-source-settings
+      used_in: p.38・40
+    - name: Quotas and limits
+      kind: Learn
+      date: 更新日 2026-12-04
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas
+      used_in: p.37・39
+  notes:
+    - text: 見直し方　更新日が調査日（1 章 12-22、2 章 12-24、付録 12-25）より新しい出典を探し、読み直す
+    - text: 先に見直す　取得日と同日更新の設定のページ（直前に変わった可能性）と、プレビューや Frontier の機能（新ワークフロー、Workflows、カスタムスキル）

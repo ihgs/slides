@@ -1,0 +1,5 @@
+version: 1
+page: appendix-compare
+status: approved
+decision: 5 種類を、向く内容と制約の複数の観点で横に比べる内容で、table がそのまま見せられる。置き場所と認証の関係は、前のページの図で見せるため、このページに図は足さない
+visuals: []

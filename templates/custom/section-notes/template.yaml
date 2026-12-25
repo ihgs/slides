@@ -1,0 +1,29 @@
+version: 1
+id: section-notes
+name: 章の区切り（凡例つき）
+use_when: 章が変わることを示し、次の章の要点を 1 文で伝えたうえで、取得日や印の意味などの断り書きを 1 行ずつ並べたい
+avoid_when: 断り書きがない（ベースの section を使う）、または断り書きが 6 件以上ある
+roles: [section]
+slots:
+  number:
+    type: text
+    required: false
+    max_chars: 4
+  title:
+    type: text
+    required: true
+    max_chars: 34
+    default_from: title
+  lead:
+    type: text
+    required: false
+    max_chars: 80
+    default_from: message
+  notes:
+    type: items
+    required: true
+    min_items: 1
+    max_items: 5
+    fields:
+      mark: { type: text, required: false, max_chars: 5 }
+      text: { type: text, required: true, max_chars: 34 }

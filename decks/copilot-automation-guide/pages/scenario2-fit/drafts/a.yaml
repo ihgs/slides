@@ -3,7 +3,7 @@ page: scenario2-fit
 concept: メールから Teams までの流れと、先行提供の条件、未確認の点を 1 枚の図で見せる案。
 template: visual-full-src
 slots:
-  lead: 【想定】自分だけの毎朝の未読メール整理を、チャットで説明するだけで Workflows に任せられる。
+  lead: 【想定】自分だけの毎朝の未読メール整理を、チャットの説明で M365 Copilot の Workflows に任せられる。
   visual:
     ref: morning-mail-flow
   sources:

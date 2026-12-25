@@ -3,7 +3,7 @@ page: scenario5-fit
 concept: 変換の段階を図で見せ、確認できていない点と変換しない選択を区別する案。
 template: visual-full-src
 slots:
-  lead: 【想定】台帳登録と通知の既存フローを変換できる。【未確認】ツールにできるかは公式ページに記載なし。
+  lead: 【想定】台帳と通知のフローがある。【公式】エージェントフローに変換できる。【未確認】ツール化は記載なし
   visual:
     ref: conversion-flow
   sources:

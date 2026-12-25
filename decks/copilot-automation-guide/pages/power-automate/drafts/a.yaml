@@ -6,16 +6,16 @@ slots:
   cards:
     - icon: workflow
       heading: クラウドフロー
-      text: 自動、インスタント、スケジュールの 3 種類。デスクトップフロー（RPA）も扱える
+      text: 自動、インスタント、　スケジュールの 3 種類。　デスクトップフロー　　（RPA）も扱える
     - icon: user
       heading: Free ライセンス
       text: 標準コネクターのみで、共有はできない
     - icon: crown
-      heading: Premium ライセンス
-      text: 標準、プレミアム、カスタムが使える。1 ユーザー 1 日 4 万アクション
+      heading: Premium
+      text: 標準、プレミアム、　　カスタムが使える。　　　1 ユーザー 1 日　　　　4 万アクション
     - icon: gauge
       heading: Process ライセンス
-      text: クラウドフロー単位の容量。1 ライセンスで 1 日 25 万アクション
+      text: 1 日 25 万アクション。起動者のライセンスを　問わず、プレミアムと　カスタムも使える
   sources:
     - name: Overview of cloud flows
       url: https://learn.microsoft.com/en-us/power-automate/overview-cloud

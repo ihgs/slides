@@ -1,10 +1,11 @@
 version: 1
 page: standard-orchestration
-concept: クラシックと生成型の動き方の違いを、図で見せる案。
-template: visual-full-src
+concept: クラシックと生成型の動き方の違いを図で見せ、切り替えの手段と注意を図の下に添える案。
+template: visual-caption-src
 slots:
   visual:
     ref: classic-vs-generative
+  caption: 【公式】生成型は応答が遅くなることがある。切り替え前に既知の制限を確認する。切り替えは設定の「生成 AI」で行い、管理者が環境で無効にできる
   sources:
     - name: Understand orchestration patterns
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/understand-harnesses

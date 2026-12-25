@@ -43,6 +43,8 @@
   <text transform="translate(24 188.0) rotate(-90)" text-anchor="middle" font-size="18" fill="var(--c-muted)">単独</text>
   <path d="M46 244 L38 244 L38 382 L46 382" fill="none" stroke="var(--c-muted)" stroke-width="2"/>
   <text transform="translate(24 313.0) rotate(-90)" text-anchor="middle" font-size="18" fill="var(--c-muted)">組み合わせ</text>
+  <rect x="56" y="400" width="40" height="28" rx="6" fill="none" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="108" y="421" font-size="18" fill="var(--c-muted)">破線＝Copilot Studio の外の別枠</text>
   <circle cx="900" cy="414" r="15" fill="var(--c-primary)"/>
   <text x="926" y="421" font-size="20" fill="var(--c-text)">中心</text>
   <circle cx="1030" cy="414" r="12" fill="none" stroke="var(--c-muted)" stroke-width="3"/>

@@ -17,17 +17,17 @@ slots:
     - label: Workflows
       text: Microsoft 以外のサービス、カスタムコネクター、共有。代わりに Power Automate
     - label: Power Automate
-      text: 確認したページに記載なし（コネクターの制約は 8 ページ目）
+      text: Free ライセンスはプレミアムコネクター不可（詳しくは 9 ページ目）
   sources:
-    - name: Choose between Agent Builder and Copilot Studio
-      url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience
-      date: 更新日 2026-11-16
     - name: Compare Copilot Studio agent harnesses
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness
       date: 更新日 2026-12-21
     - name: Agent flows overview
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview
       date: 更新日 2026-11-12
-    - name: Get started with Workflows in Microsoft Copilot
-      url: https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-workflows-in-microsoft-365-copilot
-      date: 更新表示 2026 年 4 月
+    - name: Workflows overview (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview
+      date: 更新日 2026-12-07
+    - name: Types of Power Automate licenses
+      url: https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types
+      date: 更新日 2026-09-22

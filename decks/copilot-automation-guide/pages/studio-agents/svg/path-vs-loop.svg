@@ -47,8 +47,8 @@
   <path d="M982 174 L982 224" stroke="var(--c-primary)" stroke-width="3" fill="none" marker-end="url(#ah-primary)"/>
   <!-- 結果を見る -> 次を決める -->
   <path d="M894 263 L858 263" stroke="var(--c-primary)" stroke-width="3" fill="none" marker-end="url(#ah-primary)"/>
-  <!-- 次を決める -> 考える (return, thick) -->
-  <path d="M770 224 L770 176" stroke="var(--c-primary)" stroke-width="6" fill="none" marker-end="url(#ah-primary)"/>
+  <!-- 次を決める -> 考える (return) -->
+  <path d="M770 224 L770 176" stroke="var(--c-primary)" stroke-width="3" fill="none" marker-end="url(#ah-primary)"/>
 
   <!-- repeat icon in the center -->
   <use href="icon:repeat" x="848" y="171" width="56" height="56" color="var(--c-primary)"/>

@@ -1,10 +1,11 @@
 version: 1
 page: studio-agents
-concept: 経路を決める標準と推論を繰り返す Microsoft Copilot の違いを、図で見せる案。
-template: visual-full-src
+concept: 経路を決める標準と推論を繰り返す Microsoft Copilot の違いを図で見せ、使い分けの注意を図の下に添える案。
+template: visual-caption-src
 slots:
   visual:
     ref: path-vs-loop
+  caption: 【公式】単純な作業に Microsoft Copilot ハーネスを使うと、遅延とクレジット消費が増える。動いている標準ハーネスは、明確な利点がなければ移行しなくてよい
   sources:
     - name: Compare Copilot Studio agent harnesses
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness

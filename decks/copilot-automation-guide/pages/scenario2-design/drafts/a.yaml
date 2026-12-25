@@ -7,9 +7,9 @@ slots:
     - label: 【公式】選ぶ理由
       text: チャットで説明すると作られ、Outlook、SharePoint、Teams、Planner を自動化できる。公式の例に、朝の未読メールを Teams に送る指示がある
     - label: 【公式】トリガーと保存先
-      text: スケジュール（Recurrence）かイベント。【提案】この例はスケジュール。保存先は地域の workflows 環境。削除は元に戻せない
+      text: スケジュール（Recurrence）かイベント。保存先は地域の workflows 環境。削除は元に戻せない。【提案】この例はスケジュール
     - label: 【提案】作る順番
-      text: 1 Agent Store から追加（Frontier）2 チャットで説明 3 生成された内容を確認 4 テストして動きを見る
+      text: ①Agent Store から追加（Frontier）②チャットで説明 ③生成された内容を確認 ④テストして動きを見る
     - label: 【公式】向かない点
       text: 共有できない、英語のみ、Microsoft 以外とカスタムのコネクターは使えない、既存ワークフローのエラーを自動では直せない
     - label: 【提案】代わり

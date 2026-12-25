@@ -13,10 +13,14 @@
   <rect x="10" y="278" width="240" height="72" fill="none" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="7 5"/>
   <rect x="878" y="278" width="280" height="72" fill="none" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="7 5"/>
 
+  <!-- 凡例 -->
+  <rect x="16" y="26" width="40" height="28" rx="6" fill="none" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="68" y="47" font-size="18" fill="var(--c-muted)">破線＝Copilot Studio の外の別枠</text>
+
   <!-- 線 -->
   <path d="M258 162 L412 162" stroke="var(--c-muted)" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round" marker-end="url(#head)"/>
   <path d="M668 142 L870 142" stroke="var(--c-muted)" stroke-width="2.5" marker-end="url(#head)"/>
-  <path d="M682 142 L682 46 L870 46" fill="none" stroke="var(--c-muted)" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#head)"/>
+  <path d="M690 142 L690 46 L870 46" fill="none" stroke="var(--c-muted)" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#head)"/>
   <path d="M870 184 L668 184" stroke="var(--c-muted)" stroke-width="2.5" marker-end="url(#head)"/>
   <path d="M1060 270 L1060 206" stroke="var(--c-negative)" stroke-width="6" marker-end="url(#head-strong)"/>
   <path d="M870 304 L540 304 L540 206" fill="none" stroke="var(--c-muted)" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#head)"/>
@@ -54,8 +58,8 @@
   <text x="316" y="138" font-size="18" fill="var(--c-text)">コピー</text>
   <text x="335" y="192" text-anchor="middle" font-size="17" fill="var(--c-muted)">同期されない</text>
 
-  <rect x="700" y="31" width="158" height="30" rx="15" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
-  <text x="779" y="52" text-anchor="middle" font-size="18" fill="var(--c-text)">ツールとして呼ぶ</text>
+  <rect x="706" y="79" width="158" height="30" rx="15" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="785" y="100" text-anchor="middle" font-size="18" fill="var(--c-text)">ツールとして呼ぶ</text>
 
   <rect x="690" y="169" width="178" height="30" rx="15" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
   <text x="779" y="190" text-anchor="middle" font-size="18" fill="var(--c-text)">エージェントを呼ぶ</text>

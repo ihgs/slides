@@ -8,7 +8,7 @@ slots:
     rows:
       - [エージェントフロー, 標準ハーネス／容量消費, "M365、Microsoft 以外、カスタム", クラウドフローから変換可（一方向）]
       - [新ワークフロー, "Microsoft Copilot ハーネス／容量消費", "M365、Microsoft 以外、カスタム", "Power Automate からは変換不可"]
-      - [Workflows, Frontier 先行提供, Microsoft 以外とカスタムは非対応, 共有不可]
+      - [Microsoft 365 Copilot の Workflows, Power Platform に保存／課金記載なし, Microsoft 以外とカスタムは非対応, 共有不可／Frontier 先行提供]
       - [Power Automate, "Power Automate のライセンス", ライセンスで異なる, エージェントフローへ変換可（一方向）]
   sources:
     - name: Agent flows overview

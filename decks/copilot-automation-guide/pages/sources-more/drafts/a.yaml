@@ -1,6 +1,6 @@
 version: 1
 page: sources-more
-concept: 出典の最後の 5 件を同じ形で並べ、下に見直し方を 2 点添える案。
+concept: 出典の 11〜15 件目を、同じ形で縦に並べる案。見直し方は出典一覧（5）に回す。
 template: sources-list
 slots:
   entries:
@@ -29,6 +29,3 @@ slots:
       date: 公開日 2025-10-28
       url: https://www.microsoft.com/en-us/microsoft-365/blog/2025/10/28/microsoft-365-copilot-now-enables-you-to-build-apps-and-workflows/
       used_in: p.12
-  notes:
-    - text: 見直し方　更新日が調査日（2026-12-22、第 2 章は 12-24）より新しい出典を探し、読み直す
-    - text: 先に見直す　プレビューや Frontier の機能（新ワークフロー、Workflows、カスタムスキル）

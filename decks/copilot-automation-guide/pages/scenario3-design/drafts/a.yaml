@@ -5,7 +5,7 @@ template: rows2-src
 slots:
   rows:
     - label: 【提案】作る順番
-      text: 1 Q&A を試作 2 「Copilot Studio にコピー」 3 標準ハーネスで聞き取りと振り分け 4 フローをツールにする 5 公開前にテスト
+      text: ①Q&A を試作 ②「Copilot Studio にコピー」③標準ハーネスで聞き取りと振り分け ④フローをツールにする ⑤公開前にテスト
     - label: 【公式】コピーされる
       text: 名前、説明、指示、提案プロンプト、アイコン、SharePoint と Web サイトの知識
     - label: 【公式】再設定が必要

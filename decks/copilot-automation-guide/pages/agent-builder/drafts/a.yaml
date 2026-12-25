@@ -10,7 +10,7 @@ slots:
       detail: カスタムスキルはプレビュー
     - text: 外部サービスと連携するアクションは作れない
       detail: 必要なら Copilot Studio にコピーする
-    - text: 配信先は組織内のユーザー
+    - text: 配信先は組織内。Teams のグループチャットと 1 対 1 チャットでは使えない
       detail: 外部チャネルが要るなら Copilot Studio を検討
   sources:
     - name: Agent Builder overview

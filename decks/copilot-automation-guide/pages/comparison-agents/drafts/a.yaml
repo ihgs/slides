@@ -4,11 +4,11 @@ concept: エージェント 3 つを、作る場所、公開先、課金で横�
 template: table-src
 slots:
   table:
-    columns: [エージェント, 作る場所と管理, 外部連携と公開先, 課金]
+    columns: [エージェント, 作る場所と管理, 外部サービス操作／公開先, 課金]
     rows:
-      - [Agent Builder, "M365 Copilot／M365 管理", 外部不可／組織内と org カタログ, 割当ライセンス]
-      - [標準ハーネス, "Copilot Studio／Power Platform 環境", 社内外に公開可（ハーネスによる）, 従来の Copilot Studio ライセンス]
-      - [Microsoft Copilot ハーネス, "Copilot Studio／Power Platform 環境", 社内外に公開可（ハーネスによる）, 使用量課金（Copilot クレジット）]
+      - [Agent Builder, "M365 Copilot／M365 管理", 外部操作不可／組織内と org カタログ, 割当ライセンス]
+      - [標準ハーネス, "Copilot Studio／Power Platform 環境", 外部操作は可／公開先は社内外, 従来の Copilot Studio ライセンス]
+      - [Microsoft Copilot ハーネス, "Copilot Studio／Power Platform 環境", 外部操作は可／公開先は社内外, 使用量課金（Copilot クレジット）]
   sources:
     - name: Choose between Agent Builder and Copilot Studio
       url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience

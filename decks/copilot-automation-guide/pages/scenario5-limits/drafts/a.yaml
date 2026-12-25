@@ -5,11 +5,11 @@ template: rows2-src
 slots:
   rows:
     - label: 【公式】ツールの条件
-      text: トリガー「When an agent calls the flow」と「Respond to the agent」のアクションが要る。このトリガーがないフローは、ツールに加えられない
+      text: トリガー「When an agent calls the flow」と「Respond to the agent」のアクションが要る。この条件から、このトリガーがないフローは、ツールに加えられないと読める
     - label: 【未確認】トリガー
       text: 変換したフローで、このトリガーに変えられるかは、公式ページに記載なし
     - label: 【公式】容量切れ
-      text: 容量が尽きると新しい実行が止まる。自律的なエージェントや Power Automate 起動のエージェントから動くフローは、ライセンスがあっても課金され、止まることがある
+      text: 容量が尽きると新しい実行が止まる。自律型や Power Automate 起動のエージェントから動くフローは、Microsoft 365 Copilot のライセンスがあっても課金され、止まることがある
     - label: 【提案】向かない点
       text: ライセンスで足りて、容量に移す利点がないフローは、変換せず Power Automate のまま。変換後の課金方式は、元に戻せない（公式）
   sources:

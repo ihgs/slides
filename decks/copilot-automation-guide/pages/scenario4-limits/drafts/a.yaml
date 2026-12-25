@@ -11,7 +11,9 @@ slots:
     - label: 【公式】課金と停止
       text: 使った量に応じた課金。クレジットがないと、テスト実行も含めて新しい実行が止まる。必要な機能とチャネルは確認が要る
     - label: 【提案】代わり
-      text: 単純な照合だけなら標準ハーネス。【未確認】一般提供かプレビューかは、公式ページで確認できていない
+      text: 単純な照合だけなら標準ハーネス
+    - label: 【未確認】提供状態
+      text: Microsoft Copilot ハーネスと新ワークフローの提供状態（一般提供かプレビューか）は、公式ページで確認できていない
   sources:
     - name: Compare Copilot Studio agent harnesses
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness
