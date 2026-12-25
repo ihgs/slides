@@ -59,6 +59,51 @@ export function renderDrafts(deck: Deck, library: Library, only?: string): Rende
   return renderer.finish(pages.join("\n\n"), readFileSync(join(ROOT, "templates/common/drafts.css"), "utf8"));
 }
 
+/** gallery の 1 テンプレート分。 */
+export interface GallerySection {
+  template: Template;
+  group: "base" | "custom";
+  samples: { page: DeckPage; size: "min" | "max"; options: Record<string, string> }[];
+}
+
+/** 全テンプレートの見出しと自動生成の例を並べた一覧を作る。deck には samples の全ページを入れておくこと。 */
+export function renderGallery(deck: Deck, library: Library, sections: GallerySection[]): RenderedDeck {
+  const renderer = createRenderer(deck, library);
+  const groupName = { base: "ベース", custom: "カスタム" };
+  const toc = sections
+    .map(({ template: t, group }) => `<li><a href="#t-${t.id}">${escapeHtml(t.name)}</a> <code>${t.id}</code>${group === "custom" ? " <span class=\"badge\">カスタム</span>" : ""}</li>`)
+    .join("\n");
+  const body = sections.map(({ template: t, group, samples }) => {
+    const options = Object.entries(t.options ?? {}).map(
+      ([name, o]) => `<code>${name}</code>: ${o.values.map((v) => (v === o.default ? `<b>${escapeHtml(v)}</b>` : escapeHtml(v))).join(" / ")}`,
+    );
+    const rows: [string, string][] = [
+      ["使うとき", escapeHtml(t.use_when)],
+      ...(t.avoid_when ? [["避けるとき", escapeHtml(t.avoid_when)] as [string, string]] : []),
+      ["役割", t.roles.map((r) => `<code>${r}</code>`).join(" ")],
+      ...(options.length > 0 ? [["options", `${options.join("<br>")}（太字が既定）`] as [string, string]] : []),
+    ];
+    const figures = samples.map(({ page, size, options: values }, i) => {
+      const label = Object.entries(values).map(([k, v]) => `${k}: ${escapeHtml(v)}`).join(", ");
+      return (
+        `<figure class="draft">\n<figcaption><b>${size === "max" ? "上限" : "最少"}</b><span>${label}</span></figcaption>\n` +
+        `<div class="draft-slide">\n${renderer.slide(page, i, "a")}\n</div>\n</figure>`
+      );
+    });
+    return (
+      `<section class="draft-page gallery-template" id="t-${t.id}">\n` +
+      `<h2>${escapeHtml(t.name)} <code>${t.id}</code> <span class="badge badge-${group}">${groupName[group]}</span></h2>\n` +
+      `<dl>\n${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("\n")}\n</dl>\n` +
+      `<div class="drafts">\n${figures.join("\n")}\n</div>\n</section>`
+    );
+  });
+  const head =
+    `<header class="gallery-head">\n<h1>テンプレートの一覧</h1>\n<p>テーマ: <code>${escapeHtml(deck.outline.data.theme)}</code>。` +
+    `例の文章は自動生成（上限は最大の項目数と文字数、最少は必須の項目だけ）。図は仮枠。</p>\n<ol class="gallery-toc">\n${toc}\n</ol>\n</header>`;
+  const css = ["drafts.css", "gallery.css"].map((name) => readFileSync(join(ROOT, "templates/common", name), "utf8")).join("\n\n");
+  return renderer.finish([head, ...body].join("\n\n"), css);
+}
+
 function createRenderer(deck: Deck, library: Library) {
   const result: RenderedDeck = { html: "", assets: new Map(), pendingPages: [], missingVisuals: [] };
   const env = new nunjucks.Environment(new nunjucks.FileSystemLoader(join(ROOT, "templates")), {

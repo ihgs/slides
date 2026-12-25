@@ -32,7 +32,8 @@ export async function checkTemplate(
   }
   const file = join(entry.dir, "template.yaml");
   const dir = outDir;
-  const deck = sampleDeck(entry.data, file, theme, dir);
+  const pages = samplePages(entry.data, file, dir).map((s) => s.page);
+  const deck = sampleDeck({ id: entry.data.id, title: entry.data.name, theme, file, root: dir }, pages);
   const html = join(dir, "index.html");
   const screenshots = join(dir, "screenshots");
   mkdirSync(dir, { recursive: true });
@@ -45,15 +46,23 @@ export async function checkTemplate(
   return { issues, output: { html, screenshots } };
 }
 
-function sampleDeck(template: Template, file: string, theme: string, root: string): Deck {
+/** 自動生成した例の 1 ページ分。gallery でも使う。 */
+export interface Sample {
+  page: DeckPage;
+  size: Size;
+  options: Record<string, string>;
+}
+
+/** テンプレートの定義から、上限と最少の例を options の全組み合わせで作る。ページ ID には prefix を付ける。 */
+export function samplePages(template: Template, file: string, root: string, prefix = ""): Sample[] {
   const yaml = <T>(data: T): YamlFile<T> => ({ file, data, issue: (level, _path, message) => ({ level, file, message }) });
   const combinations = Object.entries(template.options ?? {}).reduce<Record<string, string>[]>(
     (all, [name, { values }]) => all.flatMap((base) => values.map((value) => ({ ...base, [name]: value }))),
     [{}],
   );
-  const pages = (["min", "max"] as const).flatMap((size) =>
-    combinations.map((options): DeckPage => {
-      const id = [size, ...Object.entries(options).map((o) => o.join("-"))].join("-");
+  return (["min", "max"] as const).flatMap((size) =>
+    combinations.map((options): Sample => {
+      const id = prefix + [size, ...Object.entries(options).map((o) => o.join("-"))].join("-");
       const visuals: Visual[] = [];
       const draft = {
         version: 1 as const,
@@ -63,7 +72,7 @@ function sampleDeck(template: Template, file: string, theme: string, root: strin
         options,
         slots: sampleFields(template.slots, size, visuals),
       };
-      return {
+      const page: DeckPage = {
         dir: join(root, "pages", id),
         outline: { id, role: template.roles[0]!, title: "題", message: "文", summary: "文", selected_draft: "a" },
         visualsFile: file,
@@ -71,14 +80,23 @@ function sampleDeck(template: Template, file: string, theme: string, root: strin
         drafts: new Map([["a", yaml(draft)]]),
         draftIds: ["a"],
       };
+      return { page, size, options };
     }),
   );
+}
+
+/** 例のページを並べた検査用のデッキを作る。 */
+export function sampleDeck(
+  { id, title, theme, file, root }: { id: string; title: string; theme: string; file: string; root: string },
+  pages: DeckPage[],
+): Deck {
+  const yaml = <T>(data: T): YamlFile<T> => ({ file, data, issue: (level, _path, message) => ({ level, file, message }) });
   return {
     dir: root,
     outline: yaml({
       version: 1 as const,
-      id: template.id,
-      title: template.name,
+      id,
+      title,
       summary: "検査用",
       audience: "検査用",
       goal: "検査用",

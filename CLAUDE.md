@@ -45,6 +45,7 @@ npm run show -- <deck> [--port <port>]  # ブラウザーで見るサーバー�
 npm run slide -- icons <英語の検索語>    # アイコン検索（bot,user のようにカンマ区切りでまとめて検索）
 npm run slide -- template-check <template>  # テンプレート単体の検査
 npm run slide -- theme-check <theme>    # テーマの色と文字サイズの検査、見本デッキの描画
+npm run slide -- gallery [--theme <theme>]  # 全テンプレートの一覧を 1 枚の HTML に出力
 ```
 
 ## 開発プロセス

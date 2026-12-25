@@ -55,6 +55,7 @@ npm run show -- <deck>               # ブラウザーで、構成案と図の�
 | `npm run slide -- icons <英語の検索語>` | アイコンを探す（`bot,user` のようにカンマ区切りでまとめて検索） |
 | `npm run slide -- template-check <template>` | テンプレート単体を、最少と上限の内容で検査する |
 | `npm run slide -- theme-check <theme>` | テーマの色と文字サイズを検査し、全テンプレートで描画を確かめる |
+| `npm run slide -- gallery [--theme <theme>]` | ベースとカスタムの全テンプレートを 1 枚の HTML に並べる（`build/gallery/<theme>.html`） |
 
 `<deck>` は `decks/` の中のフォルダー名です。
 

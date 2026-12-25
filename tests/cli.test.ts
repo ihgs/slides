@@ -15,3 +15,9 @@ test("icons: 空白区切りはすべての語を含むものに絞る", () => {
   expect(out).toMatch(/^file-check /m);
   expect(out).not.toContain("==");
 });
+
+test("gallery: --theme の値がないときは使い方を出す", () => {
+  expect(() =>
+    execFileSync(process.execPath, ["src/cli.ts", "gallery", "--theme"], { encoding: "utf8", stdio: "pipe" }),
+  ).toThrow(/gallery \[--theme <theme>\]/);
+});

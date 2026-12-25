@@ -1,0 +1,78 @@
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { expect, onTestFinished, test } from "vitest";
+import { buildGallery } from "../src/gallery.ts";
+import { loadLibrary } from "../src/library.ts";
+import { ROOT } from "../src/paths.ts";
+
+function tempDir(prefix: string): string {
+  const dir = mkdtempSync(join(tmpdir(), prefix));
+  onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
+  return dir;
+}
+
+/** ベースに、text-visual を複製したカスタムテンプレート my-visual を足したライブラリ */
+function libraryWithCustom(): ReturnType<typeof loadLibrary> {
+  const root = tempDir("slide-gallery-lib-");
+  cpSync(join(ROOT, "templates/base"), join(root, "templates/base"), { recursive: true });
+  cpSync(join(ROOT, "themes/base"), join(root, "themes/base"), { recursive: true });
+  const dir = join(root, "templates/custom/my-visual");
+  cpSync(join(ROOT, "templates/base/text-visual"), dir, { recursive: true });
+  for (const name of readdirSync(dir)) {
+    writeFileSync(join(dir, name), readFileSync(join(dir, name), "utf8").replaceAll("text-visual", "my-visual"));
+  }
+  return loadLibrary(root);
+}
+
+/** テンプレートごとの例の数（上限と最少 × options の全組み合わせ） */
+function sampleCount(library: ReturnType<typeof loadLibrary>): number {
+  return [...library.templates.values()].reduce(
+    (sum, { data }) => sum + 2 * Object.values(data.options ?? {}).reduce((n, o) => n * o.values.length, 1),
+    0,
+  );
+}
+
+test("全テンプレートの見出しと、上限と最少の例を 1 枚の HTML に並べる", () => {
+  const library = libraryWithCustom();
+  const outDir = tempDir("slide-gallery-out-");
+  const { issues, output } = buildGallery("default", library, { outDir });
+  expect(issues).toEqual([]);
+  expect(output?.html).toBe(join(outDir, "default.html"));
+  const html = readFileSync(output!.html, "utf8");
+
+  for (const [id, { data }] of library.templates) {
+    expect(html).toContain(`id="t-${id}"`);
+    expect(html).toContain(`href="#t-${id}"`);
+    expect(html).toContain(data.use_when);
+  }
+  expect(html.match(/<section class="slide /g)).toHaveLength(sampleCount(library));
+  expect(html).toMatch(/id="t-my-visual"[\s\S]*?カスタム/);
+  expect(html).toMatch(/id="t-cards"[\s\S]*?ベース/);
+  expect(html).toContain("上限");
+  expect(html).toContain("最少");
+  expect(html).toContain("visual-placeholder");
+  expect(existsSync(join(outDir, "fonts/fonts.css"))).toBe(true);
+});
+
+test("同じ入力からは同じ HTML になる", () => {
+  const library = loadLibrary();
+  const a = tempDir("slide-gallery-a-");
+  const b = tempDir("slide-gallery-b-");
+  buildGallery("default", library, { outDir: a });
+  buildGallery("default", library, { outDir: b });
+  expect(readFileSync(join(a, "default.html"), "utf8")).toBe(readFileSync(join(b, "default.html"), "utf8"));
+});
+
+test("指定したテーマの CSS で描画する", () => {
+  const outDir = tempDir("slide-gallery-red-");
+  const { output } = buildGallery("red", loadLibrary(), { outDir });
+  const html = readFileSync(output!.html, "utf8");
+  expect(html).toContain(readFileSync(join(ROOT, "themes/base/red/theme.css"), "utf8").trim());
+});
+
+test("存在しないテーマは、使えるテーマを示すエラーにする", () => {
+  const { issues, output } = buildGallery("nope", loadLibrary(), { outDir: tempDir("slide-gallery-x-") });
+  expect(output).toBeUndefined();
+  expect(issues[0]?.message).toMatch(/"nope".*default/);
+});

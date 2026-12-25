@@ -7,6 +7,7 @@ import { searchIcons } from "./icons.ts";
 import { displayPath, formatIssue, type Issue } from "./issues.ts";
 import { serveShow } from "./show.ts";
 import { deckStatus, formatStatus } from "./status.ts";
+import { buildGallery } from "./gallery.ts";
 import { checkTemplate } from "./template-check.ts";
 import { checkTheme } from "./theme-check.ts";
 import { validateDeck } from "./validate.ts";
@@ -25,6 +26,8 @@ const USAGE = `使い方: npm run slide -- <コマンド>
   icons <英語の検索語>    アイコンを探す（a,b,c でまとめて検索）
   template-check <template>  テンプレート単体を、最少と上限の内容で検査する
   theme-check <theme>    テーマの色と文字サイズを検査し、見本のデッキを描画してはみ出しを調べる
+  gallery [--theme <theme>]
+                         ベースとカスタムの全テンプレートを 1 枚の HTML に並べる（build/gallery/<theme>.html）
 
 <deck> は decks/ の中のデッキ ID、またはディレクトリのパス`;
 
@@ -52,13 +55,27 @@ async function main([command, ...rest]: string[]): Promise<number> {
   const page = pageAt >= 0 ? rest[pageAt + 1] : undefined;
   const portAt = rest.indexOf("--port");
   const port = portAt >= 0 ? Number(rest[portAt + 1]) : 4300;
-  const skip = new Set([pageAt, portAt].filter((i) => i >= 0).flatMap((i) => [i, i + 1]));
+  const themeAt = rest.indexOf("--theme");
+  const theme = themeAt >= 0 ? rest[themeAt + 1] : "default";
+  const skip = new Set([pageAt, portAt, themeAt].filter((i) => i >= 0).flatMap((i) => [i, i + 1]));
   const args = rest.filter((arg, i) => arg !== "--drafts" && !skip.has(i));
   const [target] = args;
   if (command === "status" && !target) {
     const decks = listDirs(join(ROOT, "decks"));
     console.log(decks.length > 0 ? decks.join("\n") : "デッキはまだありません。");
     return 0;
+  }
+  if (command === "gallery") {
+    if (theme === undefined || args.length > 0) {
+      console.error(USAGE);
+      return 1;
+    }
+    const { issues, output } = buildGallery(theme);
+    return finish(issues, output && [output.html]);
+  }
+  if (themeAt >= 0) {
+    console.error(USAGE);
+    return 1;
   }
   if (portAt >= 0 && (command !== "show" || !Number.isInteger(port) || port < 0 || port > 65535)) {
     console.error(USAGE);

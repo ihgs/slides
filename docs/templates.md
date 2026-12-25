@@ -31,7 +31,7 @@
 | `table` | 表 | `title` `lead` `table` |
 | `closing` | まとめと次の行動 | `title` `lead` `points`（1〜4） `next_actions`（1〜3） |
 
-全テンプレートの見本は `examples/decks/template-gallery`（`text-visual` は `inventory-renewal`）にある。
+全テンプレートの見本は `examples/decks/template-gallery`（`text-visual` は `inventory-renewal`）にある。カスタムを含めた全テンプレートを 1 枚の HTML で見比べるときは `gallery` を使う（「テンプレートの一覧」）。
 
 選び方の目安
 
@@ -91,6 +91,16 @@ slots:
 - 上限: すべてのスロットを、最大の項目数と上限の文字数で埋める
 
 検査するのは、はみ出しと、`visual` の枠が `width` `height` で宣言した大きさで描画されること。
+
+### テンプレートの一覧
+
+`gallery [--theme <theme-id>]` は、ベースとカスタムの全テンプレートを 1 枚の HTML に並べ、`build/gallery/<theme-id>.html` に出力する。テーマを省略すると `default` を使う。
+
+- テンプレートごとに、名前、ID、ベースかカスタムか、`use_when` `avoid_when` `roles` `options` を見出しに書く
+- その下に、`template-check` と同じ自動生成の例（上限と最少、`options` の全組み合わせ）を縮小して並べる。図は仮枠で表示する
+- 先頭に目次を置き、テンプレートの見出しへ移動できる
+
+一覧は見比べるためのもので、はみ出しの検査はしない（`template-check` と `theme-check` で行う）。読み込めないテンプレートがあれば、そのエラーを表示し、残りのテンプレートで一覧を作る。
 
 ## スロットの型
 

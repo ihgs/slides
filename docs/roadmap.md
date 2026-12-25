@@ -46,6 +46,7 @@
 
 - [x] 残り 10 種のテンプレートと、その見本デッキ（`examples/decks/template-gallery`）
 - [x] `template-check` と、`custom/` からの読み込み
+- [x] `gallery`（M7 の後に追加。ベースとカスタムの全テンプレートを 1 枚の HTML に並べる）
 - [x] `build --drafts` による比較表示と、図の仮枠
 - [x] 各テンプレートの文字数上限を実測で決める
 
