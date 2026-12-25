@@ -1,8 +1,8 @@
 version: 1
 id: sources-list
 name: 出典一覧
-use_when: 使った出典を、名前、種類、更新日、URL、使ったページの 5 点つきで 3〜5 件ならべる出典一覧のページ。下に見直し方などの注記を 1〜2 件（各 90 字まで）添えられる
-avoid_when: 出典が 6 件以上ある（ページを分ける）、出典の説明や本文を読ませたい（rows-src や bullets-src を使う）
+use_when: 使った出典を、名前、種類、更新日、URL、使ったページの 5 点つきで 3〜6 件ならべる出典一覧のページ。下に見直し方などの注記を 1〜2 件（各 90 字まで）添えられる
+avoid_when: 出典が 7 件以上ある（ページを分ける）、出典の説明や本文を読ませたい（rows-src や bullets-src を使う）
 roles: [content]
 slots:
   title:
@@ -19,7 +19,7 @@ slots:
     type: items
     required: true
     min_items: 3
-    max_items: 5
+    max_items: 6
     fields:
       name: { type: text, required: true, max_chars: 34 }
       kind: { type: text, required: true, max_chars: 6 }

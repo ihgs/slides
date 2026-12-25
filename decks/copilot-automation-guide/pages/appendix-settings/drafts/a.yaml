@@ -13,7 +13,7 @@ slots:
     - label: 【公式】権限と同期
       text: 取り込む方式では、元で削除したファイルは同期後に回答から消え、手動の同期はできない。権限は問い合わせのたびに元で確かめ、なければ「結果なし」
     - label: 【公式】課金
-      text: 全要求を「Microsoft Copilot の生成型回答のメッセージ料金」で課金。保存と索引は保存容量の枠。テナントグラフの意味検索は追加費用。【未確認】容量との関係は記載なし
+      text: 公式の原文は、全要求を「Microsoft Copilot の生成型回答のメッセージ料金」で課金。意味検索は追加費用。【未確認】標準のライセンスと容量（16 ページ目）との関係は記載なし
   sources:
     - name: Configure knowledge source settings
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-source-settings

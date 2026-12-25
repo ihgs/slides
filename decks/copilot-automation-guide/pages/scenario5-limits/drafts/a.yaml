@@ -5,7 +5,9 @@ template: rows2-src
 slots:
   rows:
     - label: 【公式】ツールの条件
-      text: トリガー「When an agent calls the flow」と「Respond to the agent」のアクションが要る。この条件から、このトリガーがないフローは、ツールに加えられないと読める
+      text: トリガー「When an agent calls the flow」と「Respond to the agent」のアクションが要る
+    - label: 【提案】こちらの読み
+      text: 上の条件から、このトリガーがないフローは、ツールに加えられないと読める（公式の記述ではない）
     - label: 【未確認】トリガー
       text: 変換したフローで、このトリガーに変えられるかは、公式ページに記載なし
     - label: 【公式】容量切れ

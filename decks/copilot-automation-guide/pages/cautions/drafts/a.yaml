@@ -17,7 +17,7 @@ slots:
     - label: 状態
       text: Workflows は Frontier 先行提供。カスタムスキルとコードノードはプレビュー
     - label: 提供地域
-      text: Workflows は米国と英語から。日本のテナントでは未確認。管理者に確認する
+      text: どの機能も日本のテナントでの提供は未確認。Workflows は米国と英語から
   sources:
     - name: Agent flows overview
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview

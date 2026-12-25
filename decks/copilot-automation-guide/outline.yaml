@@ -11,7 +11,7 @@ open_questions:
   - 付録（標準ハーネスのナレッジソース）の出典の取得日は 2026-12-25。ナレッジソースの設定のページは、更新日が取得日と同じ日で、直前に変わった可能性がある
   - 付録の「ナレッジソースの選び方」は、公式の比較表と制約から、こちらで整理したもので、公式の判断手順ではない
   - 付録では、Power Platform コネクターをナレッジにする機能（プレビュー）と、ファイルグループ、コードインタープリター、Dataverse の複数行テキストとファイル列の検索（プレビュー）を扱わない
-  - 付録は、標準ハーネスだけが対象。Microsoft Copilot ハーネスのナレッジの扱いは確認していない。Agent Builder と Customer Conversation ハーネスは対象外
+  - 付録は、標準ハーネスが対象。Microsoft Copilot ハーネスは、標準との違いだけを最後のページに示し、上限や検索の仕組みの違いは確認していない。Agent Builder と Customer Conversation ハーネスは対象外
   - 付録の生成型の「25 件」（サポートする入力数）と、「ナレッジソースの総数が 25 を超えると絞り込む」の関係は、公式ページに記載がない
   - ナレッジを使う要求の課金（Microsoft Copilot の生成型回答のメッセージ料金）と、第 1 章の導入前の注意に書いたライセンスと容量との関係は、公式ページに記載がない
   - 「エージェント 2 種類」を標準ハーネスと Microsoft Copilot ハーネスと仮定した（Customer Conversation ハーネスは、Copilot Studio のエージェントのページの補足だけ）
@@ -622,9 +622,9 @@ pages:
     key_points:
       - 位置づけ、本編は第 2 章までで完結する。付録は、標準ハーネスのエージェントにナレッジを足すときの参照用
       - 【公式】対象は、Copilot Studio の標準ハーネスのナレッジソース。公式ページが、標準ハーネスの機能と明記している。本編の「知識源」は、この付録の「ナレッジ」と同じもの
-      - 対象外、Agent Builder と Customer Conversation ハーネスのナレッジ。【未確認】Microsoft Copilot ハーネスのナレッジの扱いは確認していない
+      - 対象外、Agent Builder と Customer Conversation ハーネスのナレッジ。Microsoft Copilot ハーネスのナレッジは、標準との違いだけを、付録の最後のページに示す
       - 扱わない機能、Power Platform コネクターをナレッジにする機能（プレビュー）、ファイルグループ、コードインタープリター、Dataverse の複数行テキストとファイル列の検索（プレビュー）。公式ページを読んでいない、または本編の範囲外のため
-      - 流れ、全体像、種類ごとの違い、ナレッジソースの選び方、制限（上限）、設定と課金
+      - 流れ、全体像、種類ごとの違い、ナレッジソースの選び方、制限（上限）、設定と課金、Microsoft Copilot ハーネスとの違い
       - 出典 Knowledge sources summary｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio｜更新日 2026-12-04
     relations:
       - page: appendix-map
@@ -735,11 +735,33 @@ pages:
       - 出典 Knowledge sources summary｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio｜更新日 2026-12-04
     selected_draft: a
 
+  - id: appendix-copilot-harness
+    role: content
+    title: Microsoft Copilot ハーネスのナレッジ
+    message: 付録の 5 種類は同じで、使い方に違いがあります。
+    summary: 標準ハーネスとの違いを、種類の対応表と使い方の違いで示す。公式ページに記載がない点も、そう書く。付録の他のページは標準ハーネスの内容であることを、読者が取り違えないようにする
+    key_points:
+      - 【公式】種類、公開 Web サイト、ファイルのアップロード、SharePoint、Graph コネクター、Dataverse の表は、どちらのハーネスも対応。Azure AI Search だけ、標準は対応、Microsoft Copilot は未対応
+      - 【公式】使い方の違い、一般知識のオン・オフの設定がなく、追加したソースでナレッジへのアクセスを管理する。ファイルのアップロードは常に使える。設定は「Build」タブの「Knowledge」ボタン
+      - 【公式】追加できる主なソース、公開 Web サイト、SharePoint、OneDrive for Business、Salesforce、ServiceNow、Azure SQL。「詳細」のタブに Azure DevOps Wiki、カスタムコネクターなど。管理者は「Knowledge sources for agents」の設定でソースを制限できる
+      - 【公式】OneDrive for Business は、管理者が一度に選べる数を決められる。公式の例は 5 件
+      - 【公式】関連する違い、カスタムエンティティと、手動またはカスタムの認証は、標準は対応、Microsoft Copilot は未対応。記憶（Memory）は、標準は未対応、Microsoft Copilot は対応
+      - 【公式】標準ハーネスにあるナレッジの設定の一部は、Microsoft Copilot ハーネスでは、画面や既定の動きが違うことがある。公式は、Preview タブで試して比べるよう案内している
+      - 【未確認】公式ページに記載なし、付録の上限（件数、ファイルの大きさ）が同じか、検索の仕組み（意味検索、更新の間隔）が同じか、SharePoint の 2 つの方式を選べるか
+      - 出典 About agents powered by the Microsoft Copilot harness｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview｜更新日 2026-12-22
+      - 出典 Add knowledge sources to an agent (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-existing-copilot｜更新日 2026-11-12
+      - 出典 Knowledge sources summary｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio｜更新日 2026-12-04
+    relations:
+      - page: appendix-compare
+        type: contrasts
+        note: 標準ハーネスのナレッジソースの種類ごとの違い（37 ページ目）に対し、こちらは Microsoft Copilot ハーネスとの違い
+    selected_draft: a
+
   - id: sources
     role: content
     title: 出典一覧（1）
-    message: 各ページの根拠は、次の公式ページです。24 件を 5 ページに分け、ここでは最初の 5 件を示します。
-    summary: 使った出典 24 件のうち、最初の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。残りは次のページ以降
+    message: 各ページの根拠は、次の公式ページです。26 件を 5 ページに分け、ここでは最初の 5 件を示します。
+    summary: 使った出典 26 件のうち、最初の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。残りは次のページ以降
     key_points:
       - Choose between Agent Builder and Copilot Studio｜Learn｜https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience｜2026-11-16
       - Agent Builder overview｜Learn｜https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/agent-builder｜2026-11-16
@@ -752,7 +774,7 @@ pages:
     role: content
     title: 出典一覧（2）
     message: 次の 5 件です。ワークフローとエージェントフローの出典が中心です。
-    summary: 使った出典 24 件のうち、2 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）
+    summary: 使った出典 26 件のうち、2 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）
     key_points:
       - Understand orchestration patterns｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/understand-harnesses｜2026-11-24
       - Orchestrate agent behavior with generative AI｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions｜2026-11-10
@@ -765,7 +787,7 @@ pages:
     role: content
     title: 出典一覧（3）
     message: 次の 5 件です。Power Automate、プライバシー、先行提供の機能の出典です。
-    summary: 使った出典 24 件のうち、3 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）
+    summary: 使った出典 26 件のうち、3 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）
     key_points:
       - Overview of cloud flows｜Learn｜https://learn.microsoft.com/en-us/power-automate/overview-cloud｜2026-12-02
       - Types of Power Automate licenses｜Learn｜https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types｜2026-09-22
@@ -778,7 +800,7 @@ pages:
     role: content
     title: 出典一覧（4）
     message: 次の 5 件です。付録（標準ハーネスのナレッジソース）の出典の前半です。
-    summary: 使った出典 24 件のうち、4 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。取得日は 2026-12-25
+    summary: 使った出典 26 件のうち、4 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。取得日は 2026-12-25
     key_points:
       - Knowledge sources summary｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio｜2026-12-04
       - Add a public website as a knowledge source｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-public-website｜2026-09-30
@@ -790,13 +812,15 @@ pages:
   - id: sources-appendix2
     role: content
     title: 出典一覧（5）と見直し方
-    message: 最後の 4 件です。更新日が調査日より新しい出典から見直してください。
-    summary: 使った出典 24 件のうち、最後の 4 件の一覧（名前、種類、更新日、URL、使ったページ）。一覧の下に、見直すときの手順を添える
+    message: 最後の 6 件です。更新日が調査日より新しい出典から見直してください。
+    summary: 使った出典 26 件のうち、最後の 6 件の一覧（名前、種類、更新日、URL、使ったページ）。一覧の下に、見直すときの手順を添える
     key_points:
       - Add Copilot connectors as a knowledge source｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-connectors｜2026-12-04
       - Unstructured data as a knowledge source｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data｜2026-11-05
       - Configure knowledge source settings｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-source-settings｜2026-12-25（取得日と同じ日）
       - Quotas and limits｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas｜2026-12-04
+      - About agents powered by the Microsoft Copilot harness｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview｜2026-12-22
+      - Add knowledge sources to an agent (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-existing-copilot｜2026-11-12
       - 見直し方、更新日が調査日（第 1 章の出典は 2026-12-22、第 2 章は 2026-12-24、付録は 2026-12-25）より新しい出典を探し、そのページを使っているスライドを読み直す
       - 先に見直すのは、取得日と同じ日に更新されたページ（ナレッジソースの設定。取得の直前に変わった可能性がある）と、プレビューや Frontier と書かれた機能（新ワークフロー、Workflows、カスタムスキル）
     selected_draft: a

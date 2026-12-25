@@ -5,7 +5,7 @@ template: visual-caption-src
 slots:
   visual:
     ref: classic-vs-generative
-  caption: 【公式】生成型は応答が遅くなることがある。切り替え前に既知の制限を確認する。切り替えは設定の「生成 AI」で行い、管理者が環境で無効にできる
+  caption: 【公式】標準の生成型は先に計画して実行し、Microsoft Copilot ハーネスは結果を見て次を決める。生成型は応答が遅くなることがある。切り替えは設定の「生成 AI」で、管理者が無効にできる
   sources:
     - name: Understand orchestration patterns
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/understand-harnesses

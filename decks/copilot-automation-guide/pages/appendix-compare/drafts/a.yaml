@@ -7,8 +7,8 @@ slots:
   rows:
     - label: 【公式】公開 Web
       text: 自社の公開サイトを Bing で検索。認証が要るサイトと Bing 未掲載のサイトは不可。URL は 2 階層まで。日本語は検索が 2,048 文字を超えやすく、超えるとスキップ
-    - label: 【公式】アップロード
-      text: 手元の Word、Excel、PDF などを Dataverse に保存。認証なし。1 ファイル 512 MB、500 ファイルまで。秘密度ラベルとパスワード暗号化は不可
+    - label: 【公式】手元のファイル
+      text: 手元から直接アップロードした Word、Excel、PDF などを Dataverse に保存。認証なし。1 ファイル 512 MB、500 ファイルまで。秘密度ラベルとパスワード暗号化は不可
     - label: 【公式】SharePoint
       text: サイト、ページ、リスト、ファイルを、利用者の権限どおりに検索。Microsoft 365 Copilot のライセンスなしは 7 MB 未満。ファイル名検索と件数集計は不可
     - label: 【公式】Dataverse

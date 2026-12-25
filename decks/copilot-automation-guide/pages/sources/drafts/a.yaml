@@ -1,8 +1,9 @@
 version: 1
 page: sources
-concept: 出典 24 件のうち最初の 5 件を、名前、種類、更新日、URL、使ったページの順に縦に並べる案。
+concept: 出典 26 件のうち最初の 5 件を、名前、種類、更新日、URL、使ったページの順に縦に並べる案。
 template: sources-list
 slots:
+  lead: 各ページの根拠です。26 件を 5 ページに分けます。p. はこの資料のページ番号
   entries:
     - name: Choose between Agent Builder and Copilot Studio
       kind: Learn

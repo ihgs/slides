@@ -10,11 +10,11 @@ slots:
     - label: 【公式】対象
       text: Copilot Studio の標準ハーネスのナレッジソース（公式ページが明記）。本編の「知識源」は、付録の「ナレッジ」と同じもの
     - label: 対象外
-      text: Agent Builder と Customer Conversation ハーネス。【未確認】Microsoft Copilot ハーネスの扱いは確認していない
+      text: Agent Builder と Customer Conversation ハーネス。Microsoft Copilot ハーネスは、標準との違いだけを 41 ページ目に示す
     - label: 扱わない機能
       text: Power Platform コネクターのナレッジ化、Dataverse の複数行テキストとファイル列の検索（どちらもプレビュー）、ファイルグループ、コードインタープリター
     - label: 流れ
-      text: 全体像、種類ごとの違い、ナレッジソースの選び方、制限（上限）、設定と課金の順
+      text: 全体像、種類ごとの違い、選び方、制限（上限）、設定と課金、最後に Microsoft Copilot ハーネスとの違い
   sources:
     - name: Knowledge sources summary
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio

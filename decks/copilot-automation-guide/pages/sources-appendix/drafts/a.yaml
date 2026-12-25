@@ -8,7 +8,7 @@ slots:
       kind: Learn
       date: 更新日 2026-12-04
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio
-      used_in: p.35〜40
+      used_in: p.35〜41
     - name: Add a public website as a knowledge source
       kind: Learn
       date: 更新日 2026-09-30
