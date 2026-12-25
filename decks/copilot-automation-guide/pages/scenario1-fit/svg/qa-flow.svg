@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 360">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" markerUnits="strokeWidth" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="var(--c-text)"/>
+    </marker>
+  </defs>
+
+  <!-- 入力 -->
+  <rect x="10" y="219" width="252" height="60" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:users" x="22" y="231" width="36" height="36" color="var(--c-muted)"/>
+  <text x="66" y="256" font-size="20" fill="var(--c-text)">新メンバー・他部署</text>
+
+  <!-- 入力から処理への矢印 -->
+  <path d="M270 249 L524 249" stroke="var(--c-text)" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="328" y="236" text-anchor="middle" font-size="18" fill="var(--c-text)">同じ質問</text>
+
+  <!-- 処理: Agent Builder の枠 -->
+  <rect x="394" y="138" width="540" height="168" rx="12" fill="none" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="414" y="184" font-size="22" font-weight="700" fill="var(--c-text)">Agent Builder</text>
+  <rect x="414" y="122" width="126" height="32" rx="16" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="477" y="144" text-anchor="middle" font-size="17" fill="var(--c-text)">文章での指示</text>
+
+  <!-- エージェント（主役） -->
+  <rect x="534" y="208" width="260" height="82" rx="16" fill="var(--c-primary)"/>
+  <use href="icon:bot" x="572" y="228" width="42" height="42" color="var(--c-on-primary)"/>
+  <text x="626" y="257" font-size="22" font-weight="700" fill="var(--c-on-primary)">エージェント</text>
+
+  <!-- 知識源 -->
+  <rect x="394" y="10" width="262" height="58" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:file-text" x="404" y="21" width="36" height="36" color="var(--c-muted)"/>
+  <text x="448" y="46" font-size="20" fill="var(--c-text)">SharePoint の資料</text>
+  <rect x="672" y="10" width="262" height="58" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:file-text" x="682" y="21" width="36" height="36" color="var(--c-muted)"/>
+  <text x="726" y="46" font-size="20" fill="var(--c-text)">Copilot コネクター</text>
+
+  <path d="M620 76 L620 198" stroke="var(--c-text)" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M708 76 L708 198" stroke="var(--c-text)" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="664" y="114" text-anchor="middle" font-size="20" fill="var(--c-text)">知識源</text>
+
+  <!-- 処理から出力への矢印 -->
+  <path d="M802 249 L1030 249" stroke="var(--c-text)" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 出力 -->
+  <rect x="1038" y="219" width="120" height="60" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:message-square" x="1048" y="231" width="36" height="36" color="var(--c-muted)"/>
+  <text x="1094" y="256" font-size="20" fill="var(--c-text)">回答</text>
+
+  <!-- 注記 -->
+  <rect x="524" y="318" width="280" height="34" rx="17" fill="var(--c-bg)" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <text x="664" y="341" text-anchor="middle" font-size="18" fill="var(--c-text)">外部サービスの操作は不要</text>
+</svg>

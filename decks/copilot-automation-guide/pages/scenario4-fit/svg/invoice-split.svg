@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 360">
+  <defs>
+    <marker id="a-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-primary)"/>
+    </marker>
+    <marker id="a-sub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-muted)"/>
+    </marker>
+  </defs>
+
+  <!-- 見出しの札（境目） -->
+  <rect x="266" y="10" width="200" height="40" rx="20" fill="var(--c-primary)"/>
+  <text x="366" y="37" text-anchor="middle" font-size="20" font-weight="700" fill="var(--c-on-primary)">判断が要る部分</text>
+  <rect x="711" y="10" width="200" height="40" rx="20" fill="var(--c-primary)"/>
+  <text x="811" y="37" text-anchor="middle" font-size="20" font-weight="700" fill="var(--c-on-primary)">決まった処理</text>
+
+  <!-- 入力 -->
+  <rect x="10" y="96" width="130" height="70" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:file-text" x="20" y="113" width="36" height="36" color="var(--c-muted)"/>
+  <text x="62" y="138" font-size="20" fill="var(--c-text)">請求書</text>
+  <rect x="10" y="196" width="130" height="70" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:file-text" x="20" y="213" width="36" height="36" color="var(--c-muted)"/>
+  <text x="62" y="238" font-size="20" fill="var(--c-text)">発注書</text>
+  <path d="M148 131 L176 131" stroke="var(--c-muted)" stroke-width="2.5" marker-end="url(#a-sub)"/>
+  <path d="M148 231 L176 231" stroke="var(--c-muted)" stroke-width="2.5" marker-end="url(#a-sub)"/>
+
+  <!-- エージェント -->
+  <rect x="186" y="62" width="360" height="238" rx="18" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:bot" x="202" y="76" width="40" height="40" color="var(--c-primary)"/>
+  <text x="252" y="103" font-size="20" font-weight="700" fill="var(--c-text)">Microsoft Copilot ハーネス</text>
+  <rect x="200" y="140" width="332" height="44" rx="22" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="366" y="168" text-anchor="middle" font-size="17" fill="var(--c-text)">取引先・金額・数量・支払い条件を照合</text>
+  <rect x="200" y="204" width="332" height="44" rx="22" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="366" y="232" text-anchor="middle" font-size="17" fill="var(--c-text)">差異・不足・例外を推論</text>
+
+  <!-- 境目の矢印 -->
+  <rect x="550" y="128" width="152" height="34" rx="17" fill="var(--c-bg)" stroke="var(--c-primary)" stroke-width="2"/>
+  <text x="626" y="151" text-anchor="middle" font-size="17" fill="var(--c-text)">ツールとして呼ぶ</text>
+  <path d="M554 190 L698 190" stroke="var(--c-primary)" stroke-width="3" marker-end="url(#a-main)"/>
+
+  <!-- 新ワークフロー -->
+  <rect x="706" y="62" width="210" height="238" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="5"/>
+  <use href="icon:workflow" x="720" y="76" width="40" height="40" color="var(--c-accent)"/>
+  <text x="768" y="103" font-size="20" font-weight="700" fill="var(--c-text)">新ワークフロー</text>
+  <rect x="736" y="132" width="150" height="44" rx="22" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="811" y="160" text-anchor="middle" font-size="17" fill="var(--c-text)">承認</text>
+  <rect x="736" y="186" width="150" height="44" rx="22" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="811" y="214" text-anchor="middle" font-size="17" fill="var(--c-text)">記録の作成</text>
+  <rect x="736" y="240" width="150" height="44" rx="22" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="811" y="268" text-anchor="middle" font-size="17" fill="var(--c-text)">通知</text>
+
+  <!-- 出力 -->
+  <rect x="928" y="190" width="230" height="106" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:file-spreadsheet" x="1025" y="200" width="36" height="36" color="var(--c-muted)"/>
+  <text x="1043" y="270" text-anchor="middle" font-size="20" fill="var(--c-text)">Excel の照合ファイル</text>
+  <path d="M366 308 L366 335 L1043 335 L1043 304" fill="none" stroke="var(--c-muted)" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#a-sub)"/>
+</svg>

@@ -5,7 +5,7 @@ template: rows-src
 slots:
   rows:
     - label: Agent Builder
-      text: 外部サービスの操作、顧客向けチャネル。代わりに Copilot Studio
+      text: 外部サービスの操作。配信先は組織内のみ。代わりに Copilot Studio
     - label: 標準ハーネス
       text: 長時間で複数システムをまたぐ作業、想定外の対応。代わりに Microsoft Copilot ハーネス
     - label: Microsoft Copilot ハーネス

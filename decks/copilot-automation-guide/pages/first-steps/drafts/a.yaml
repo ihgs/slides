@@ -5,9 +5,13 @@ template: closing
 slots:
   points:
     - text: 自分の業務を 1 つ選び、4 つの質問で候補を 1〜2 機能に絞る（提案）
-    - text: プレビューや Frontier の機能は、本番に入れる前に最新の状態を確認する
-    - text: 見直し方は、出典一覧のページに書いてある
+    - text: プレビューや Frontier の機能は、本番の前に最新の状態を確認する
+    - text: 第 2 章の 5 本から近い 1 本を選び、試す範囲を決める（提案）
+    - text: 見直し方は、出典一覧（3）のページに書いてある
   next_actions:
-    - text: 管理者に確認、ライセンスと Copilot クレジットの容量
-    - text: 管理者に確認、DLP と環境の設定
-    - text: 管理者に確認、日本のテナントでの提供状況
+    - text: ライセンスと Copilot クレジットの容量
+      detail: 管理者に確認
+    - text: DLP と環境の設定
+      detail: 管理者に確認
+    - text: 日本のテナントでの提供状況
+      detail: 管理者に確認

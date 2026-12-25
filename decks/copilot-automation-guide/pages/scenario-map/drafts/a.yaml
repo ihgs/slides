@@ -1,0 +1,8 @@
+version: 1
+page: scenario-map
+concept: 5 シナリオ × 7 機能の行列を大きく見せ、中心と補助、単独と組み合わせを一目で伝える案。
+template: visual-full
+slots:
+  visual:
+    ref: scenario-matrix
+  caption: 7 機能のすべてが、少なくとも 1 本に出ます。中心と補助の割り振りは、こちらの整理です。

@@ -1,0 +1,18 @@
+version: 1
+page: scenario3-fit
+concept: 試作から本番への段階と、2 つの機能の分担を図で見せる案。
+template: visual-full-src
+slots:
+  lead: 【想定】全社の問い合わせを聞き取り、振り分け、申請を作る。順序のある会話なので標準ハーネス。
+  visual:
+    ref: prototype-to-production
+  sources:
+    - name: Compare Copilot Studio agent harnesses
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness
+      date: 更新日 2026-12-21
+    - name: Agent flows overview
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview
+      date: 更新日 2026-11-12
+    - name: Copy an agent from Agent Builder to Copilot Studio
+      url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copy-agent-to-copilot-studio
+      date: 更新日 2026-11-16

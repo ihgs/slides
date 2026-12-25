@@ -1,0 +1,6 @@
+version: 1
+page: chapter1
+concept: 第 1 章で扱う内容を、リードの 1 文で予告する扉の案。
+template: section
+slots:
+  lead: 全体マップと各機能の特徴、機能差、向き不向き、連携、選び方、導入前の注意を整理します。

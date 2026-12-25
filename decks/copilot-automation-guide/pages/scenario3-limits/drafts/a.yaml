@@ -1,0 +1,21 @@
+version: 1
+page: scenario3-limits
+concept: 標準ハーネスを選ぶ判断、ツールにする条件、向かない点と代わりを、印つきの行で並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 【公式】ハーネスの判断
+      text: 人事の受付と振り分け、社内ヘルプデスクが標準ハーネスの代表例。順序のある会話と決まった引き継ぎが要件のときに選ぶ
+    - label: 【公式】ツールの条件
+      text: トリガー「When an agent calls the flow」と「Respond to the agent」のアクションが要る。同期の応答で、公開済み、100 秒以内に応答する
+    - label: 【公式】向かない点
+      text: 長時間かかる作業や手順が変わる作業は、例外処理を自分で作り込む。公式は、そうした作業に Microsoft Copilot ハーネスを選ぶ
+    - label: 【提案】代わり
+      text: そうした作業は Microsoft Copilot ハーネスに分ける（シナリオ 4）
+  sources:
+    - name: Add an agent flow as a tool to an agent
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-agent
+      date: 更新日 2026-11-04
+    - name: Compare Copilot Studio agent harnesses
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness
+      date: 更新日 2026-12-21

@@ -1,0 +1,5 @@
+version: 1
+page: scenario5-design
+status: approved
+decision: 変換の手順 4 段階、変換の制約、ツールにする条件、容量が尽きたときの動きは、項目が多く文字中心になる。変換の流れは前のページの図で見せているため、このページでは図を使わない。変換の手順は steps、条件と制約は table か cards で見せられる
+visuals: []

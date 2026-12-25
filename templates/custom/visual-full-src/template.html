@@ -1,0 +1,15 @@
+{% include "common/header.html" %}
+<div class="body" data-fit>
+  <div class="figure">{{ slots.visual }}</div>
+</div>
+<footer class="sources" data-fit>
+  <p class="sources-label">出典</p>
+  <ul>
+    {% for source in slots.sources %}
+    <li>
+      <p class="source-head"><span class="source-name">{{ source.name }}</span><span class="source-date">{{ source.date }}</span></p>
+      <p class="source-url">{{ source.url }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</footer>

@@ -1,0 +1,15 @@
+version: 1
+page: scenario4-fit
+concept: 判断が要る部分と決まった処理の境目を、請求書の流れの中で図にして見せる案。
+template: visual-full-src
+slots:
+  lead: 【想定】請求書と発注書を毎月突き合わせる。判断が要る部分はエージェント、決まった処理は新ワークフロー。
+  visual:
+    ref: invoice-split
+  sources:
+    - name: Compare Copilot Studio agent harnesses
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness
+      date: 更新日 2026-12-21
+    - name: Workflows overview (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview
+      date: 更新日 2026-12-07

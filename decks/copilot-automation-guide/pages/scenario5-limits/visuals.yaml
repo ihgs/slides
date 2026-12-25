@@ -1,0 +1,5 @@
+version: 1
+page: scenario5-limits
+status: approved
+decision: ツールにする条件、未確認の点、容量が尽きたときの動き、向かない点は、項目ごとの文章で足りる。変換の流れは、シナリオ 5 の 1 ページ目の図で見せている
+visuals: []

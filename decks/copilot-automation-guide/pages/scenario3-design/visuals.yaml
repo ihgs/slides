@@ -1,0 +1,5 @@
+version: 1
+page: scenario3-design
+status: approved
+decision: 作る順番 5 段階、コピーされるものとされないもの、ツールにする条件は、項目が多く文字中心になる。試作から本番への流れはすでに前のページの図で見せているため、このページでは図を使わない。作る順番は steps、コピーされるものとされないものは compare か table で見せられる
+visuals: []

@@ -1,0 +1,18 @@
+version: 1
+page: scenario5-fit
+concept: 変換の段階を図で見せ、確認できていない点と変換しない選択を区別する案。
+template: visual-full-src
+slots:
+  lead: 【想定】台帳登録と通知の既存フローを変換できる。【未確認】ツールにできるかは公式ページに記載なし。
+  visual:
+    ref: conversion-flow
+  sources:
+    - name: Agent flows overview
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview
+      date: 更新日 2026-11-12
+    - name: Overview of cloud flows
+      url: https://learn.microsoft.com/en-us/power-automate/overview-cloud
+      date: 更新日 2026-12-02
+    - name: Types of Power Automate licenses
+      url: https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types
+      date: 更新日 2026-09-22

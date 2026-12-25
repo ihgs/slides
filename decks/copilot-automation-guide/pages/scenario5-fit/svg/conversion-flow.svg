@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 360">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-muted)"/>
+    </marker>
+    <marker id="head-strong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-negative)"/>
+    </marker>
+  </defs>
+
+  <!-- 段階の見出し -->
+  <text x="136" y="50" text-anchor="middle" font-size="22" font-weight="700" fill="var(--c-muted)">現在</text>
+  <text x="576" y="50" text-anchor="middle" font-size="22" font-weight="700" fill="var(--c-muted)">変換後</text>
+  <text x="1032" y="50" text-anchor="middle" font-size="22" font-weight="700" fill="var(--c-muted)">会話から使う</text>
+
+  <!-- 線 -->
+  <path d="M264 142 L440 142" stroke="var(--c-negative)" stroke-width="6" marker-end="url(#head-strong)"/>
+  <path d="M712 142 L904 142" stroke="var(--c-muted)" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round" marker-end="url(#head)"/>
+  <path d="M1032 258 L1032 182" stroke="var(--c-muted)" stroke-width="2.5" marker-end="url(#head)"/>
+  <path d="M216 182 L216 258" stroke="var(--c-muted)" stroke-width="2.5" marker-end="url(#head)"/>
+
+  <!-- 箱 -->
+  <rect x="16" y="110" width="240" height="64" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="2" stroke-dasharray="7 5"/>
+  <use href="icon:workflow" x="26" y="124" width="36" height="36" color="var(--c-accent)"/>
+  <text x="72" y="149" font-size="20" font-weight="700" fill="var(--c-text)">Power Automate</text>
+  <text x="24" y="206" font-size="18" fill="var(--c-muted)">クラウドフロー</text>
+
+  <rect x="448" y="110" width="256" height="64" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="2"/>
+  <use href="icon:workflow" x="458" y="124" width="36" height="36" color="var(--c-accent)"/>
+  <text x="504" y="149" font-size="20" font-weight="700" fill="var(--c-text)">エージェントフロー</text>
+
+  <rect x="912" y="110" width="240" height="64" rx="14" fill="var(--c-primary)"/>
+  <use href="icon:bot" x="924" y="124" width="36" height="36" color="var(--c-on-primary)"/>
+  <text x="972" y="149" font-size="20" font-weight="700" fill="var(--c-on-primary)">標準ハーネス</text>
+
+  <rect x="912" y="266" width="240" height="64" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:message-square" x="924" y="280" width="36" height="36" color="var(--c-text)"/>
+  <text x="972" y="305" font-size="20" font-weight="700" fill="var(--c-text)">チャットの会話</text>
+
+  <rect x="16" y="266" width="300" height="70" fill="var(--c-surface)" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="3 5"/>
+  <text x="32" y="295" font-size="20" font-weight="700" fill="var(--c-text)">変換しない</text>
+  <text x="32" y="321" font-size="18" fill="var(--c-muted)">Power Automate のまま</text>
+
+  <!-- 札 -->
+  <text x="352" y="124" text-anchor="middle" font-size="22" font-weight="700" fill="var(--c-negative)">変換</text>
+  <rect x="272" y="158" width="160" height="34" rx="17" fill="var(--c-bg)" stroke="var(--c-negative)" stroke-width="2"/>
+  <use href="icon:lock" x="284" y="165" width="20" height="20" color="var(--c-negative)"/>
+  <text x="312" y="182" font-size="20" font-weight="700" fill="var(--c-negative)">戻せない</text>
+
+  <rect x="724" y="94" width="168" height="30" rx="15" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="808" y="115" text-anchor="middle" font-size="18" fill="var(--c-muted)">ツールとして呼ぶ</text>
+  <rect x="744" y="160" width="128" height="30" rx="15" fill="var(--c-bg)" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="3 5"/>
+  <text x="808" y="181" text-anchor="middle" font-size="18" fill="var(--c-muted)">確認が要る</text>
+
+  <rect x="232" y="212" width="262" height="30" rx="15" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="363" y="233" text-anchor="middle" font-size="18" fill="var(--c-text)">ライセンスで足りているとき</text>
+</svg>

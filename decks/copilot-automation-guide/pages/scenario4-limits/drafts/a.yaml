@@ -1,0 +1,21 @@
+version: 1
+page: scenario4-limits
+concept: 承認の未確認、向かない点、課金と停止、代わりの機能を、印つきの行で並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 【未確認】承認
+      text: 承認を実現するアクションは、公式ページに記載なし。新ワークフローの一覧にあるのは「人による情報の要求」。承認は買掛金の例の文章に出てくる
+    - label: 【公式】向かない点
+      text: 単純な作業では、不要な推論、待ち時間、クレジットの消費が増える
+    - label: 【公式】課金と停止
+      text: 使った量に応じた課金。クレジットがないと、テスト実行も含めて新しい実行が止まる。必要な機能とチャネルは確認が要る
+    - label: 【提案】代わり
+      text: 単純な照合だけなら標準ハーネス。【未確認】一般提供かプレビューかは、公式ページで確認できていない
+  sources:
+    - name: Compare Copilot Studio agent harnesses
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness
+      date: 更新日 2026-12-21
+    - name: Workflows overview (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview
+      date: 更新日 2026-12-07

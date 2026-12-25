@@ -1,0 +1,23 @@
+version: 1
+page: scenario1-design
+concept: 選ぶ理由、作る順番、知識源の権限、管理者の制御、向かない点を、印つきの行で並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 【公式】選ぶ理由
+      text: 文章の指示で作れ、SharePoint と Copilot コネクターを知識源にできる。公式の例に新人向け案内がある。Dataverse の容量は使わない
+    - label: 【提案】作る順番
+      text: 1 資料を SharePoint にまとめる 2 指示文を書く 3 公開前にテストする 4 共有する
+    - label: 【公式】知識源の権限
+      text: ファイルの自動共有は、特定のセキュリティグループだけ。組織全体へ共有するときは、回答に使うファイルの権限を手動で合わせる
+    - label: 【公式】管理者の制御
+      text: アクセス、組織全体への共有、カタログ公開の承認を制御できる。Agent Builder での作成だけを無効にはできない
+    - label: 【公式】向かない点
+      text: 外部サービスの操作、Teams のグループチャットと 1 対 1 チャット。配信先は組織内。【提案】操作が要るなら Copilot Studio にコピー
+  sources:
+    - name: Agent Builder overview
+      url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/agent-builder
+      date: 更新日 2026-11-16
+    - name: Choose between Agent Builder and Copilot Studio
+      url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience
+      date: 更新日 2026-11-16

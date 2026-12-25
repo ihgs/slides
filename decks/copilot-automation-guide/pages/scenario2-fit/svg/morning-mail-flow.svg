@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 360">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="var(--c-text)"/>
+    </marker>
+  </defs>
+
+  <!-- 入力 -->
+  <rect x="20" y="128" width="300" height="90" rx="18" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:mail" x="38" y="155" width="36" height="36" color="var(--c-text)"/>
+  <text x="86" y="180" font-size="20" fill="var(--c-text)">前日からの未読メール</text>
+
+  <!-- 処理（主役）: 別枠の機能なので破線 -->
+  <rect x="434" y="128" width="300" height="90" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="5" stroke-dasharray="12 7"/>
+  <use href="icon:workflow" x="458" y="155" width="36" height="36" color="var(--c-accent)"/>
+  <text x="508" y="180.5" font-size="22" font-weight="700" fill="var(--c-text)">Workflows</text>
+
+  <!-- 出力 -->
+  <rect x="848" y="128" width="300" height="90" rx="18" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:message-square" x="866" y="155" width="36" height="36" color="var(--c-text)"/>
+  <text x="914" y="180" font-size="20" fill="var(--c-text)">自分の Teams</text>
+
+  <!-- 流れの矢印 -->
+  <path d="M328 173 L424 173" stroke="var(--c-text)" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="376" y="154" text-anchor="middle" font-size="18" fill="var(--c-text)">要点を整理</text>
+  <path d="M742 173 L838 173" stroke="var(--c-text)" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 起動のきっかけ -->
+  <rect x="504" y="30" width="160" height="48" rx="24" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:clock" x="520" y="36" width="36" height="36" color="var(--c-text)"/>
+  <text x="568" y="60.5" font-size="20" fill="var(--c-text)">毎朝</text>
+  <path d="M584 78 L584 128" stroke="var(--c-muted)" stroke-width="2" fill="none"/>
+
+  <!-- 条件 -->
+  <path d="M480 218 L480 270" stroke="var(--c-muted)" stroke-width="2" fill="none"/>
+  <rect x="290" y="270" width="300" height="48" rx="24" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="440" y="300" text-anchor="middle" font-size="20" fill="var(--c-text)">Frontier への参加が必要</text>
+
+  <path d="M700 218 L700 270" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="2 6" fill="none"/>
+  <rect x="630" y="270" width="270" height="48" rx="24" fill="var(--c-bg)" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="2 6"/>
+  <text x="765" y="300" text-anchor="middle" font-size="20" fill="var(--c-muted)">日本の提供は確認が要る</text>
+</svg>

@@ -1,0 +1,31 @@
+version: 1
+page: sources-mid
+concept: 出典の中ほどの 5 件を、同じ形で縦に並べる案。
+template: sources-list
+slots:
+  entries:
+    - name: Understand orchestration patterns
+      kind: Learn
+      date: 更新日 2026-11-24
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/understand-harnesses
+      used_in: p.7
+    - name: Orchestrate agent behavior with generative AI
+      kind: Learn
+      date: 更新日 2026-11-10
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions
+      used_in: p.7
+    - name: Agent flows overview
+      kind: Learn
+      date: 更新日 2026-11-12
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview
+      used_in: p.8・11〜14・16・23・29〜31
+    - name: Add an agent flow as a tool to an agent
+      kind: Learn
+      date: 更新日 2026-11-04
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-agent
+      used_in: p.25・31
+    - name: Workflows overview (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-07
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview
+      used_in: p.8・11・13・26〜28

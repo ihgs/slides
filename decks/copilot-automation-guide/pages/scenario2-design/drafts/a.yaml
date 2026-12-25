@@ -1,0 +1,20 @@
+version: 1
+page: scenario2-design
+concept: 選ぶ理由、トリガーと保存先、作る順番、向かない点と代わりを、印つきの行で並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 【公式】選ぶ理由
+      text: チャットで説明すると作られ、Outlook、SharePoint、Teams、Planner を自動化できる。公式の例に、朝の未読メールを Teams に送る指示がある
+    - label: 【公式】トリガーと保存先
+      text: スケジュール（Recurrence）かイベント。【提案】この例はスケジュール。保存先は地域の workflows 環境。削除は元に戻せない
+    - label: 【提案】作る順番
+      text: 1 Agent Store から追加（Frontier）2 チャットで説明 3 生成された内容を確認 4 テストして動きを見る
+    - label: 【公式】向かない点
+      text: 共有できない、英語のみ、Microsoft 以外とカスタムのコネクターは使えない、既存ワークフローのエラーを自動では直せない
+    - label: 【提案】代わり
+      text: チームで使うなら新ワークフローかエージェントフロー（シナリオ 4、5）。Microsoft 以外が要るなら Power Automate
+  sources:
+    - name: Get started with Workflows in Microsoft Copilot
+      url: https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-workflows-in-microsoft-365-copilot
+      date: 更新表示 2026 年 4 月

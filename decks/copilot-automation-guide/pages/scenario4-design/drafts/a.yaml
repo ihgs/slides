@@ -1,0 +1,23 @@
+version: 1
+page: scenario4-design
+concept: 公式の例、役割分担、ツールにする方法、トリガーとアクション、作る順番を、印つきの行で並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 【公式】公式の例
+      text: 買掛金の照合は代表例。Excel の照合ファイルと承認用の資料を作り、予測できる承認、記録、通知の手順は、決まったワークフローに残せる
+    - label: 【公式】役割分担
+      text: スキルは組織の手順、ツールとワークフローはシステムへのアクセスと繰り返しの実行、メモリはユーザーごとの好みや訂正の保持
+    - label: 【公式】ツールにする
+      text: トリガー「When an agent calls the workflow」を付けるとツールになる。接続ごとに、本人か共有のアカウントを選べる
+    - label: 【公式】トリガーと動作
+      text: トリガーはオンデマンド、スケジュール、イベント。アクションは AI、人による情報の要求、制御、コード（Python、プレビュー）、コネクター
+    - label: 【提案】作る順番
+      text: 1 成果と境界を決める 2 記録、通知、情報の要求を新ワークフローにする 3 手順をスキルにし、ツールを接続 4 不足のある請求書でテスト
+  sources:
+    - name: Compare Copilot Studio agent harnesses
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness
+      date: 更新日 2026-12-21
+    - name: Workflows overview (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview
+      date: 更新日 2026-12-07

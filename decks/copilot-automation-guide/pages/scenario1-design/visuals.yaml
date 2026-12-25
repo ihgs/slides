@@ -1,0 +1,5 @@
+version: 1
+page: scenario1-design
+status: approved
+decision: 作る順番、知識源の権限、管理者の制御、向かない点は、項目ごとの文章で足りる。図にして伝わる関係や分岐が見つからないため、図は使わない。作る順番の 4 段階は steps、共有範囲による権限の違いは compare で見せられる
+visuals: []

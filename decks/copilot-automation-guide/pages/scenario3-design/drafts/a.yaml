@@ -1,0 +1,20 @@
+version: 1
+page: scenario3-design
+concept: 作る順番、コピーされるものとされないもの、同期、コピーの要件を、印つきの行で並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 【提案】作る順番
+      text: 1 Q&A を試作 2 「Copilot Studio にコピー」 3 標準ハーネスで聞き取りと振り分け 4 フローをツールにする 5 公開前にテスト
+    - label: 【公式】コピーされる
+      text: 名前、説明、指示、提案プロンプト、アイコン、SharePoint と Web サイトの知識
+    - label: 【公式】再設定が必要
+      text: Copilot コネクターの知識は設定し直す。埋め込みファイルは再アップロードする。メールと Teams の知識は、コネクターを足す
+    - label: 【公式】同期されない
+      text: 元は残り、元を更新してもコピーには反映されない
+    - label: 【公式】コピーの要件
+      text: Copilot Studio か Microsoft 365 Copilot のライセンス、Dataverse の権限、Dataverse のある環境が要る
+  sources:
+    - name: Copy an agent from Agent Builder to Copilot Studio
+      url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copy-agent-to-copilot-studio
+      date: 更新日 2026-11-16

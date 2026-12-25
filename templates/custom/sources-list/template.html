@@ -1,0 +1,19 @@
+{% include "common/header.html" %}
+<ul class="entries" data-fit>
+  {% for entry in slots.entries %}
+  <li>
+    <p class="entry-name">{{ entry.name }}</p>
+    <p class="entry-kind">{{ entry.kind }}</p>
+    <p class="entry-date">{{ entry.date }}</p>
+    <p class="entry-used">{{ entry.used_in }}</p>
+    <p class="entry-url">{{ entry.url }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% if slots.notes %}
+<ul class="notes" data-fit>
+  {% for note in slots.notes %}
+  <li>{{ note.text }}</li>
+  {% endfor %}
+</ul>
+{% endif %}

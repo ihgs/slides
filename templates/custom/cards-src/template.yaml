@@ -1,0 +1,35 @@
+version: 1
+id: cards-src
+name: カード（出典つき）
+use_when: 同じ重みの要素を 2〜4 個、見出しと短い説明で並べ、ページの下に出典の名前、URL、更新日を 1〜3 件載せたい
+avoid_when: 出典が要らない（ベースの cards を使う）、出典が 4 件以上ある、要素に順序がある、または数値が主役である
+roles: [content]
+slots:
+  title:
+    type: text
+    required: true
+    max_chars: 34
+    default_from: title
+  lead:
+    type: text
+    required: false
+    max_chars: 52
+    default_from: message
+  cards:
+    type: items
+    required: true
+    min_items: 2
+    max_items: 4
+    fields:
+      icon: { type: icon, required: false }
+      heading: { type: text, required: true, max_chars: 16 }
+      text: { type: text, required: true, max_chars: 42 }
+  sources:
+    type: items
+    required: true
+    min_items: 1
+    max_items: 3
+    fields:
+      name: { type: text, required: true, max_chars: 36 }
+      url: { type: text, required: true, max_chars: 64 }
+      date: { type: text, required: true, max_chars: 16 }

@@ -1,0 +1,11 @@
+version: 1
+page: chapter2-summary
+concept: 試作から複雑な業務までの育て方を、段を上がる図で見せる案。
+template: visual-full-src
+slots:
+  visual:
+    ref: growth-steps
+  sources:
+    - name: Compare Copilot Studio agent harnesses
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness
+      date: 更新日 2026-12-21

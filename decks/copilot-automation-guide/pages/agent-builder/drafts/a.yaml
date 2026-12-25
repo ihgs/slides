@@ -10,9 +10,12 @@ slots:
       detail: カスタムスキルはプレビュー
     - text: 外部サービスと連携するアクションは作れない
       detail: 必要なら Copilot Studio にコピーする
-    - text: 顧客向けの外部チャネルには出せない
-      detail: 公開は組織内の共有と org カタログ経由
+    - text: 配信先は組織内のユーザー
+      detail: 外部チャネルが要るなら Copilot Studio を検討
   sources:
     - name: Agent Builder overview
       url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/agent-builder
+      date: 更新日 2026-11-16
+    - name: Choose between Agent Builder and Copilot Studio
+      url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience
       date: 更新日 2026-11-16
