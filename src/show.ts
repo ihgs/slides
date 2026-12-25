@@ -28,8 +28,6 @@ const APPROVAL = { draft: "未承認", approved: "承認済み" };
 const CSS = `
 body { margin: 0; font: 15px/1.7 "Noto Sans JP", system-ui, sans-serif; color: #1c2733; background: #f3f6fa; }
 nav { position: fixed; inset: 0 auto 0 0; width: 280px; overflow-y: auto; padding: 16px; background: #fff; border-right: 1px solid #cfd8e3; box-sizing: border-box; }
-nav .views { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #cfd8e3; font-size: 13px; line-height: 2; }
-nav .views a { display: inline; padding: 0; }
 nav a { display: block; padding: 6px 8px; border-radius: 6px; color: inherit; text-decoration: none; }
 nav a:hover { background: #f3f6fa; }
 nav small { display: block; color: #5b6b7c; }
@@ -125,7 +123,7 @@ export function renderShow(deck: Deck): string {
     : "";
   return `<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><title>${escapeHtml(o.title)}（構成案と図のイメージ案）</title><style>${themeCss(deck)}</style><style>${CSS}</style></head>
-<body><nav><div class="views">${viewLinks("/")}</div>${nav}</nav><main>
+<body><nav>${nav}</nav><main>
 <h1>${escapeHtml(o.title)} <code>${escapeHtml(o.id)}</code> ${tags([APPROVAL[o.status]])}</h1>
 <p>${escapeHtml(o.summary)}</p>
 <p><strong>読者</strong> ${escapeHtml(o.audience)}<br><strong>ゴール</strong> ${escapeHtml(o.goal)}</p>
@@ -151,7 +149,7 @@ const FONTS = join(ROOT, "themes/fonts");
 /** 画面の切り替えを、描画済みの HTML の右下に重ねる。 */
 function withViewLinks(html: string, current: string): string {
   const bar =
-    `<div style="position:fixed;right:12px;bottom:12px;z-index:9999;padding:6px 12px;border-radius:8px;` +
+    `<div class="view-bar" style="position:fixed;right:12px;bottom:12px;z-index:9999;padding:6px 12px;border-radius:8px;` +
     `background:#fff;border:1px solid #cfd8e3;font:13px/1.8 system-ui,sans-serif;color:#1c2733">${viewLinks(current)}</div>`;
   return html.replace("<body>", () => `<body>${bar}`);
 }
@@ -172,7 +170,7 @@ export function serveShow(dir: string, port: number): Server {
   const render = (path: string): { status: number; html: string } => {
     const { deck, issues } = loadDeck(dir);
     if (!deck) return { status: 500, html: errorPage(issues.map(formatIssue).join("\n\n")) };
-    if (path === "/") return { status: 200, html: renderShow(deck) };
+    if (path === "/") return { status: 200, html: withViewLinks(renderShow(deck), path) };
     const library = loadLibrary();
     const errors = [...library.issues, ...validateDeck(dir, library)].filter((i) => i.level === "error");
     if (errors.length > 0) {
