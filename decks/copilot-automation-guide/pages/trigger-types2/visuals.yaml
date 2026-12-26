@@ -1,0 +1,5 @@
+version: 1
+page: trigger-types2
+status: approved
+decision: トリガーの種類ごとの説明は、順序や位置の関係を持たない並びで、図にしても文章を入れる箱が増えるだけ。見出しと説明の一覧で見せることを勧める。図は使わない
+visuals: []

@@ -1,0 +1,29 @@
+version: 1
+page: sources-appendix3
+concept: 付録 B の出典 4 件を並べ、下に見直し方を 2 点添える案。
+template: sources-list
+slots:
+  entries:
+    - name: Set topic triggers
+      kind: Learn
+      date: 更新日 2026-11-18
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers
+      used_in: p.43〜48
+    - name: Event triggers overview
+      kind: Learn
+      date: 更新日 2026-11-04
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers-about
+      used_in: p.43・49・50
+    - name: Add an event trigger
+      kind: Learn
+      date: 更新日 2026-09-10
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-trigger-event
+      used_in: p.49・50
+    - name: Design effective trigger phrases
+      kind: Learn
+      date: 更新日 2026-11-24
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/trigger-phrases-best-practices
+      used_in: p.48
+  notes:
+    - text: 見直し方　更新日が調査日（1 章 12-22、2 章 12-24、付録 A、B 12-25）より新しい出典を探し、読み直す
+    - text: 先に見直す　取得日と同日更新の設定のページ、誤りが疑われる Set topic triggers、プレビューや Frontier の機能（新ワークフロー、Workflows）

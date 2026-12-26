@@ -8,11 +8,15 @@ tone: 見出し型。読んでもらう資料。落ち着いた、根拠を示�
 theme: default
 status: approved
 open_questions:
-  - 付録（標準ハーネスのナレッジソース）の出典の取得日は 2026-12-25。ナレッジソースの設定のページは、更新日が取得日と同じ日で、直前に変わった可能性がある
-  - 付録の「ナレッジソースの選び方」は、公式の比較表と制約から、こちらで整理したもので、公式の判断手順ではない
-  - 付録では、Power Platform コネクターをナレッジにする機能（プレビュー）と、ファイルグループ、コードインタープリター、Dataverse の複数行テキストとファイル列の検索（プレビュー）を扱わない
-  - 付録は、標準ハーネスが対象。Microsoft Copilot ハーネスは、標準との違いだけを最後のページに示し、上限や検索の仕組みの違いは確認していない。Agent Builder と Customer Conversation ハーネスは対象外
-  - 付録の生成型の「25 件」（サポートする入力数）と、「ナレッジソースの総数が 25 を超えると絞り込む」の関係は、公式ページに記載がない
+  - 付録 A（標準ハーネスのナレッジソース）の出典の取得日は 2026-12-25。ナレッジソースの設定のページは、更新日が取得日と同じ日で、直前に変わった可能性がある
+  - 付録 A の「ナレッジソースの選び方」は、公式の比較表と制約から、こちらで整理したもので、公式の判断手順ではない
+  - 付録 B（標準ハーネスのトリガー）は、公式の 4 ページから整理した。エージェントフローのトリガー、システムトピックの個別の説明、Microsoft Copilot ハーネスのトリガー（プレビュー）、Customer Conversation ハーネスのイベントは、公式ページを読んでいないため扱わない
+  - イベントトリガーが一般提供かプレビューかは、公式ページに明記がなく、確認できていない
+  - 付録 B の「トリガーの全体像」にある、会話で動かすかイベントで動かすかの選び方は、こちらの整理で、公式の判断手順ではない
+  - 公式の表（Set topic triggers）の「他のトピックから呼ばれたとき」の行に、無操作の時間の設定の説明が混ざっている。公式の誤りと見られるが、確認はできていない
+  - 付録 A では、Power Platform コネクターをナレッジにする機能（プレビュー）と、ファイルグループ、コードインタープリター、Dataverse の複数行テキストとファイル列の検索（プレビュー）を扱わない
+  - 付録 A は、標準ハーネスが対象。Microsoft Copilot ハーネスは、標準との違いだけを最後のページに示し、上限や検索の仕組みの違いは確認していない。Agent Builder と Customer Conversation ハーネスは対象外
+  - 付録 A の生成型の「25 件」（サポートする入力数）と、「ナレッジソースの総数が 25 を超えると絞り込む」の関係は、公式ページに記載がない
   - ナレッジを使う要求の課金（Microsoft Copilot の生成型回答のメッセージ料金）と、第 1 章の導入前の注意に書いたライセンスと容量との関係は、公式ページに記載がない
   - 「エージェント 2 種類」を標準ハーネスと Microsoft Copilot ハーネスと仮定した（Customer Conversation ハーネスは、Copilot Studio のエージェントのページの補足だけ）
   - 第 2 章のシナリオの業務の設定（部署、課題、データ）は、こちらで作った想定例で、実在の業務や公式の事例ではない。使う機能の説明と制約だけが、公式ページにもとづく
@@ -27,7 +31,7 @@ pages:
   - id: cover
     role: cover
     title: Copilot の自動化機能 使い分けガイド
-    message: エージェントとワークフローを、調査日 2026-12-22（第 1 章）、2026-12-24（第 2 章）、2026-12-25（付録）時点で整理しました
+    message: エージェントとワークフローを、調査日 2026-12-22（第 1 章）、2026-12-24（第 2 章）、2026-12-25（付録 A、B）時点で整理しました
     summary: 表題、調査日、副題（Agent Builder、Copilot Studio、Power Automate の比較）
     selected_draft: a
 
@@ -43,7 +47,7 @@ pages:
       - Microsoft Learn の更新日は、ページのメタデータ（updated_at）の日付
       - Microsoft サポート記事は月までの更新表示（2026 年 4 月）、ブログは公開日で、更新日とは性質が違う
       - 公式ページに書かれていないことは断定せず、「公式ページに記載なし」と示す
-      - 第 2 章の業務シナリオは、こちらで作った想定例。使う機能の説明と制約だけが公式ページにもとづく。第 2 章で追加した出典は取得日が 2026-12-24、付録で追加した出典は 2026-12-25
+      - 第 2 章の業務シナリオは、こちらで作った想定例。使う機能の説明と制約だけが公式ページにもとづく。第 2 章で追加した出典は取得日が 2026-12-24、付録 A、B で追加した出典は 2026-12-25
     selected_draft: a
 
   - id: chapter1
@@ -296,7 +300,7 @@ pages:
       - 凡例、【想定】はこちらで作った業務の設定。【公式】は公式ページで確認できた事実。【提案】はこちらの提案や整理で、公式の判断手順ではない。【未確認】は公式ページで確認できていないこと
       - 業務の設定（部署、課題、データ）は、こちらで作った想定例。実在の業務や公式の事例ではない
       - 使う機能の説明と制約は、公式ページで確認できたものだけ。確認できない設定は「公式ページに記載なし」と書く
-      - 第 2 章で追加した出典の取得日は 2026-12-24（第 1 章は 2026-12-22、付録は 2026-12-25）
+      - 第 2 章で追加した出典の取得日は 2026-12-24（第 1 章は 2026-12-22、付録 A、B は 2026-12-25）
       - シナリオ 1、2 は 2 ページ、シナリオ 3〜5 は 3 ページ。1 ページ目は業務と機能の選び方、その後は設計（トリガー、作る順番）と、向かない点や制約
     relations:
       - page: cautions
@@ -416,7 +420,7 @@ pages:
         note: 選んだ機能で、どう作るかを見る
       - page: appendix-choice
         type: supports
-        note: 標準ハーネスにナレッジを足すときの選び方は、付録で詳しく示す
+        note: 標準ハーネスにナレッジを足すときの選び方は、付録 A で詳しく示す
     selected_draft: a
 
   - id: scenario3-design
@@ -583,14 +587,14 @@ pages:
     role: closing
     title: 最初の一歩
     message: 4 つの質問で候補を絞り、管理者への確認を済ませてから、小さく試しましょう。
-    summary: 選び方のページと導入前の注意のページを受けて、読者が次にとる行動をまとめる。新しい事実は足さない。管理者に確認する点と、試し方の提案を示す。付録の存在を 1 行で知らせる
+    summary: 選び方のページと導入前の注意のページを受けて、読者が次にとる行動をまとめる。新しい事実は足さない。管理者に確認する点と、試し方の提案を示す。付録 A と B の存在を 1 行で知らせる
     key_points:
       - 管理者に確認する 3 点、ライセンスと Copilot クレジットの容量、DLP と環境の設定、日本のテナントでの提供状況
       - 自分の業務を 1 つ選び、第 1 章の「選び方の道筋」の 4 つの質問に当てはめて、候補を 1〜2 機能に絞る（こちらの提案）
       - 状態がプレビューや Frontier の機能は、本番の業務に入れる前に、公式ページの最新の状態を確認する
       - 第 2 章の 5 本のうち、自分の業務に近い 1 本を選び、設計のページの「作る順番」と「向かない点」を当てはめて、試す範囲を決める（こちらの提案）
-      - 標準ハーネスのエージェントにナレッジを足すときは、付録の「ナレッジソースの選び方」を使う
-      - 見直し方は、出典一覧（5）のページに書いてある
+      - 標準ハーネスのエージェントにナレッジを足すときは付録 A の「ナレッジソースの選び方」、トリガーを設定するときは付録 B を使う
+      - 見直し方は、出典一覧（6）のページに書いてある
     relations:
       - page: decision
         type: supports
@@ -600,12 +604,15 @@ pages:
         note: 第 2 章の 5 本から、試す範囲を決める
       - page: appendix-choice
         type: leads_to
-        note: ナレッジソースの選び方は、付録で詳しく示す
+        note: ナレッジソースの選び方は、付録 A で詳しく示す
+      - page: appendix-b
+        type: leads_to
+        note: トリガーの設定は、付録 B で詳しく示す
     selected_draft: a
 
   - id: appendix
     role: section
-    title: 付録 標準ハーネスのナレッジソース
+    title: 付録 A 標準ハーネスのナレッジソース
     message: 標準ハーネスのナレッジソースを、選ぶ観点で整理します。
     summary: 付録の扉。対象が標準ハーネスのナレッジソースであること、取得日、凡例を示す。対象外と扱わない機能は、次のページに書く
     key_points:
@@ -616,20 +623,20 @@ pages:
 
   - id: appendix-premise
     role: content
-    title: 付録の対象と前提
-    message: 付録は標準ハーネスの参照用で、対象外と扱わない機能があります。
-    summary: 付録の位置づけ、対象、対象外、扱わない機能、流れを示す。読者が、付録の範囲を誤解しないようにする
+    title: 付録 A の対象と前提
+    message: 付録 A は標準ハーネスの参照用で、対象外と扱わない機能があります。
+    summary: 付録 A の位置づけ、対象、対象外、扱わない機能、流れを示す。読者が、付録 A の範囲を誤解しないようにする
     key_points:
-      - 位置づけ、本編は第 2 章までで完結する。付録は、標準ハーネスのエージェントにナレッジを足すときの参照用
-      - 【公式】対象は、Copilot Studio の標準ハーネスのナレッジソース。公式ページが、標準ハーネスの機能と明記している。本編の「知識源」は、この付録の「ナレッジ」と同じもの
-      - 対象外、Agent Builder と Customer Conversation ハーネスのナレッジ。Microsoft Copilot ハーネスのナレッジは、標準との違いだけを、付録の最後のページに示す
+      - 位置づけ、本編は第 2 章までで完結する。付録 A は、標準ハーネスのエージェントにナレッジを足すときの参照用
+      - 【公式】対象は、Copilot Studio の標準ハーネスのナレッジソース。公式ページが、標準ハーネスの機能と明記している。本編の「知識源」は、この付録 A の「ナレッジ」と同じもの
+      - 対象外、Agent Builder と Customer Conversation ハーネスのナレッジ。Microsoft Copilot ハーネスのナレッジは、標準との違いだけを、付録 A の最後のページ（41 ページ目）に示す
       - 扱わない機能、Power Platform コネクターをナレッジにする機能（プレビュー）、ファイルグループ、コードインタープリター、Dataverse の複数行テキストとファイル列の検索（プレビュー）。公式ページを読んでいない、または本編の範囲外のため
       - 流れ、全体像、種類ごとの違い、ナレッジソースの選び方、制限（上限）、設定と課金、Microsoft Copilot ハーネスとの違い
       - 出典 Knowledge sources summary｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio｜更新日 2026-12-04
     relations:
       - page: appendix-map
         type: leads_to
-        note: 付録の本文は、全体像から始まる
+        note: 付録 A の本文は、全体像から始まる
     selected_draft: a
 
   - id: appendix-map
@@ -757,11 +764,163 @@ pages:
         note: 標準ハーネスのナレッジソースの種類ごとの違い（37 ページ目）に対し、こちらは Microsoft Copilot ハーネスとの違い
     selected_draft: a
 
+  - id: appendix-b
+    role: section
+    title: 付録 B 標準ハーネスのトリガー
+    message: 標準ハーネスのトリガーを、種類と動き方で整理します。
+    summary: 付録 B の扉。対象が標準ハーネスのトリガーであること、取得日、凡例、扱わないものを示す
+    key_points:
+      - 位置づけ、付録 B も参照用。本編は第 2 章までで完結する。標準ハーネスのエージェントにトリガーを設定するときに使う
+      - 対象は、Copilot Studio の標準ハーネスのトピックのトリガーとイベントトリガー。公式の 4 ページが、標準ハーネスの機能と明記している
+      - 出典の取得日は 2026-12-25
+      - 凡例は付録 A と同じ。【公式】は公式ページで確認した事実、【提案】はこちらの整理、【未確認】は確認できていないこと
+      - 扱わないもの、エージェントフローのトリガー（手動、スケジュール、イベント）、システムトピックの個別の説明、Microsoft Copilot ハーネスのトリガー（公式ページを読んでいない）、Customer Conversation ハーネスのイベント
+    selected_draft: a
+
+  - id: trigger-map
+    role: content
+    title: トリガーの全体像
+    message: トリガーは、会話で動くものと、外部のイベントで動くものに分かれます。
+    summary: 標準ハーネスのトリガー 2 系統の違いと、オーケストレーションとの関係を示す。このあとのページの見取り図にする。詳しい動きは、後のページに任せる
+    key_points:
+      - 【公式】2 系統、トピックのトリガー（ユーザーの入力や会話のイベントで、トピックを動かす）と、イベントトリガー（外部のイベントで、エージェントが自分で動く）
+      - 【公式】トピックのトリガーの既定は、生成型が「エージェントが選ぶ」、クラシックが「ユーザーがフレーズを言う」。イベントトリガーは、生成型だけで使える
+      - 【提案】選ぶときの分かれ目、誰もいなくても動かしたいか。動かすときの権限が作成者のものでよいか。後者は、イベントトリガーだけに必要な確認で、公開前に確かめる（49 ページ目）。公式の判断手順ではない
+      - 出典 Set topic triggers｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers｜更新日 2026-11-18
+      - 出典 Event triggers overview｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers-about｜更新日 2026-11-04
+    relations:
+      - page: trigger-types
+        type: leads_to
+        note: 全体像のあと、トピックのトリガーの種類を示す
+      - page: standard-orchestration
+        type: supports
+        note: クラシックと生成型の違い（7 ページ目）が、トピックの既定のトリガーの違いになる
+    selected_draft: a
+
+  - id: trigger-types
+    role: content
+    title: トピック：トリガーの種類（1）方式で違う 4 種類
+    message: 公式の表の 11 種類のうち、生成型だけが 3、クラシックだけが 1 です。残りは次のページ。
+    summary: トピックのトリガー（公式の表の 11 行）のうち、オーケストレーションで使える方式が決まっている 4 種類（生成型だけ 3、クラシックだけ 1。各方式の既定を含む）を示す。公式ページに「11 種類」という記載はなく、表の行数を数えたもの。どちらでも使える 7 種類は、次の 2 ページで示す
+    key_points:
+      - 【提案】全体の数え方、公式ページに「11 種類」の記載はなく、表の行数を数えた。内訳は、生成型だけ 3、クラシックだけ 1、残り 7（次の 2 ページ）
+      - 【公式】既定、生成型は「エージェントが選ぶ」（トピックの名前と、トリガーノードの説明が、ユーザーのメッセージと合ったときに発火）。クラシックは「ユーザーがフレーズを言う」（トリガーフレーズが近いときに発火）
+      - 【公式】生成型だけ、「プランの完了」（計画した手順をすべて終えたとき。ユーザーの問い合わせでも自律トリガーでも発火する）、「AI の回答を送る直前」（Response.FormattedText で回答を見られ、ContinueResponse を false にすると送信を止められる）
+      - 出典 Set topic triggers｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers｜更新日 2026-11-18
+      - 出典 Orchestrate agent behavior with generative AI｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions｜更新日 2026-11-10
+    relations:
+      - page: trigger-types2
+        type: leads_to
+        note: 方式で違う 4 種類のあと、どちらでも使える 7 種類を示す
+    selected_draft: a
+
+  - id: trigger-types2
+    role: content
+    title: トピック：トリガーの種類（2）どちらでも使える（1）
+    message: アクティビティを受け取って動く 4 種類は、生成型でもクラシックでも使えます。
+    summary: トピックのトリガーのうち、どちらでも使える 7 種類の 1 つ目。メッセージ、イベント、アクティビティ、会話の変化の 4 種類を示す
+    key_points:
+      - 【公式】「メッセージの受信」、メッセージのアクティビティ（最も多い種類）を受け取ったときに発火する。ユーザーが入力や発話をしたとき
+      - 【公式】「カスタムのクライアントイベント」、イベントのアクティビティを受け取ったときに発火する。既定では、すべてのイベントに反応する。Event name で、特定のイベントに絞れる
+      - 【公式】「あらゆるアクティビティ」、どの種類のアクティビティを受け取っても発火する。Activity type で、特定の種類に絞れる。発火の順序は最初
+      - 【公式】「会話の変化」、会話の更新のアクティビティを受け取ったときに発火する。例、Teams で利用者が会話に参加したとき
+      - 出典 Set topic triggers｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers｜更新日 2026-11-18
+    relations:
+      - page: trigger-types3
+        type: leads_to
+        note: 残りの 3 種類を示す
+    selected_draft: a
+
+  - id: trigger-types3
+    role: content
+    title: トピック：トリガーの種類（3）残りの 3 種類
+    message: 呼び出しと無操作は、どちらでも使えます。「他のトピックから」は、限定の記載なし。
+    summary: トピックのトリガーのうち、残りの 3 種類（呼び出し、ユーザーの無操作、他のトピックから呼ばれたとき）を示す。他のトピックから呼ばれたときは、使える方式の限定が公式の表に記載なし。この行の説明に、公式の表の混在があることも示す
+    key_points:
+      - 【公式】「呼び出し」、invoke のアクティビティを受け取ったときに発火する。多くは Teams のチャネルから。例、Teams のメッセージ拡張や検索拡張の操作
+      - 【公式】「ユーザーの無操作」、設定した時間、ユーザーが操作しなかったときに発火する
+      - 【公式】「他のトピックから呼ばれたとき」、別のトピックから明示的に呼ばれたときに発火する。使えるオーケストレーションの限定は、公式の表に記載なし
+      - 【未確認】公式の表は、「他のトピックから呼ばれたとき」の行に、無操作の時間（Inactivity duration）の説明が混ざっている。公式ページの誤りと見られるが、確認できていない
+      - 出典 Set topic triggers｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers｜更新日 2026-11-18
+    relations:
+      - page: trigger-order
+        type: leads_to
+        note: 種類のあと、同時に発火したときの順序を示す
+    selected_draft: a
+
+  - id: trigger-order
+    role: content
+    title: トピック：発火の順序と条件
+    message: 同時に複数が発火したときは、順序、作成順、優先度で決まります。
+    summary: 複数のトリガーが同じ入力で発火するときの順序、作成順、優先度、条件を示す。順序の表にない種類の扱いも示す
+    key_points:
+      - 【公式】順序、1 番目「あらゆるアクティビティ」、2 番目「メッセージの受信」「カスタムのクライアントイベント」「会話の変化」「呼び出し」、3 番目「エージェントが選ぶ」「ユーザーがフレーズを言う」
+      - 【公式】同じ種類で複数が合うときは、作成順（古いものが先）。Priority の項目で、順序を指定できる
+      - 【公式】条件、トリガーが発火する条件を付けられる（例、Teams のチャネルのときだけ）。複雑な条件は Power Fx の式で書く
+      - 【未確認】順序の表にない種類（プランの完了、AI の回答を送る直前、ユーザーの無操作、他のトピックから呼ばれたとき）の扱いは、公式ページに記載なし
+      - 出典 Set topic triggers｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers｜更新日 2026-11-18
+    relations:
+      - page: trigger-phrases
+        type: leads_to
+        note: 順序のあと、クラシックのトリガーフレーズの設計を示す
+    selected_draft: a
+
+  - id: trigger-phrases
+    role: content
+    title: トピック：クラシックのトリガーフレーズ
+    message: クラシックのトリガーフレーズは、5〜10 個の完全な文で作ります。
+    summary: クラシックのオーケストレーションで、トピックを選ぶもとになるトリガーフレーズの設計の指針を示す。生成型では使わないことも示す
+    key_points:
+      - 【公式】フレーズの指針は、クラシックのオーケストレーションの話。生成型では、トピックの名前とトリガーノードの説明が、判断のもとになる
+      - 【公式】1 トピックに 5〜10 個。短くする（公式の原文は 10 語未満）。1 語だけは避け、完全な文にする。トピック間で数をそろえる。ファイルで一括登録できる（3 MB まで）
+      - 【公式】クラシックは、名前や数などの値を、同じ種類の値としてそろえて比べるため、フレーズにない名前でも一致することがある
+      - 【公式】複数のトピックが同じ入力に反応するときは、フレーズの重複や条件を見直し、トピックを絞り込むか統合する
+      - 【未確認】「10 語未満」を、日本語のフレーズにそのまま当てはめてよいかは、公式ページに記載なし
+      - 出典 Design effective trigger phrases｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/trigger-phrases-best-practices｜更新日 2026-11-24
+      - 出典 Set topic triggers｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers｜更新日 2026-11-18
+    relations:
+      - page: event-trigger
+        type: leads_to
+        note: 会話のトリガーのあと、外部のイベントで動くイベントトリガーを示す
+    selected_draft: a
+
+  - id: event-trigger
+    role: content
+    title: イベント：仕組みと注意
+    message: 外部のイベントでエージェントが動きます。公開前に、作成者の権限で動くことを確認します。
+    summary: イベントトリガーの仕組みの流れと、認証の注意（作成者の権限で動くこと）を示す。課金、管理者の制御、テストと公開は次のページで示す
+    key_points:
+      - 【公式】認証は、作成者の資格情報だけ。公開すると、利用者が作成者の権限で、データやシステムに触れる恐れがある。公開前に警告が出る
+      - 【公式】前提と仕組み、生成型を有効にしたエージェントだけ。イベントが、内容と指示を持つペイロードを、コネクター経由で送る。エージェントは、エージェントの指示とペイロードの指示にもとづいて、トピックやアクションを選ぶ。追加は、エージェントの「概要」ページの「トリガー」
+      - 【公式】例、SharePoint の項目の作成、Planner のタスクの完了、一定時間ごとの Recurrence。使えるトリガーは、管理者がデータポリシーで決める
+      - 出典 Event triggers overview｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers-about｜更新日 2026-11-04
+      - 出典 Add an event trigger｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-trigger-event｜更新日 2026-09-10
+    relations:
+      - page: event-trigger-limits
+        type: leads_to
+        note: 仕組みと認証の注意を受けて、課金、管理、公開を見る
+    selected_draft: a
+
+  - id: event-trigger-limits
+    role: content
+    title: イベント：課金、管理、公開
+    message: イベントのたびに課金され、管理者がブロックできます。公開前は自動で動かず、過去のイベントで試せます。
+    summary: イベントトリガーの課金と上限、管理者の制御、テストと公開、第 1 章との関係の未確認事項を示す。エージェントフローのイベントトリガーとは別の機能と示す
+    key_points:
+      - 【公式】課金と上限、ペイロード 1 回が、利用者のメッセージ 1 回と同じように処理され、Copilot クレジットで課金される（例、10 分ごとの Recurrence は 10 分ごと）。頻度が高いとクォータで制限される
+      - 【公式】管理者の制御、管理者は環境でブロックでき、ソリューション対応のクラウドフロー共有がオンの環境でだけ追加できる。使えるトリガーは、データポリシーで決まる
+      - 【公式】テストと公開、公開前は自動で動かず、過去のイベントを選んでテストできる。公開後は、イベントのたびに自動で動く。内容は「Edit in Power Automate」で後から変えられる
+      - 【未確認】課金について、第 1 章の導入前の注意（標準ハーネスは従来の Copilot Studio ライセンス）との関係は、公式ページに記載なし
+      - これは、エージェントフローのイベントトリガーとは別の機能。エージェントフローのトリガーは、付録 B では扱わない
+      - 出典 Event triggers overview｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers-about｜更新日 2026-11-04
+      - 出典 Add an event trigger｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-trigger-event｜更新日 2026-09-10
+    selected_draft: a
+
   - id: sources
     role: content
     title: 出典一覧（1）
-    message: 各ページの根拠は、次の公式ページです。26 件を 5 ページに分け、ここでは最初の 5 件を示します。
-    summary: 使った出典 26 件のうち、最初の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。残りは次のページ以降
+    message: 各ページの根拠は、次の公式ページです。30 件を 6 ページに分け、ここでは最初の 5 件を示します。
+    summary: 使った出典 30 件のうち、最初の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。残りは次のページ以降
     key_points:
       - Choose between Agent Builder and Copilot Studio｜Learn｜https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience｜2026-11-16
       - Agent Builder overview｜Learn｜https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/agent-builder｜2026-11-16
@@ -774,7 +933,7 @@ pages:
     role: content
     title: 出典一覧（2）
     message: 次の 5 件です。ワークフローとエージェントフローの出典が中心です。
-    summary: 使った出典 26 件のうち、2 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）
+    summary: 使った出典 30 件のうち、2 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）
     key_points:
       - Understand orchestration patterns｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/understand-harnesses｜2026-11-24
       - Orchestrate agent behavior with generative AI｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions｜2026-11-10
@@ -787,7 +946,7 @@ pages:
     role: content
     title: 出典一覧（3）
     message: 次の 5 件です。Power Automate、プライバシー、先行提供の機能の出典です。
-    summary: 使った出典 26 件のうち、3 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）
+    summary: 使った出典 30 件のうち、3 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）
     key_points:
       - Overview of cloud flows｜Learn｜https://learn.microsoft.com/en-us/power-automate/overview-cloud｜2026-12-02
       - Types of Power Automate licenses｜Learn｜https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types｜2026-09-22
@@ -799,8 +958,8 @@ pages:
   - id: sources-appendix
     role: content
     title: 出典一覧（4）
-    message: 次の 5 件です。付録（標準ハーネスのナレッジソース）の出典の前半です。
-    summary: 使った出典 26 件のうち、4 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。取得日は 2026-12-25
+    message: 次の 5 件です。付録 A（標準ハーネスのナレッジソース）の出典の前半です。
+    summary: 使った出典 30 件のうち、4 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。取得日は 2026-12-25
     key_points:
       - Knowledge sources summary｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio｜2026-12-04
       - Add a public website as a knowledge source｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-public-website｜2026-09-30
@@ -811,9 +970,9 @@ pages:
 
   - id: sources-appendix2
     role: content
-    title: 出典一覧（5）と見直し方
-    message: 最後の 6 件です。更新日が調査日より新しい出典から見直してください。
-    summary: 使った出典 26 件のうち、最後の 6 件の一覧（名前、種類、更新日、URL、使ったページ）。一覧の下に、見直すときの手順を添える
+    title: 出典一覧（5）
+    message: 次の 6 件です。付録 A の出典の後半と、Microsoft Copilot ハーネスの出典です。
+    summary: 使った出典 30 件のうち、5 ページ目の 6 件の一覧（名前、種類、更新日、URL、使ったページ）
     key_points:
       - Add Copilot connectors as a knowledge source｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-connectors｜2026-12-04
       - Unstructured data as a knowledge source｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data｜2026-11-05
@@ -821,6 +980,18 @@ pages:
       - Quotas and limits｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas｜2026-12-04
       - About agents powered by the Microsoft Copilot harness｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview｜2026-12-22
       - Add knowledge sources to an agent (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-existing-copilot｜2026-11-12
-      - 見直し方、更新日が調査日（第 1 章の出典は 2026-12-22、第 2 章は 2026-12-24、付録は 2026-12-25）より新しい出典を探し、そのページを使っているスライドを読み直す
-      - 先に見直すのは、取得日と同じ日に更新されたページ（ナレッジソースの設定。取得の直前に変わった可能性がある）と、プレビューや Frontier と書かれた機能（新ワークフロー、Workflows、カスタムスキル）
+    selected_draft: a
+
+  - id: sources-appendix3
+    role: content
+    title: 出典一覧（6）と見直し方
+    message: 最後の 4 件です。更新日が調査日より新しい出典から見直してください。
+    summary: 使った出典 30 件のうち、最後の 4 件（付録 B のトリガー）の一覧（名前、種類、更新日、URL、使ったページ）。一覧の下に、見直すときの手順を添える
+    key_points:
+      - Set topic triggers｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers｜2026-11-18
+      - Event triggers overview｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers-about｜2026-11-04
+      - Add an event trigger｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-trigger-event｜2026-09-10
+      - Design effective trigger phrases｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/trigger-phrases-best-practices｜2026-11-24
+      - 見直し方、更新日が調査日（第 1 章の出典は 2026-12-22、第 2 章は 2026-12-24、付録 A、B は 2026-12-25）より新しい出典を探し、そのページを使っているスライドを読み直す
+      - 先に見直すのは、取得日と同じ日に更新されたページ（ナレッジソースの設定。取得の直前に変わった可能性がある）、公式の表に誤りが疑われるページ（Set topic triggers）、プレビューや Frontier と書かれた機能（新ワークフロー、Workflows、カスタムスキル）
     selected_draft: a

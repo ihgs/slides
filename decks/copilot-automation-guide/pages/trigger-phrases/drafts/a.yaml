@@ -1,0 +1,23 @@
+version: 1
+page: trigger-phrases
+concept: 指針を、対象、作り方、値の一致、重なったとき、未確認の 5 行で見せる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 対象
+      text: 【公式】クラシックのオーケストレーションの話。生成型では、トピックの名前とトリガーノードの説明が、判断のもとになる
+    - label: 作り方
+      text: 【公式】1 トピックに 5〜10 個。短く（原文は 10 語未満）、1 語は避けて完全な文にする。数はトピック間でそろえる。ファイルで一括登録できる（3 MB まで）
+    - label: 値の一致
+      text: 【公式】名前や数などの値を、同じ種類としてそろえて比べるため、フレーズにない名前でも一致することがある
+    - label: 重なったとき
+      text: 【公式】複数のトピックが同じ入力に反応するときは、フレーズの重複や条件を見直し、トピックを絞り込むか統合する
+    - label: 日本語
+      text: 【未確認】「10 語未満」を、日本語のフレーズにそのまま当てはめてよいかは、公式ページに記載なし
+  sources:
+    - name: Design effective trigger phrases
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/trigger-phrases-best-practices
+      date: 更新日 2026-11-24
+    - name: Set topic triggers
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers
+      date: 更新日 2026-11-18

@@ -1,0 +1,15 @@
+version: 1
+page: trigger-map
+concept: 2 本の入り口が 1 つのエージェントに入る見取り図を主役にし、分かれ目は下に添える案。
+template: visual-caption-src
+slots:
+  visual:
+    ref: trigger-two-lines
+  caption: 【提案】分かれ目は、誰もいなくても動かしたいか、作成者の権限でよいか。後者はイベントトリガーだけで、公開前に確認する（p.49）。公式の手順ではない
+  sources:
+    - name: Set topic triggers
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers
+      date: 更新日 2026-11-18
+    - name: Event triggers overview
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers-about
+      date: 更新日 2026-11-04

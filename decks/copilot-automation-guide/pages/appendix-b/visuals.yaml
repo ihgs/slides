@@ -1,0 +1,5 @@
+version: 1
+page: appendix-b
+status: approved
+decision: 付録 B の扉（role は section）で、対象、取得日、凡例、扱わないものを示すだけで、関係や流れを見せる内容がない。図は使わない
+visuals: []

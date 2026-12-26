@@ -34,6 +34,3 @@ slots:
       date: 更新日 2026-11-12
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-existing-copilot
       used_in: p.41
-  notes:
-    - text: 見直し方　更新日が調査日（1 章 12-22、2 章 12-24、付録 12-25）より新しい出典を探し、読み直す
-    - text: 先に見直す　取得日と同日更新の設定のページ（直前に変わった可能性）と、プレビューや Frontier の機能（新ワークフロー、Workflows、カスタムスキル）

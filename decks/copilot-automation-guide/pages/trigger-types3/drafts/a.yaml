@@ -1,0 +1,18 @@
+version: 1
+page: trigger-types3
+concept: どちらでも使える 7 種類の残り 3 種類を、1 行ずつ説明する案。
+template: rows2-src
+slots:
+  rows:
+    - label: 呼び出し
+      text: 【公式】invoke のアクティビティを受け取ったときに発火。多くは Teams のチャネルから。例、メッセージ拡張や検索拡張の操作
+    - label: ユーザーの無操作
+      text: 【公式】設定した時間、ユーザーが操作しなかったときに発火
+    - label: 他のトピックから
+      text: 【公式】別のトピックから明示的に呼ばれたときに発火。使える方式の限定は、公式の表に記載なし
+    - label: 注記
+      text: 【未確認】公式の表は、「他のトピックから」の行に無操作の時間（Inactivity duration）の説明が混ざる。誤りと見られるが、確認できていない
+  sources:
+    - name: Set topic triggers
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers
+      date: 更新日 2026-11-18

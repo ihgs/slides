@@ -1,0 +1,15 @@
+version: 1
+page: event-trigger
+concept: イベントから作成者の権限までの流れを図で見せ、課金と公開の要点を下に添える案。
+template: visual-caption-src
+slots:
+  visual:
+    ref: event-trigger-flow
+  caption: 【公式】生成型のエージェントだけで使える。認証は作成者の資格情報だけで、公開すると利用者が作成者の権限で触れる恐れ。課金と管理は次のページ
+  sources:
+    - name: Event triggers overview
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers-about
+      date: 更新日 2026-11-04
+    - name: Add an event trigger
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-trigger-event
+      date: 更新日 2026-09-10

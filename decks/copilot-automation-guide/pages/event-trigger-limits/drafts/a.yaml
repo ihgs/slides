@@ -1,0 +1,23 @@
+version: 1
+page: event-trigger-limits
+concept: 課金、管理者の制御、テストと公開、未確認、別機能の注記を 5 行で見せる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 課金と上限
+      text: 【公式】ペイロード 1 回が、利用者のメッセージ 1 回と同様に Copilot クレジットで課金される（例、10 分ごとの Recurrence は 10 分ごと）。頻度が高いとクォータで制限
+    - label: 管理者の制御
+      text: 【公式】環境でブロックできる。ソリューション対応のクラウドフロー共有がオンの環境でだけ追加できる。使えるトリガーはデータポリシーで決まる
+    - label: テストと公開
+      text: 【公式】公開前は自動で動かず、過去のイベントでテストできる。公開後は、イベントのたびに自動で動く。後から「Edit in Power Automate」で変えられる
+    - label: 第 1 章との関係
+      text: 【未確認】課金について、第 1 章の導入前の注意（標準ハーネスは従来の Copilot Studio ライセンス）との関係は、公式ページに記載なし
+    - label: 別の機能
+      text: 【提案】エージェントフローのイベントトリガーとは別の機能として整理。フローのトリガーは、付録 B では扱わない
+  sources:
+    - name: Event triggers overview
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers-about
+      date: 更新日 2026-11-04
+    - name: Add an event trigger
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-trigger-event
+      date: 更新日 2026-09-10

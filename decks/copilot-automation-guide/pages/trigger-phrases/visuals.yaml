@@ -1,0 +1,5 @@
+version: 1
+page: trigger-phrases
+status: approved
+decision: トリガーフレーズの指針（5〜10 個、短く、完全な文、数をそろえる、一括登録は 3 MB まで）は、並列の箇条書きの指針で、関係や流れがない。良い例と悪い例の文は outline.yaml にないため、図で作ると事実を足すことになる。図は使わず、cards か説明つきの一覧で見せることを勧める。「生成型では使わない」ことは、statement か冒頭の注記で示す
+visuals: []
