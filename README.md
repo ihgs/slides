@@ -32,7 +32,7 @@ Claude Code をこのフォルダーで開き、次のスキルを順に使い�
 | 7 | `/slide-refine` | 細かい修正（何度でも） | 上記のファイル |
 | 8 | `/slide-pdf` | | `build/<deck>.pdf` |
 
-別に、`/slide-template` で、会話しながらカスタムのテンプレートとテーマを追加できます。
+別に、`/slide-template` で、会話しながらカスタムのテンプレート、テーマ、テンプレートセットを追加できます（次の節）。
 
 最初は「〇〇の資料を作って」と話しかけるだけで始まります。依頼文の例は `examples/briefs/` にあります。進み具合は、いつでも次のコマンドで見られます。
 
@@ -41,6 +41,20 @@ npm run slide -- status              # デッキの一覧
 npm run slide -- status <deck>       # 各工程とページの進み具合、次に使うスキル
 npm run show -- <deck>               # ブラウザーで、構成案と図の案（ページ ID 付き）、ドラフト、全体を見る
 ```
+
+## 見た目をそろえる
+
+**テンプレートセット**：ナレッジ共有用、お客様への提案用のように、用途ごとにカスタムのテンプレートをまとめたものです。セットごとに、使うテーマと、一緒に使うベーステンプレートを決めます。
+
+```
+templates/custom/<セット ID>/
+├── set.yaml           # 名前、用途、テーマ、一緒に使うベーステンプレート
+└── <テンプレート ID>/  # template.yaml、template.html、style.css
+```
+
+デッキの `outline.yaml` に `template_set: <セット ID>` と書くと、そのセットのテンプレートだけが見せ方の候補になり、テーマはセットのものに固定されます。書かなければ、ベースのテンプレートだけを使い、`theme` でテーマを選びます。セットは `/slide-template` で作れます。今あるのは、出典つきの資料向けの `knowledge` です。
+
+**©表記とページ番号**：`outline.yaml` に `copyright: © 2026 〇〇` と書くと、表紙を含む全ページの下端に出ます。ページ番号は表紙以外に出ます。どちらも、位置はテンプレートの `template.yaml` の `footer` で決まります（既定は、©表記が左、番号が右）。
 
 ## コマンド
 
@@ -55,7 +69,8 @@ npm run show -- <deck>               # ブラウザーで、構成案と図の�
 | `npm run slide -- icons <英語の検索語>` | アイコンを探す（`bot,user` のようにカンマ区切りでまとめて検索） |
 | `npm run slide -- template-check <template>` | テンプレート単体を、最少と上限の内容で検査する |
 | `npm run slide -- theme-check <theme>` | テーマの色と文字サイズを検査し、全テンプレートで描画を確かめる |
-| `npm run slide -- gallery [--theme <theme>]` | ベースとカスタムの全テンプレートを 1 枚の HTML に並べる（`build/gallery/<theme>.html`） |
+| `npm run slide -- templates <deck>` | デッキのテーマと、使えるテンプレートの一覧を見る |
+| `npm run slide -- gallery [--theme <theme> \| --set <set>]` | ベースとカスタムの全テンプレートを 1 枚の HTML に並べる（`build/gallery/<theme>.html`）。`--set` で、そのセットで使えるものだけをセットのテーマで並べる（`build/gallery/set-<set>.html`） |
 
 `<deck>` は `decks/` の中のフォルダー名です。
 
@@ -64,7 +79,7 @@ npm run show -- <deck>               # ブラウザーで、構成案と図の�
 ```
 .claude/        スキル（skills/）、エージェント（agents/）、共通ルール（slide-rules.md）
 decks/          ユーザーが作るスライド（outline.yaml、pages/、build/）
-templates/      ページの配置（base/ は標準、custom/ は追加分）
+templates/      ページの配置（base/ は標準、custom/<セット ID>/ は用途ごとの追加分）
 themes/         色、文字サイズ、余白（base/ と custom/）、同梱フォント
 schemas/        YAML の JSON Schema
 src/            スクリプト（検証、ビルド、検査、PDF 化）
