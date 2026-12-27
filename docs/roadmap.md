@@ -106,6 +106,16 @@
 - [x] `slide-template` スキルに `footer` の説明を追加
 - [x] 出典つきのカスタムテンプレート（`*-src` `sources-list`）の出典欄を©表記の上に移した。下端の余白は `--footer-space` まで詰め、文字数と項目数の上限は変えていない。`copilot-automation-guide` に©表記を入れた複製で `check` が通ることを確認した
 
+## M7 の後の追加: テンプレートセット
+
+- [x] 仕様（`set.yaml`、`outline.yaml` の `template_set`）
+- [x] スキーマ（`set.schema.json`、`outline` の `template_set`）、`src/types.ts`、テスト
+- [x] 読み込み（`templates/custom/<set-id>/`）と `validate`（使えるテンプレート、テーマの固定）
+- [x] `build` `check` `gallery --set` のテーマの解決、`templates <deck>` コマンド
+- [x] 今のカスタムテンプレート 11 個を `knowledge` セットに移し、`copilot-automation-guide` に `template_set: knowledge` を書く
+- [x] スキルとエージェント（`slide-outline` でセットを選ぶ、`layout-designer` と `svg-illustrator` は `templates <deck>` で読む先を決める、`slide-template` でセットを作る）
+- [ ] スキルとエージェントの動作確認（新しいセットを `slide-template` で作り、デッキに適用して `slide-layout` の案を出す）
+
 ## 決定事項
 
 | 内容 | 決定 |

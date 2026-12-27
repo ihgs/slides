@@ -38,7 +38,9 @@ YAML を書く前に、話の流れを会話で示して合意を得る。
 
 ## 3. outline.yaml を書く
 
-合意した流れを `decks/<deck-id>/outline.yaml` に書く。デッキの ID は内容を表す英語の kebab-case にする。`status` は `draft`、`selected_draft` は `null`、`theme` は指定がなければ `default` にする。選んだ構成スタイルは `tone` の先頭に「見出し型。」のように書く。
+合意した流れを `decks/<deck-id>/outline.yaml` に書く。デッキの ID は内容を表す英語の kebab-case にする。`status` は `draft`、`selected_draft` は `null` にする。
+
+見た目は、テンプレートセットかテーマで決める。`templates/custom/*/set.yaml` があれば、その `name` と `use_when` から資料の用途に合うセットを選び、流れを見せるときに「このセットを使います」と一緒に確かめる。セットを使うなら `template_set` に ID を書き、`theme` は書かない（テーマはセットで決まる）。合うセットがなければ `theme` を書く。指定がなければ `default` にする。選んだ構成スタイルは `tone` の先頭に「見出し型。」のように書く。
 
 ページごとの書き方
 

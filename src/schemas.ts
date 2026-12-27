@@ -3,7 +3,7 @@ import { join } from "node:path";
 import type { ErrorObject, ValidateFunction } from "ajv";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { ROOT } from "./paths.ts";
-import type { Draft, Outline, Template, Visuals } from "./types.ts";
+import type { Draft, Outline, Template, TemplateSet, Visuals } from "./types.ts";
 
 const ajv = new Ajv2020({ allErrors: true, verbose: true, discriminator: true, allowUnionTypes: true });
 
@@ -17,6 +17,7 @@ export const outlineSchema = ajv.compile<Outline>(read("outline.schema.json"));
 export const visualsSchema = ajv.compile<Visuals>(read("visuals.schema.json"));
 export const draftSchema = ajv.compile<Draft>(read("draft.schema.json"));
 export const templateSchema = ajv.compile<Template>(read("template.schema.json"));
+export const setSchema = ajv.compile<TemplateSet>(read("set.schema.json"));
 
 export interface SchemaProblem {
   path: (string | number)[];
@@ -26,10 +27,41 @@ export interface SchemaProblem {
 /** 検証し、問題を項目の場所と直し方の一覧にする。 */
 export function schemaProblems(validate: ValidateFunction, data: unknown): SchemaProblem[] {
   if (validate(data)) return [];
-  return (validate.errors ?? [])
+  return collapseAnyOf(validate.errors ?? [])
     // どちらも、同じ誤りを required、enum、pattern のエラーがより詳しく伝える
     .filter((e) => e.keyword !== "propertyNames" && e.keyword !== "discriminator")
     .map((e) => describe(e, data));
+}
+
+/**
+ * anyOf は枝ごとにエラーが出るので、値の型に合う枝（その場所で type と const が失敗していない枝）のエラーだけを残す。
+ * 合う枝がなければ、anyOf の description を使った 1 件にまとめる。
+ */
+function collapseAnyOf(errors: ErrorObject[]): ErrorObject[] {
+  let result = errors;
+  for (const anyOf of errors.filter((e) => e.keyword === "anyOf")) {
+    const prefix = `${anyOf.schemaPath}/`;
+    const branches = new Map<string, ErrorObject[]>();
+    for (const e of result) {
+      if (!e.schemaPath.startsWith(prefix)) continue;
+      const branch = e.schemaPath.slice(prefix.length).split("/")[0]!;
+      branches.set(branch, [...(branches.get(branch) ?? []), e]);
+    }
+    // $ref の先で出たエラーは枝の schemaPath を持たないので、エラーの記録がない枝はそれで失敗した（型は合う）とみなす
+    const count = Array.isArray(anyOf.schema) ? anyOf.schema.length : 0;
+    const fits =
+      branches.size < count
+        ? []
+        : [...branches.values()].find(
+            (list) => !list.some((e) => e.instancePath === anyOf.instancePath && (e.keyword === "type" || e.keyword === "const")),
+          );
+    const merged: ErrorObject = { ...anyOf, keyword: "pattern", params: {} };
+    result = result.flatMap((e) => {
+      if (e === anyOf) return fits ? [] : [merged];
+      return e.schemaPath.startsWith(prefix) && !fits?.includes(e) ? [] : [e];
+    });
+  }
+  return result;
 }
 
 const TYPES: Record<string, string> = {

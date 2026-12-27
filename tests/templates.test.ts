@@ -8,7 +8,7 @@ import { ROOT } from "../src/paths.ts";
 import { checkTemplate } from "../src/template-check.ts";
 import { checkTheme, checkThemeFile } from "../src/theme-check.ts";
 import { validateDeck } from "../src/validate.ts";
-import { copyDeck, SAMPLE } from "./helpers.ts";
+import { copyDeck, SAMPLE, writeSet } from "./helpers.ts";
 
 const TIMEOUT = 60_000;
 const GALLERY = join(ROOT, "examples/decks/template-gallery");
@@ -26,7 +26,7 @@ function customLibrary(file: string, from: string, to: string) {
     rmSync(root, { recursive: true, force: true });
     rmSync(join(ROOT, "build/templates/my-visual"), { recursive: true, force: true });
   });
-  const dir = join(root, "templates/custom/my-visual");
+  const dir = join(writeSet(root, "my-set"), "my-visual");
   cpSync(join(ROOT, "templates/base/text-visual"), dir, { recursive: true });
   cpSync(join(ROOT, "themes/base"), join(root, "themes/base"), { recursive: true });
   for (const name of readdirSync(dir)) {

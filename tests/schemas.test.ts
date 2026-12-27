@@ -1,6 +1,6 @@
 import { parse } from "yaml";
 import { describe, expect, test } from "vitest";
-import { outlineSchema, schemaProblems, templateSchema, visualsSchema } from "../src/schemas.ts";
+import { outlineSchema, schemaProblems, setSchema, templateSchema, visualsSchema } from "../src/schemas.ts";
 
 const problems = (schema: Parameters<typeof schemaProblems>[0], yaml: string) =>
   schemaProblems(schema, parse(yaml)).map((p) => `${p.path.join(".")}: ${p.message}`);
@@ -32,6 +32,13 @@ describe("outline", () => {
     ["goal: あ", "copyright: ''\ngoal: あ", /^copyright: .*空白以外/],
   ])("%s → %s", (from, to, expected) => {
     expect(problems(outlineSchema, OUTLINE.replace(from, to))).toEqual([expect.stringMatching(expected)]);
+  });
+
+  test("テーマの代わりにテンプレートセットを書いた例（両方の有無は validate で検査する）", () => {
+    expect(problems(outlineSchema, OUTLINE.replace("theme: default", "template_set: knowledge"))).toEqual([]);
+    expect(problems(outlineSchema, OUTLINE.replace("theme: default", "template_set: Knowledge"))).toEqual([
+      expect.stringMatching(/^template_set: .*kebab-case/),
+    ]);
   });
 
   test("ページが空", () => {
@@ -84,5 +91,22 @@ describe("template", () => {
   test("スロットの型と名前の誤り", () => {
     expect(template("{ a: { type: movie, required: true } }")).toEqual([expect.stringMatching(/^slots\.a\.type: text \/ items/)]);
     expect(template("{ BadName: { type: icon, required: true } }")).toEqual([expect.stringMatching(/^slots\.BadName: .*snake_case/)]);
+  });
+});
+
+describe("set", () => {
+  const SET = "{ version: 1, id: knowledge, name: あ, use_when: あ, theme: default, base: [cover, section] }";
+  test("正しい例", () => {
+    expect(problems(setSchema, SET)).toEqual([]);
+    expect(problems(setSchema, SET.replace("[cover, section]", "all"))).toEqual([]);
+  });
+  test.each([
+    ["theme: default, ", "", /^theme: 必須/],
+    ["[cover, section]", "every", /^base: /],
+    ["[cover, section]", "[]", /^base: 1 個以上/],
+    ["[cover, section]", "[Cover]", /^base\.0: .*kebab-case/],
+    ["name: あ", "name: あ, extra: 1", /^extra: 定義にない/],
+  ])("%s → %s", (from, to, expected) => {
+    expect(problems(setSchema, SET.replace(from, to))).toEqual([expect.stringMatching(expected)]);
   });
 });

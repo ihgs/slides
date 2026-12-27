@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "set.yaml",
+  "description": "テンプレートセットの用途、テーマ、一緒に使うベーステンプレート",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "id", "name", "use_when", "theme", "base"],
+  "properties": {
+    "version": { "$ref": "common.schema.json#/$defs/version" },
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "name": { "$ref": "common.schema.json#/$defs/text" },
+    "use_when": { "$ref": "common.schema.json#/$defs/text" },
+    "theme": { "description": "このセットで使うテーマの ID", "$ref": "common.schema.json#/$defs/id" },
+    "base": {
+      "description": "一緒に使うベーステンプレートの ID の一覧、またはすべてを使う all",
+      "anyOf": [
+        { "const": "all" },
+        { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/id" } }
+      ]
+    }
+  }
+}

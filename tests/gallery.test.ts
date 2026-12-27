@@ -5,6 +5,7 @@ import { expect, onTestFinished, test } from "vitest";
 import { buildGallery } from "../src/gallery.ts";
 import { loadLibrary } from "../src/library.ts";
 import { ROOT } from "../src/paths.ts";
+import { writeSet } from "./helpers.ts";
 
 function tempDir(prefix: string): string {
   const dir = mkdtempSync(join(tmpdir(), prefix));
@@ -17,7 +18,7 @@ function libraryWithCustom(): ReturnType<typeof loadLibrary> {
   const root = tempDir("slide-gallery-lib-");
   cpSync(join(ROOT, "templates/base"), join(root, "templates/base"), { recursive: true });
   cpSync(join(ROOT, "themes/base"), join(root, "themes/base"), { recursive: true });
-  const dir = join(root, "templates/custom/my-visual");
+  const dir = join(writeSet(root, "my-set", { theme: "red", base: "[cover, bullets]" }), "my-visual");
   cpSync(join(ROOT, "templates/base/text-visual"), dir, { recursive: true });
   for (const name of readdirSync(dir)) {
     writeFileSync(join(dir, name), readFileSync(join(dir, name), "utf8").replaceAll("text-visual", "my-visual"));
@@ -47,7 +48,7 @@ test("全テンプレートの見出しと、上限と最少の例を 1 枚の H
     expect(html).toContain(data.use_when);
   }
   expect(html.match(/<section class="slide /g)).toHaveLength(sampleCount(library));
-  expect(html).toMatch(/id="t-my-visual"[\s\S]*?カスタム/);
+  expect(html).toMatch(/id="t-my-visual"[\s\S]*?カスタム（my-set）/);
   expect(html).toMatch(/id="t-cards"[\s\S]*?ベース/);
   expect(html).toContain("上限");
   expect(html).toContain("最少");
@@ -75,4 +76,26 @@ test("存在しないテーマは、使えるテーマを示すエラーにす�
   const { issues, output } = buildGallery("nope", loadLibrary(), { outDir: tempDir("slide-gallery-x-") });
   expect(output).toBeUndefined();
   expect(issues[0]?.message).toMatch(/"nope".*default/);
+});
+
+test("セットを指定すると、そのセットで使えるテンプレートだけを、セットのテーマで並べる", () => {
+  const library = libraryWithCustom();
+  const outDir = tempDir("slide-gallery-set-");
+  const { issues, output } = buildGallery("default", library, { outDir, set: "my-set" });
+  expect(issues).toEqual([]);
+  expect(output?.html).toBe(join(outDir, "set-my-set.html"));
+  const html = readFileSync(output!.html, "utf8");
+  expect([...html.matchAll(/<section class="draft-page gallery-template" id="t-([\w-]+)"/g)].map((m) => m[1])).toEqual([
+    "cover",
+    "bullets",
+    "my-visual",
+  ]);
+  expect(html).toContain(readFileSync(join(ROOT, "themes/base/red/theme.css"), "utf8").trim());
+  expect(html).toContain("セット: <code>my-set</code>");
+});
+
+test("存在しないセットは、使えるセットを示すエラーにする", () => {
+  const { issues, output } = buildGallery("default", libraryWithCustom(), { outDir: tempDir("slide-gallery-y-"), set: "nope" });
+  expect(output).toBeUndefined();
+  expect(issues[0]?.message).toMatch(/"nope".*my-set/);
 });

@@ -1,8 +1,12 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
-import { describe, expect, test } from "vitest";
+import { describe, expect, onTestFinished, test } from "vitest";
+import { buildDeck } from "../src/build.ts";
+import { loadLibrary } from "../src/library.ts";
+import { ROOT } from "../src/paths.ts";
 import { validateDeck } from "../src/validate.ts";
-import { copyDeck, SAMPLE } from "./helpers.ts";
+import { copyDeck, SAMPLE, writeSet } from "./helpers.ts";
 
 type Deck = ReturnType<typeof copyDeck>;
 
@@ -143,4 +147,63 @@ test("選ばなかった案では、図と枠の寸法の違いを警告しな�
   let n = 0;
   writeFileSync(file, readFileSync(file, "utf8").replace(/selected_draft: a/g, (s) => (++n === 2 ? "selected_draft: b" : s)));
   expect(summarize(deck)).not.toContain(`warning ${DRAFT} slots.visual.ref`);
+});
+
+describe("テンプレートセット", () => {
+  /** ベースのテンプレートとテーマに、セット s を足したライブラリ。with で、セットにテンプレートを足せる */
+  function libraryWithSet(base: string, withTemplate?: (setDir: string) => void) {
+    const root = mkdtempSync(join(tmpdir(), "slide-lib-"));
+    onTestFinished(() => rmSync(root, { recursive: true, force: true }));
+    cpSync(join(ROOT, "templates/base"), join(root, "templates/base"), { recursive: true });
+    cpSync(join(ROOT, "themes/base"), join(root, "themes/base"), { recursive: true });
+    const setDir = writeSet(root, "s", { theme: "red", base });
+    withTemplate?.(setDir);
+    return loadLibrary(root);
+  }
+  const useSet = (deck: Deck) => deck.edit("outline.yaml", "theme: default", "template_set: s");
+  const errors = (deck: Deck, library: ReturnType<typeof loadLibrary>) =>
+    validateDeck(deck.dir, library)
+      .filter((i) => i.level === "error")
+      .map((i) => `${relative(deck.dir, i.file)} ${i.path ?? ""} ${i.message}`);
+
+  test("セットのテーマで描画する", () => {
+    const deck = copyDeck();
+    useSet(deck);
+    const library = libraryWithSet("all");
+    expect(errors(deck, library)).toEqual([]);
+    const html = buildDeck(deck.dir, { library }).output!.rendered.html;
+    expect(html).toContain("#a31621");
+  });
+
+  test("セットの base にないベーステンプレートは使えない", () => {
+    const deck = copyDeck();
+    useSet(deck);
+    expect(errors(deck, libraryWithSet("[cover, bullets]"))).toEqual([
+      expect.stringMatching(/^pages\/current-issue\/drafts\/a\.yaml template .*セット "s" では使えません.*使えるもの: cover, bullets/),
+      expect.stringMatching(/^pages\/solution\/drafts\/a\.yaml template /),
+    ]);
+  });
+
+  test("セットのテンプレートは、セットを指定しないデッキでは使えない", () => {
+    const library = libraryWithSet("all", (setDir) => {
+      const dir = join(setDir, "my-bullets");
+      cpSync(join(ROOT, "templates/base/bullets"), dir, { recursive: true });
+      for (const name of ["template.yaml", "style.css"]) {
+        writeFileSync(join(dir, name), readFileSync(join(dir, name), "utf8").replaceAll("bullets", "my-bullets"));
+      }
+    });
+    const deck = copyDeck();
+    deck.edit(DRAFT, "template: text-visual", "template: my-bullets");
+    expect(errors(deck, library)[0]).toMatch(/^pages\/current-issue\/drafts\/a\.yaml template .*template_set/);
+  });
+
+  test.each([
+    ["両方を書いた", "theme: default", "theme: default\ntemplate_set: s", "outline.yaml template_set"],
+    ["どちらもない", "theme: default\n", "", "outline.yaml theme"],
+    ["存在しないセット", "theme: default", "template_set: none", "outline.yaml template_set"],
+  ])("%s", (_name, from, to, expected) => {
+    const deck = copyDeck();
+    deck.edit("outline.yaml", from, to);
+    expect(errors(deck, libraryWithSet("all"))[0]).toMatch(new RegExp(`^${expected} `));
+  });
 });

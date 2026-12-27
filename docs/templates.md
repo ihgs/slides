@@ -7,11 +7,46 @@
 | 種類 | 場所 | 追加、変更する方法 |
 |---|---|---|
 | ベース | `templates/base/` `themes/base/` | このリポジトリの開発として行う |
-| カスタム | `templates/custom/` `themes/custom/` | `slide-template` スキルで、ユーザーと会話しながら行う |
+| カスタム | `templates/custom/<set-id>/` `themes/custom/` | `slide-template` スキルで、ユーザーと会話しながら行う |
 
-- 形式と検査は共通。デッキからは ID だけで指定し、どちらにあるかは書かない。
-- ID はベースとカスタムを通して重複できない。重複は検証でエラーにする。
-- 初期版で用意するのはベースだけ。
+- 形式と検査は共通。デッキのドラフトからは ID だけで指定し、どこにあるかは書かない。
+- テンプレートの ID は、ベースとすべてのセットを通して重複できない。テーマの ID も、ベースとカスタムを通して重複できない。重複は検証でエラーにする。
+- カスタムのテンプレートは、必ずどれか 1 つのセットに属する（次の節）。
+
+## テンプレートセット
+
+用途ごと（ナレッジ共有、お客様への提案など）に、カスタムのテンプレートをまとめたもの。セットごとに、使うテーマと、一緒に使うベーステンプレートを決める。
+
+```
+templates/custom/<set-id>/
+├── set.yaml
+└── <template-id>/            # template.yaml、template.html、style.css（ベースと同じ）
+```
+
+```yaml
+version: 1
+id: knowledge
+name: ナレッジ共有
+use_when: 調べた内容を、出典と更新日つきで社内に共有する
+theme: default                            # このセットで使うテーマ（ベース、カスタムのどちらも可）
+base: [cover, section, closing, bullets]  # 一緒に使うベーステンプレート。all ですべて
+```
+
+| キー | 必須 | 説明 |
+|---|---|---|
+| `id` | ○ | ディレクトリ名と同じにする |
+| `name` `use_when` | ○ | セットの名前と用途。`slide-outline` がセットを選ぶときに読む |
+| `theme` | ○ | このセットで使うテーマの ID |
+| `base` | ○ | 一緒に使うベーステンプレートの ID の一覧、または `all` |
+
+デッキの `outline.yaml` で `template_set` を指定すると、次のようになる。
+
+- 使えるテンプレートは、セットに属するテンプレートと、`base` に挙げたベーステンプレートだけになる。`layout-designer` はこれだけを候補として読み、`validate` はほかのテンプレートを使ったドラフトをエラーにする
+- テーマは、セットの `theme` に固定される。`outline.yaml` には `theme` を書かない
+
+`template_set` を指定しないデッキは、ベーステンプレートだけを使い、`theme` を自由に選ぶ。
+
+`templates <deck>` は、デッキのテーマと、使えるテンプレートの ID と `template.yaml` の場所を表示する。`layout-designer` と `svg-illustrator` は、これで読むテンプレートを決める。
 
 ## ベーステンプレート
 
@@ -111,7 +146,9 @@ footer:                       # 省略可。下の既定値になる
 
 `gallery [--theme <theme-id>]` は、ベースとカスタムの全テンプレートを 1 枚の HTML に並べ、`build/gallery/<theme-id>.html` に出力する。テーマを省略すると `default` を使う。
 
-- テンプレートごとに、名前、ID、ベースかカスタムか、`use_when` `avoid_when` `roles` `options` を見出しに書く
+`gallery --set <set-id>` は、そのセットで使えるテンプレート（セットのテンプレートと `base` に挙げたもの）だけを、セットのテーマで並べ、`build/gallery/set-<set-id>.html` に出力する。`--theme` とは同時に指定できない。
+
+- テンプレートごとに、名前、ID、ベースかカスタムか（カスタムならセットの名前）、`use_when` `avoid_when` `roles` `options` を見出しに書く
 - その下に、`template-check` と同じ自動生成の例（上限と最少、`options` の全組み合わせ）を縮小して並べる。図は仮枠で表示する
 - 先頭に目次を置き、テンプレートの見出しへ移動できる
 

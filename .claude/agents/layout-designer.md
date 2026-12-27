@@ -12,7 +12,7 @@ tools: Read, Write, Edit, Glob, Grep, Bash
 
 - `docs/yaml-spec.md` の「共通ルール」「drafts」の節と、`docs/templates.md` の「ベーステンプレート」「スロットの型」の節を読む。
 - `outline.yaml` を最後まで読み、対象ページの `visuals.yaml` を読む。`decision` に見せ方の提案があれば参考にする。
-- `templates/base/*/template.yaml` と `templates/custom/*/template.yaml`（あれば）を読む。`use_when`、`avoid_when`、文字数と項目数の上限を確かめる。
+- `npm run slide -- templates <deck>` を実行し、このデッキで使えるテンプレートの一覧を得る。一覧にある `template.yaml` だけを読み、`use_when`、`avoid_when`、文字数と項目数の上限を確かめる。一覧にないテンプレートは使わない（テンプレートセットの外のものは検証でエラーになる）。
 
 ## 道具の使い方
 

@@ -2,8 +2,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { Issue } from "./issues.ts";
 import { ROOT } from "./paths.ts";
-import { templateSchema } from "./schemas.ts";
-import type { Footer, SlotDef, Template } from "./types.ts";
+import { setSchema, templateSchema } from "./schemas.ts";
+import type { Footer, Outline, SlotDef, Template, TemplateSet } from "./types.ts";
 import { readYaml, type YamlFile } from "./yaml-file.ts";
 
 /** outline.yaml の copyright の文字数の上限。template-check の例もこの長さで埋める */
@@ -14,15 +14,23 @@ export function resolveFooter(template: Template): Footer {
   return { page_number: "right", copyright: "left", ...template.footer };
 }
 
+export interface TemplateEntry {
+  dir: string;
+  data: Template;
+  /** カスタムなら属するセットの ID。ベースは undefined */
+  set?: string;
+}
+
 export interface Library {
-  templates: Map<string, { dir: string; data: Template }>;
+  templates: Map<string, TemplateEntry>;
+  sets: Map<string, { dir: string; data: TemplateSet }>;
   themes: Map<string, { file: string; colors: ReadonlySet<string> }>;
   issues: Issue[];
 }
 
-/** base と custom のテンプレートとテーマを読み込む。 */
+/** base のテンプレートと custom のテンプレートセット、両方のテーマを読み込む。 */
 export function loadLibrary(root: string = ROOT): Library {
-  const library: Library = { templates: new Map(), themes: new Map(), issues: [] };
+  const library: Library = { templates: new Map(), sets: new Map(), themes: new Map(), issues: [] };
   const duplicate = (file: string, id: string) =>
     library.issues.push({
       level: "error",
@@ -30,11 +38,11 @@ export function loadLibrary(root: string = ROOT): Library {
       message: `ID "${id}" が base と custom で重複しています。custom 側の名前を変えてください。`,
     });
 
-  for (const dir of entries(root, "templates")) {
+  const loadTemplate = (dir: string, set?: string) => {
     const file = join(dir, "template.yaml");
     const { value, issues } = readYaml(file, templateSchema);
     library.issues.push(...issues);
-    if (!value) continue;
+    if (!value) return;
     library.issues.push(...checkLimits(value));
     for (const name of ["template.html", "style.css"]) {
       if (!existsSync(join(dir, name))) {
@@ -45,10 +53,38 @@ export function loadLibrary(root: string = ROOT): Library {
     if (value.data.id !== id) {
       library.issues.push(value.issue("error", ["id"], `ディレクトリ名と同じ "${id}" にしてください。`));
     } else if (library.templates.has(id)) duplicate(file, id);
-    else library.templates.set(id, { dir, data: value.data });
+    else library.templates.set(id, { dir, data: value.data, ...(set !== undefined && { set }) });
+  };
+
+  for (const name of listDirs(join(root, "templates/base"))) loadTemplate(join(root, "templates/base", name));
+
+  const sets: YamlFile<TemplateSet>[] = [];
+  for (const name of listDirs(join(root, "templates/custom"))) {
+    const dir = join(root, "templates/custom", name);
+    const file = join(dir, "set.yaml");
+    if (!existsSync(file)) {
+      library.issues.push({
+        level: "error",
+        file,
+        message:
+          "テンプレートセットの set.yaml がありません。カスタムのテンプレートは templates/custom/<セット ID>/<テンプレート ID>/ に置き、" +
+          "セットのディレクトリに set.yaml を書いてください（docs/templates.md の「テンプレートセット」）。",
+      });
+      continue;
+    }
+    const { value, issues } = readYaml(file, setSchema);
+    library.issues.push(...issues);
+    if (!value) continue;
+    if (value.data.id !== name) {
+      library.issues.push(value.issue("error", ["id"], `ディレクトリ名と同じ "${name}" にしてください。`));
+      continue;
+    }
+    sets.push(value);
+    library.sets.set(name, { dir, data: value.data });
+    for (const child of listDirs(dir)) loadTemplate(join(dir, child), name);
   }
 
-  for (const dir of entries(root, "themes")) {
+  for (const dir of ["base", "custom"].flatMap((group) => listDirs(join(root, "themes", group)).map((n) => join(root, "themes", group, n)))) {
     const file = join(dir, "theme.css");
     const id = basename(dir);
     if (!existsSync(file)) {
@@ -59,7 +95,42 @@ export function loadLibrary(root: string = ROOT): Library {
       library.themes.set(id, { file, colors: new Set([...names].map((m) => m[1]!)) });
     }
   }
+
+  const baseIds = [...library.templates.values()].filter((t) => t.set === undefined).map((t) => t.data.id);
+  for (const set of sets) {
+    const { theme, base } = set.data;
+    if (!library.themes.has(theme)) {
+      library.issues.push(set.issue("error", ["theme"], `テーマ "${theme}" がありません。使えるもの: ${[...library.themes.keys()].join(", ")}`));
+    }
+    if (base === "all") continue;
+    base.forEach((id, i) => {
+      if (!baseIds.includes(id)) {
+        library.issues.push(set.issue("error", ["base", i], `ベーステンプレート "${id}" がありません。使えるもの: ${baseIds.join(", ")}`));
+      }
+    });
+  }
   return library;
+}
+
+/** デッキのテーマ。template_set を指定していればセットのテーマ。見つからなければ undefined */
+export function deckTheme(outline: Outline, library: Library): string | undefined {
+  return outline.template_set !== undefined ? library.sets.get(outline.template_set)?.data.theme : outline.theme;
+}
+
+/** デッキで使えるテンプレートの ID。セットがあればセットのテンプレートと base に挙げたもの、なければベースだけ */
+export function deckTemplates(outline: Outline, library: Library): string[] {
+  return setTemplates(outline.template_set, library);
+}
+
+/** セットで使えるテンプレートの ID（set が undefined ならベースだけ）。base に挙げた順、セットのテンプレートの順に並べる */
+export function setTemplates(setId: string | undefined, library: Library): string[] {
+  const entries = [...library.templates.values()];
+  const baseIds = entries.filter((t) => t.set === undefined).map((t) => t.data.id);
+  if (setId === undefined) return baseIds;
+  const set = library.sets.get(setId);
+  if (!set) return [];
+  const base = set.data.base === "all" ? baseIds : set.data.base.filter((id) => baseIds.includes(id));
+  return [...base, ...entries.filter((t) => t.set === set.data.id).map((t) => t.data.id)];
 }
 
 /** JSON Schema では表せない、項目どうしの関係を検査する。 */
@@ -87,10 +158,6 @@ function checkLimits(template: YamlFile<Template>): Issue[] {
     );
   }
   return issues;
-}
-
-function entries(root: string, kind: "templates" | "themes"): string[] {
-  return ["base", "custom"].flatMap((group) => listDirs(join(root, kind, group)).map((name) => join(root, kind, group, name)));
 }
 
 export function listDirs(dir: string): string[] {

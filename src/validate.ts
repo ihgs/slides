@@ -3,7 +3,7 @@ import { basename, join } from "node:path";
 import { loadDeck, visualFile, type Deck, type DeckPage } from "./deck.ts";
 import { iconExists } from "./icons.ts";
 import type { Issue } from "./issues.ts";
-import { COPYRIGHT_MAX_CHARS, listDirs, listFiles, loadLibrary, type Library } from "./library.ts";
+import { COPYRIGHT_MAX_CHARS, deckTemplates, deckTheme, listDirs, listFiles, loadLibrary, type Library } from "./library.ts";
 import { countChars } from "./text.ts";
 import { checkSlots } from "./slots.ts";
 import { checkSvg, MIN_FONT_SIZE, unknownIcon, type SvgInfo } from "./svg.ts";
@@ -20,8 +20,12 @@ export function validateDeck(dir: string, library: Library = loadLibrary()): Iss
   if (!deck) return issues;
 
   checkOutline(deck, library, issues);
-  const colors = library.themes.get(deck.outline.data.theme)?.colors;
-  for (const page of deck.pages) checkPage(deck, page, library, colors, issues);
+  const theme = deckTheme(deck.outline.data, library);
+  const colors = theme === undefined ? undefined : library.themes.get(theme)?.colors;
+  const { template_set: set } = deck.outline.data;
+  // 存在しないセットを指定したときは、その報告だけにする
+  const available = set !== undefined && !library.sets.has(set) ? undefined : deckTemplates(deck.outline.data, library);
+  for (const page of deck.pages) checkPage(deck, page, library, colors, available, issues);
   checkRepeatedTemplates(deck, issues);
   return issues;
 }
@@ -31,7 +35,13 @@ function checkOutline(deck: Deck, library: Library, issues: Issue[]): void {
   const add = (level: Issue["level"], path: PropertyKey[], message: string) => issues.push(issue(level, path, message));
 
   if (data.id !== basename(deck.dir)) add("error", ["id"], `ディレクトリ名と同じ "${basename(deck.dir)}" にしてください。`);
-  if (!library.themes.has(data.theme)) add("error", ["theme"], notFound("テーマ", data.theme, library.themes.keys()));
+  if (data.template_set !== undefined && data.theme !== undefined) {
+    add("error", ["template_set"], "template_set と theme は、どちらか一方だけを書いてください。セットを使うなら theme を消してください（テーマはセットの theme になります）。");
+  } else if (data.template_set === undefined && data.theme === undefined) {
+    add("error", ["theme"], `theme か template_set のどちらかを書いてください。使えるテーマ: ${[...library.themes.keys()].join(", ")}`);
+  } else if (data.template_set !== undefined) {
+    if (!library.sets.has(data.template_set)) add("error", ["template_set"], notFound("テンプレートセット", data.template_set, library.sets.keys()));
+  } else if (!library.themes.has(data.theme!)) add("error", ["theme"], notFound("テーマ", data.theme!, library.themes.keys()));
   if (data.copyright !== undefined && countChars(data.copyright) > COPYRIGHT_MAX_CHARS) {
     add("error", ["copyright"], `${countChars(data.copyright)} 字あります。${COPYRIGHT_MAX_CHARS} 字以内に短くしてください（全角を 1、半角を 0.5 と数える）。`);
   }
@@ -73,6 +83,7 @@ function checkPage(
   page: DeckPage,
   library: Library,
   colors: ReadonlySet<string> | undefined,
+  available: string[] | undefined,
   issues: Issue[],
 ): void {
   const { visuals } = page;
@@ -127,14 +138,25 @@ function checkPage(
     if (!/^[a-z]$/.test(id)) {
       issues.push({ level: "error", file: draft.file, message: "ファイル名は a.yaml、b.yaml のように英小文字 1 文字にしてください。" });
     }
-    const template = library.templates.get(draft.data.template)?.data;
-    if (!template) {
-      issues.push(draft.issue("error", ["template"], notFound("テンプレート", draft.data.template, library.templates.keys())));
+    const entry = library.templates.get(draft.data.template);
+    const usableHere = available ?? [...library.templates.keys()];
+    if (!entry) {
+      issues.push(draft.issue("error", ["template"], notFound("テンプレート", draft.data.template, usableHere)));
+      continue;
+    }
+    const template = entry.data;
+    if (!usableHere.includes(template.id)) {
+      const { template_set: set } = deck.outline.data;
+      const reason =
+        set !== undefined
+          ? `テンプレートセット "${set}" では使えません。`
+          : `テンプレートセット "${entry.set}" のテンプレートです。使うには outline.yaml の theme を消して template_set: ${entry.set} を書いてください。`;
+      issues.push(draft.issue("error", ["template"], `"${template.id}" は${reason}使えるもの: ${usableHere.join(", ") || "なし"}`));
       continue;
     }
     const { role } = page.outline;
     if (!template.roles.includes(role)) {
-      const usable = [...library.templates.values()].filter((t) => t.data.roles.includes(role)).map((t) => t.data.id);
+      const usable = usableHere.filter((id) => library.templates.get(id)!.data.roles.includes(role));
       issues.push(
         draft.issue("error", ["template"], `"${template.id}" は role が ${role} のページでは使えません。使えるもの: ${usable.join(", ") || "なし"}`),
       );

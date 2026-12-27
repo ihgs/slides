@@ -1,35 +1,50 @@
-import { basename, dirname, join } from "node:path";
+import { join } from "node:path";
 import { writeHtml } from "./build.ts";
 import type { Issue } from "./issues.ts";
-import { loadLibrary, type Library } from "./library.ts";
+import { loadLibrary, setTemplates, type Library } from "./library.ts";
 import { ROOT } from "./paths.ts";
 import { renderGallery, type GallerySection } from "./render.ts";
 import { sampleDeck, samplePages } from "./template-check.ts";
 
 /**
- * ベースとカスタムの全テンプレートを、自動生成の例（上限と最少、options の全組み合わせ）で 1 枚の HTML に並べる。
+ * テンプレートを、自動生成の例（上限と最少、options の全組み合わせ）で 1 枚の HTML に並べる。
+ * set を指定すると、そのセットで使えるテンプレートだけを、セットのテーマで並べる。指定しなければベースとカスタムの全テンプレート。
  * 見比べるためのもので、はみ出しは検査しない。読み込めないテンプレートはエラーにして、残りで一覧を作る。
  */
 export function buildGallery(
   theme = "default",
   library: Library = loadLibrary(),
-  { outDir = join(ROOT, "build/gallery") }: { outDir?: string } = {},
+  { outDir = join(ROOT, "build/gallery"), set }: { outDir?: string; set?: string } = {},
 ): { issues: Issue[]; output?: { html: string } } {
+  let ids = [...library.templates.keys()];
+  if (set !== undefined) {
+    const entry = library.sets.get(set);
+    if (!entry) {
+      const known = [...library.sets.keys()].join(", ") || "なし";
+      return { issues: [{ level: "error", file: join(ROOT, "templates/custom"), message: `テンプレートセット "${set}" を読み込めません。使えるもの: ${known}` }] };
+    }
+    theme = entry.data.theme;
+    ids = setTemplates(set, library);
+  }
   if (!library.themes.has(theme)) {
     const known = [...library.themes.keys()].join(", ");
     return { issues: [{ level: "error", file: join(ROOT, "themes"), message: `テーマ "${theme}" を読み込めません。使えるもの: ${known}` }] };
   }
-  const sections: GallerySection[] = [...library.templates.values()].map(({ dir, data }) => ({
-    template: data,
-    group: basename(dirname(dir)) === "custom" ? "custom" : "base",
-    // 上限の例を先に見せる
-    samples: samplePages(data, join(dir, "template.yaml"), outDir, `${data.id}--`).sort(
-      (a, b) => Number(a.size === "min") - Number(b.size === "min"),
-    ),
-  }));
+  const sections: GallerySection[] = ids.map((id) => {
+    const { dir, data, set: owner } = library.templates.get(id)!;
+    return {
+      template: data,
+      ...(owner !== undefined && { set: owner }),
+      // 上限の例を先に見せる
+      samples: samplePages(data, join(dir, "template.yaml"), outDir, `${data.id}--`).sort(
+        (a, b) => Number(a.size === "min") - Number(b.size === "min"),
+      ),
+    };
+  });
   const pages = sections.flatMap((s) => s.samples.map((x) => x.page));
-  const deck = sampleDeck({ id: "gallery", title: `テンプレートの一覧（${theme}）`, theme, file: join(ROOT, "templates"), root: outDir }, pages);
-  const html = join(outDir, `${theme}.html`);
-  writeHtml(html, renderGallery(deck, library, sections));
+  const title = set !== undefined ? `テンプレートの一覧（セット ${set}）` : `テンプレートの一覧（${theme}）`;
+  const deck = sampleDeck({ id: "gallery", title, theme, file: join(ROOT, "templates"), root: outDir }, pages);
+  const html = join(outDir, set !== undefined ? `set-${set}.html` : `${theme}.html`);
+  writeHtml(html, renderGallery(deck, library, sections, set));
   return { issues: [...library.issues], output: { html } };
 }

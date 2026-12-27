@@ -3,7 +3,7 @@ import { createServer, type Server, type ServerResponse } from "node:http";
 import { extname, join } from "node:path";
 import { loadDeck, visualFile, type Deck, type DeckPage } from "./deck.ts";
 import { formatIssue } from "./issues.ts";
-import { loadLibrary } from "./library.ts";
+import { deckTheme, loadLibrary } from "./library.ts";
 import { ROOT } from "./paths.ts";
 import { renderDeck, renderDrafts, type RenderedDeck } from "./render.ts";
 import { validateDeck } from "./validate.ts";
@@ -105,7 +105,9 @@ ${visuals}
 }
 
 function themeCss(deck: Deck): string {
-  const theme = loadLibrary().themes.get(deck.outline.data.theme);
+  const library = loadLibrary();
+  const id = deckTheme(deck.outline.data, library);
+  const theme = id === undefined ? undefined : library.themes.get(id);
   return theme ? readFileSync(theme.file, "utf8") : "";
 }
 

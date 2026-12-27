@@ -1,6 +1,6 @@
 import { join } from "node:path";
 import { buildDeck, checkDeck, exportPdf } from "./build.ts";
-import { listDirs } from "./library.ts";
+import { deckTemplates, deckTheme, listDirs, loadLibrary } from "./library.ts";
 import { ROOT } from "./paths.ts";
 import { deckDir, loadDeck } from "./deck.ts";
 import { searchIcons } from "./icons.ts";
@@ -26,8 +26,10 @@ const USAGE = `使い方: npm run slide -- <コマンド>
   icons <英語の検索語>    アイコンを探す（a,b,c でまとめて検索）
   template-check <template>  テンプレート単体を、最少と上限の内容で検査する
   theme-check <theme>    テーマの色と文字サイズを検査し、見本のデッキを描画してはみ出しを調べる
-  gallery [--theme <theme>]
+  templates <deck>       デッキのテーマと、使えるテンプレート（template.yaml の場所）を表示する
+  gallery [--theme <theme> | --set <set>]
                          ベースとカスタムの全テンプレートを 1 枚の HTML に並べる（build/gallery/<theme>.html）
+                         （--set でそのセットで使えるものだけを、セットのテーマで並べる。build/gallery/set-<set>.html）
 
 <deck> は decks/ の中のデッキ ID、またはディレクトリのパス`;
 
@@ -57,7 +59,9 @@ async function main([command, ...rest]: string[]): Promise<number> {
   const port = portAt >= 0 ? Number(rest[portAt + 1]) : 4300;
   const themeAt = rest.indexOf("--theme");
   const theme = themeAt >= 0 ? rest[themeAt + 1] : "default";
-  const skip = new Set([pageAt, portAt, themeAt].filter((i) => i >= 0).flatMap((i) => [i, i + 1]));
+  const setAt = rest.indexOf("--set");
+  const set = setAt >= 0 ? rest[setAt + 1] : undefined;
+  const skip = new Set([pageAt, portAt, themeAt, setAt].filter((i) => i >= 0).flatMap((i) => [i, i + 1]));
   const args = rest.filter((arg, i) => arg !== "--drafts" && !skip.has(i));
   const [target] = args;
   if (command === "status" && !target) {
@@ -66,14 +70,14 @@ async function main([command, ...rest]: string[]): Promise<number> {
     return 0;
   }
   if (command === "gallery") {
-    if (theme === undefined || args.length > 0) {
+    if (theme === undefined || args.length > 0 || (setAt >= 0 && (set === undefined || themeAt >= 0))) {
       console.error(USAGE);
       return 1;
     }
-    const { issues, output } = buildGallery(theme);
+    const { issues, output } = buildGallery(theme, undefined, set === undefined ? {} : { set });
     return finish(issues, output && [output.html]);
   }
-  if (themeAt >= 0) {
+  if (themeAt >= 0 || setAt >= 0) {
     console.error(USAGE);
     return 1;
   }
@@ -113,6 +117,24 @@ async function main([command, ...rest]: string[]): Promise<number> {
       if (issues.length > 0) printIssues(issues);
       if (deck) console.log(formatStatus(deck, deckStatus(deck)));
       return deck && issues.length === 0 ? 0 : 1;
+    }
+    case "templates": {
+      const { deck, issues } = loadDeck(deckDir(target));
+      if (!deck) return printIssues(issues);
+      const library = loadLibrary();
+      const outline = deck.outline.data;
+      const setEntry = outline.template_set === undefined ? undefined : library.sets.get(outline.template_set);
+      if (outline.template_set !== undefined && !setEntry) {
+        console.error(`テンプレートセット "${outline.template_set}" がありません。使えるもの: ${[...library.sets.keys()].join(", ") || "なし"}`);
+        return 1;
+      }
+      console.log(`テーマ: ${deckTheme(outline, library) ?? "（未指定）"}`);
+      console.log(`テンプレートセット: ${setEntry ? `${setEntry.data.id}（${setEntry.data.name}）` : "なし（ベースのテンプレートだけを使う）"}`);
+      const ids = deckTemplates(outline, library);
+      console.log(`使えるテンプレート（${ids.length}）:`);
+      const width = Math.max(...ids.map((id) => id.length));
+      for (const id of ids) console.log(`${id.padEnd(width)}  ${displayPath(join(library.templates.get(id)!.dir, "template.yaml"))}`);
+      return 0;
     }
     case "theme-check": {
       const { issues, output } = await checkTheme(target);
