@@ -36,14 +36,17 @@ export function buildGallery(
       template: data,
       ...(owner !== undefined && { set: owner }),
       // 上限の例を先に見せる
-      samples: samplePages(data, join(dir, "template.yaml"), outDir, `${data.id}--`).sort(
+      samples: samplePages(data, join(dir, "template.yaml"), outDir, `${data.id}--`, { labels: true }).sort(
         (a, b) => Number(a.size === "min") - Number(b.size === "min"),
       ),
     };
   });
   const pages = sections.flatMap((s) => s.samples.map((x) => x.page));
   const title = set !== undefined ? `テンプレートの一覧（セット ${set}）` : `テンプレートの一覧（${theme}）`;
-  const deck = sampleDeck({ id: "gallery", title, theme, file: join(ROOT, "templates"), root: outDir }, pages);
+  const deck = sampleDeck(
+    { id: "gallery", title, theme, file: join(ROOT, "templates"), root: outDir, copyright: "© 2026 Example Inc." },
+    pages,
+  );
   const html = join(outDir, set !== undefined ? `set-${set}.html` : `${theme}.html`);
   writeHtml(html, renderGallery(deck, library, sections, set));
   return { issues: [...library.issues], output: { html } };

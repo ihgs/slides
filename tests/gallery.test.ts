@@ -48,8 +48,15 @@ test("全テンプレートの見出しと、上限と最少の例を 1 枚の H
     expect(html).toContain(data.use_when);
   }
   expect(html.match(/<section class="slide /g)).toHaveLength(sampleCount(library));
-  expect(html).toMatch(/id="t-my-visual"[\s\S]*?カスタム（my-set）/);
-  expect(html).toMatch(/id="t-cards"[\s\S]*?ベース/);
+  // ベースとセットごとのまとまりに分け、目次も同じまとまりにする
+  expect([...html.matchAll(/<section class="gallery-group" id="(g-[\w-]+)"/g)].map((m) => m[1])).toEqual(["g-base", "g-set-my-set"]);
+  expect([...html.matchAll(/<a href="#(g-[\w-]+)">/g)].map((m) => m[1])).toEqual(["g-base", "g-set-my-set"]);
+  expect(html).toMatch(/id="g-set-my-set"[\s\S]*?<code>my-set<\/code>[\s\S]*?id="t-my-visual"/);
+  // 例の文章には枠の名前を入れ、最少の例は開いたときだけ見せる
+  expect(html).toContain("【ｔｉｔｌｅ】");
+  expect(html).toContain("【ｐｏｉｎｔｓ［１］．ｔｅｘｔ】");
+  expect(html).toMatch(/<details class="gallery-min">\s*<summary>最少の例/);
+  expect(html).toContain("© 2026 Example Inc.");
   expect(html).toContain("上限");
   expect(html).toContain("最少");
   expect(html).toContain("visual-placeholder");
@@ -85,7 +92,7 @@ test("セットを指定すると、そのセットで使えるテンプレー�
   expect(issues).toEqual([]);
   expect(output?.html).toBe(join(outDir, "set-my-set.html"));
   const html = readFileSync(output!.html, "utf8");
-  expect([...html.matchAll(/<section class="draft-page gallery-template" id="t-([\w-]+)"/g)].map((m) => m[1])).toEqual([
+  expect([...html.matchAll(/<section class="gallery-template" id="t-([\w-]+)"/g)].map((m) => m[1])).toEqual([
     "cover",
     "bullets",
     "my-visual",

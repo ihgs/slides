@@ -1,16 +1,30 @@
 /* gallery（テンプレートの一覧）の表示。スライドではなく一覧の画面なので、テーマの変数は使わない */
-:root { --draft-zoom: 0.4; }
-.gallery-head { max-width: 1280px; margin: 0 auto 48px; }
+:root { --draft-zoom: 0.35; }
+.gallery-head, .gallery-group { max-width: 1280px; margin: 0 auto 48px; }
 .gallery-head h1 { font-size: 32px; }
 .gallery-head > p { margin-top: 8px; color: #4a5866; font-size: 16px; }
-.gallery-toc { columns: 3; margin: 16px 0 0 24px; font-size: 16px; }
+.gallery-head code, .gallery-group code { font-size: 0.85em; color: #4a5866; }
+
+.gallery-toc { display: grid; gap: 16px; margin-top: 24px; font-size: 15px; }
+.gallery-toc h2 { margin-bottom: 4px; font-size: 17px; }
+.gallery-toc h2 a { color: #1c2733; }
+.gallery-toc ol { columns: auto 380px; column-gap: 24px; }
 .gallery-toc li { break-inside: avoid; }
-.gallery-toc a { color: #1c2733; }
-.gallery-toc code { white-space: nowrap; }
-.gallery-template { padding-top: 24px; border-top: 1px solid #a9b3bd; }
-.gallery-template h2 code, .gallery-toc code { font-size: 0.8em; color: #4a5866; }
-.badge { display: inline-block; padding: 0 8px; font-size: 14px; font-weight: 400; color: #fff; background: #1c2733; border-radius: 4px; vertical-align: middle; }
-.badge-base { background: #4a5866; }
-.gallery-template dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin-top: 8px; font-size: 16px; }
-.gallery-template dt { color: #4a5866; }
+.gallery-toc li a { color: #1c2733; }
+.gallery-toc li code { white-space: nowrap; }
+
+.gallery-group > h2 { padding: 8px 0; font-size: 26px; border-bottom: 2px solid #1c2733; }
+.gallery-group > p { margin-top: 8px; color: #4a5866; font-size: 16px; }
+
+.gallery-template { display: grid; grid-template-columns: 320px minmax(0, 1fr); column-gap: 24px; padding: 20px 0; border-bottom: 1px solid #a9b3bd; }
+.gallery-info h3 { font-size: 20px; }
+.gallery-info h3 code { white-space: nowrap; }
+.gallery-info dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin-top: 8px; font-size: 14px; }
+.gallery-info dt { color: #4a5866; }
+.gallery-samples .drafts { margin-top: 0; gap: 20px; }
+.gallery-template .draft figcaption { margin-bottom: 4px; font-size: 14px; }
+.gallery-template .draft figcaption b { font-size: 14px; }
 .gallery-template .draft figcaption span { color: #4a5866; }
+.gallery-min { margin-top: 12px; font-size: 14px; }
+.gallery-min summary { cursor: pointer; color: #4a5866; }
+.gallery-min .drafts { margin-top: 8px; }

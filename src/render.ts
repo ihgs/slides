@@ -67,14 +67,37 @@ export interface GallerySection {
   samples: { page: DeckPage; size: "min" | "max"; options: Record<string, string> }[];
 }
 
-/** 全テンプレートの見出しと自動生成の例を並べた一覧を作る。deck には samples の全ページを入れておくこと。 */
+/** 全テンプレートの見出しと自動生成の例を、ベースとセットごとのまとまりで並べた一覧を作る。deck には samples の全ページを入れておくこと。 */
 export function renderGallery(deck: Deck, library: Library, sections: GallerySection[], set?: string): RenderedDeck {
   const renderer = createRenderer(deck, library);
-  const groupName = (owner?: string) => (owner === undefined ? "ベース" : `カスタム（${escapeHtml(owner)}）`);
-  const toc = sections
-    .map(({ template: t, set: owner }) => `<li><a href="#t-${t.id}">${escapeHtml(t.name)}</a> <code>${t.id}</code>${owner !== undefined ? ` <span class="badge">${groupName(owner)}</span>` : ""}</li>`)
-    .join("\n");
-  const body = sections.map(({ template: t, set: owner, samples }) => {
+  // ベースを先に、セットは出てきた順に並べる
+  const groups = new Map<string, GallerySection[]>();
+  for (const section of sections) {
+    const key = section.set === undefined ? "base" : `set-${section.set}`;
+    groups.set(key, [...(groups.get(key) ?? []), section]);
+  }
+  const ordered = [...groups].sort(([a], [b]) => Number(b === "base") - Number(a === "base"));
+  const groupTitle = (key: string, list: GallerySection[]) => {
+    const owner = list[0]!.set;
+    if (owner === undefined) return { title: "ベース", note: "" };
+    const entry = library.sets.get(owner);
+    return {
+      title: `セット: ${escapeHtml(entry?.data.name ?? owner)} <code>${escapeHtml(owner)}</code>`,
+      note: entry ? `${escapeHtml(entry.data.use_when)}（テーマ: <code>${escapeHtml(entry.data.theme)}</code>）` : "",
+    };
+  };
+
+  let index = 0;
+  const figure = ({ page, size, options: values }: GallerySection["samples"][number]) => {
+    const label = Object.entries(values).map(([k, v]) => `${k}: ${escapeHtml(v)}`).join(", ");
+    return (
+      `<figure class="draft">\n<figcaption><b>${size === "max" ? "上限" : "最少"}</b><span>${label}</span></figcaption>\n` +
+      `<div class="draft-slide">\n${renderer.slide(page, index++, "a")}\n</div>\n</figure>`
+    );
+  };
+  const templateHtml = ({ template: t, samples }: GallerySection) => {
+    // ページ番号はテンプレートごとに 1 から振る
+    index = 0;
     const options = Object.entries(t.options ?? {}).map(
       ([name, o]) => `<code>${name}</code>: ${o.values.map((v) => (v === o.default ? `<b>${escapeHtml(v)}</b>` : escapeHtml(v))).join(" / ")}`,
     );
@@ -82,25 +105,38 @@ export function renderGallery(deck: Deck, library: Library, sections: GallerySec
       ["使うとき", escapeHtml(t.use_when)],
       ...(t.avoid_when ? [["避けるとき", escapeHtml(t.avoid_when)] as [string, string]] : []),
       ["役割", t.roles.map((r) => `<code>${r}</code>`).join(" ")],
-      ...(options.length > 0 ? [["options", `${options.join("<br>")}（太字が既定）`] as [string, string]] : []),
+      ...(options.length > 0 ? [["options", `${options.join("<br>")}<br>（太字が既定）`] as [string, string]] : []),
     ];
-    const figures = samples.map(({ page, size, options: values }, i) => {
-      const label = Object.entries(values).map(([k, v]) => `${k}: ${escapeHtml(v)}`).join(", ");
-      return (
-        `<figure class="draft">\n<figcaption><b>${size === "max" ? "上限" : "最少"}</b><span>${label}</span></figcaption>\n` +
-        `<div class="draft-slide">\n${renderer.slide(page, i, "a")}\n</div>\n</figure>`
-      );
-    });
+    const max = samples.filter((s) => s.size === "max");
+    const min = samples.filter((s) => s.size === "min");
     return (
-      `<section class="draft-page gallery-template" id="t-${t.id}">\n` +
-      `<h2>${escapeHtml(t.name)} <code>${t.id}</code> <span class="badge badge-${owner === undefined ? "base" : "custom"}">${groupName(owner)}</span></h2>\n` +
-      `<dl>\n${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("\n")}\n</dl>\n` +
-      `<div class="drafts">\n${figures.join("\n")}\n</div>\n</section>`
+      `<section class="gallery-template" id="t-${t.id}">\n<div class="gallery-info">\n` +
+      `<h3>${escapeHtml(t.name)} <code>${t.id}</code></h3>\n<dl>\n${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("\n")}\n</dl>\n</div>\n` +
+      `<div class="gallery-samples">\n<div class="drafts">\n${max.map(figure).join("\n")}\n</div>\n` +
+      `<details class="gallery-min">\n<summary>最少の例（${min.length}）</summary>\n<div class="drafts">\n${min.map(figure).join("\n")}\n</div>\n</details>\n` +
+      `</div>\n</section>`
+    );
+  };
+
+  const toc = ordered
+    .map(([key, list]) => {
+      const { title } = groupTitle(key, list);
+      const items = list.map(({ template: t }) => `<li><a href="#t-${t.id}">${escapeHtml(t.name)}</a> <code>${t.id}</code></li>`);
+      return `<div class="gallery-toc-group">\n<h2><a href="#g-${key}">${title}</a>（${list.length}）</h2>\n<ol>\n${items.join("\n")}\n</ol>\n</div>`;
+    })
+    .join("\n");
+  const body = ordered.map(([key, list]) => {
+    const { title, note } = groupTitle(key, list);
+    return (
+      `<section class="gallery-group" id="g-${key}">\n<h2>${title}（${list.length}）</h2>\n${note ? `<p>${note}</p>\n` : ""}` +
+      `${list.map(templateHtml).join("\n")}\n</section>`
     );
   });
   const head =
-    `<header class="gallery-head">\n<h1>テンプレートの一覧</h1>\n<p>${set !== undefined ? `セット: <code>${escapeHtml(set)}</code>（使えるテンプレートだけ）。` : ""}テーマ: <code>${escapeHtml(deckTheme(deck.outline.data, library) ?? "")}</code>。` +
-    `例の文章は自動生成（上限は最大の項目数と文字数、最少は必須の項目だけ）。図は仮枠。</p>\n<ol class="gallery-toc">\n${toc}\n</ol>\n</header>`;
+    `<header class="gallery-head">\n<h1>テンプレートの一覧</h1>\n<p>${set !== undefined ? `セット: <code>${escapeHtml(set)}</code>（使えるテンプレートだけ）。` : ""}` +
+    `テーマ: <code>${escapeHtml(deckTheme(deck.outline.data, library) ?? "")}</code>。` +
+    `例の文章は自動生成で、【 】は枠の名前（template.yaml のスロット）。上限は最大の項目数と文字数、最少は必須の項目だけ。図は仮枠。</p>\n` +
+    `<nav class="gallery-toc">\n${toc}\n</nav>\n</header>`;
   const css = ["drafts.css", "gallery.css"].map((name) => readFileSync(join(ROOT, "templates/common", name), "utf8")).join("\n\n");
   return renderer.finish([head, ...body].join("\n\n"), css);
 }
