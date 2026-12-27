@@ -5,7 +5,7 @@ summary: Agent Builder、Copilot Studio のエージェント 2 種類とワー�
 audience: 社内の推進担当と情報システム部門。Microsoft 365 は使っているが、Copilot Studio や Power Automate の違いは整理できていない
 goal: 業務の自動化に、どの機能を最初に試すかを自分で判断できるようになる
 tone: 見出し型。読んでもらう資料。落ち着いた、根拠を示す調子。機能は更新が速いので、各ページに出典と更新日を添える
-theme: default
+template_set: knowledge
 copyright: © 2026 ihgs
 status: approved
 open_questions:
