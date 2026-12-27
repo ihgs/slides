@@ -1,0 +1,5 @@
+version: 1
+page: tools-limits
+status: approved
+decision: MCP、REST API、Computer use の 3 つについて、公式ページに書かれた制限と注意を、種類ごとに並べるページ。種類どうしのつながりはない。「MCP と Computer use は生成型が必須」という共通点は、tools-map の図で示している。種類と制限の table か、3 列の cards が向く。図は使わない
+visuals: []

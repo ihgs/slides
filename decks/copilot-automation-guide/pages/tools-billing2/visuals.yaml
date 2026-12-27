@@ -1,0 +1,5 @@
+version: 1
+page: tools-billing2
+status: approved
+decision: 追加料金なしの条件と対象外、確認できていないことは、観点ごとの事実の並びで、要素どうしの関係を示す必要がない。図は使わない
+visuals: []

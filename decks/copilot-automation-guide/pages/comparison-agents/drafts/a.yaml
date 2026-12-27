@@ -7,7 +7,7 @@ slots:
     columns: [エージェント, 作る場所と管理, 外部サービス操作／公開先, 課金]
     rows:
       - [Agent Builder, "M365 Copilot／M365 管理", 外部操作不可／組織内と org カタログ, 割当ライセンス]
-      - [標準ハーネス, "Copilot Studio／Power Platform 環境", 外部操作は可／公開先は社内外, 従来の Copilot Studio ライセンス]
+      - [標準ハーネス, "Copilot Studio／Power Platform 環境", 外部操作は可／公開先は社内外, 従来ライセンス＋クレジット計測]
       - [Microsoft Copilot ハーネス, "Copilot Studio／Power Platform 環境", 外部操作は可／公開先は社内外, 使用量課金（Copilot クレジット）]
   sources:
     - name: Choose between Agent Builder and Copilot Studio
@@ -16,3 +16,6 @@ slots:
     - name: Compare Copilot Studio agent harnesses
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness
       date: 更新日 2026-12-21
+    - name: Billing rates and management
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+      date: 更新日 2026-12-04

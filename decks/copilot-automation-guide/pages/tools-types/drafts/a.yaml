@@ -1,0 +1,26 @@
+version: 1
+page: tools-types
+concept: コネクター 2 種類、フロー、プロンプトを 1 行ずつ説明し、フローの未確認点を別の行で断る案。
+template: rows2-src
+slots:
+  rows:
+    - label: 既製のコネクター
+      text: 【公式】Power Platform のコネクターを通して、Microsoft と Microsoft 以外の、何千ものサービスにつなぐ
+    - label: カスタムコネクター
+      text: 【公式】自分のサービスに、自分で定義したコネクターでつなぐ。エージェントが使うには、組織内で閲覧でき、共有されている必要がある
+    - label: エージェントフロー
+      text: 【公式】1 つ以上のアクションの流れを実行する。承認、振り分け、検証、レコード作成のような、予測できる処理に向く
+    - label: フローの UI 自動化
+      text: 【未確認】公式の原文は「UI の自動化で Web やデスクトップのアプリを直接使える」と書く。中身と Computer use との関係は記載なし
+    - label: プロンプト
+      text: 【公式】1 回のモデルへの指示を実行。変数で文書を差し込め、出力は文章か JSON。内蔵か Foundry のモデルを選べ、ライブラリに保存して共有できる
+  sources:
+    - name: Add tools to custom agents
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent
+      date: 更新日 2026-12-22
+    - name: Use agent tools to extend, automate, and enhance your agents
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agent-tools
+      date: 更新日 2026-12-25
+    - name: Use prompts to make your agent or agent flow perform specific tasks
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-prompt-node
+      date: 更新日 2026-09-13

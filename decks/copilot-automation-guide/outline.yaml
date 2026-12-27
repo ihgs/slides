@@ -26,12 +26,16 @@ open_questions:
   - Microsoft Copilot ハーネスと新しいワークフロー形式が、一般提供かプレビューか、公式ページで確認できていない
   - 更新日は Microsoft Learn のページのメタデータの日付で、本文の変更日とは限らない。サポート記事は月までの表示しかない
   - 日本語環境と日本のテナントでの提供状況は確認できていない
+  - 付録 C（標準ハーネスのツール）の出典の取得日は 2026-12-26。「ツールの選び方の指針」のページは、更新日が取得日の前日（2026-12-25）で、直前に変わった可能性がある
+  - 付録 C は、公式の 9 ページから整理した。Microsoft Copilot ハーネスのツール、Customer Conversation ハーネスのツール、コネクターごとの個別の仕様、MCP サーバーの作り方は、公式ページを読んでいないため扱わない
+  - REST API のツールはプレビュー。ほかのツールの一般提供かプレビューかは、公式ページに明記がないものがある
+  - ツールの課金（付録 C の「ツールの課金」）と、第 1 章の導入前の注意に書いたライセンスと容量との関係は、公式ページに記載がない
 
 pages:
   - id: cover
     role: cover
     title: Copilot の自動化機能 使い分けガイド
-    message: エージェントとワークフローを、調査日 2026-12-22（第 1 章）、2026-12-24（第 2 章）、2026-12-25（付録 A、B）時点で整理しました
+    message: エージェントとワークフローを、調査日 2026-12-22（第 1 章）、2026-12-24（第 2 章）、2026-12-25（付録 A、B）、2026-12-26（付録 C）時点で整理しました
     summary: 表題、調査日、副題（Agent Builder、Copilot Studio、Power Automate の比較）
     selected_draft: a
 
@@ -47,7 +51,7 @@ pages:
       - Microsoft Learn の更新日は、ページのメタデータ（updated_at）の日付
       - Microsoft サポート記事は月までの更新表示（2026 年 4 月）、ブログは公開日で、更新日とは性質が違う
       - 公式ページに書かれていないことは断定せず、「公式ページに記載なし」と示す
-      - 第 2 章の業務シナリオは、こちらで作った想定例。使う機能の説明と制約だけが公式ページにもとづく。第 2 章で追加した出典は取得日が 2026-12-24、付録 A、B で追加した出典は 2026-12-25
+      - 第 2 章の業務シナリオは、こちらで作った想定例。使う機能の説明と制約だけが公式ページにもとづく。第 2 章で追加した出典は取得日が 2026-12-24、付録 A、B で追加した出典は 2026-12-25、付録 C は 2026-12-26
     selected_draft: a
 
   - id: chapter1
@@ -164,14 +168,15 @@ pages:
   - id: comparison-agents
     role: content
     title: エージェントの機能差
-    message: エージェント 3 つは、作る場所、外部連携、公開先、課金で分かれます。
+    message: 3 つは、作る場所、公開先、課金で分かれます。標準の課金と容量の関係は未確認です（p.65）。
     summary: エージェント 3 つ（Agent Builder、標準ハーネス、Microsoft Copilot ハーネス）を横に並べた比較表。観点は作る場所、外部連携、公開先、課金と管理。公式ページに書かれていない欄は「公式ページに記載なし」とする
     key_points:
       - Agent Builder は Microsoft 365 Copilot の画面で作り、外部アクションは作れず、Microsoft 365 のエージェント管理で統制する。公開先は組織内の共有と org カタログ
       - Copilot Studio は Power Platform の環境とコネクターの管理で統制し、社内外のユーザーに出せる（公開先はハーネスによる）
-      - 標準ハーネスの課金は従来の Copilot Studio ライセンス、Microsoft Copilot ハーネスは使用量課金（Copilot クレジット）
+      - 標準ハーネスの課金は従来の Copilot Studio ライセンスのままで、使用量は Copilot クレジットで計測される（付録 C「ツールの課金」）。Microsoft Copilot ハーネスは使用量課金（Copilot クレジット）
       - 出典 Choose between Agent Builder and Copilot Studio｜https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience｜更新日 2026-11-16
       - 出典 Compare Copilot Studio agent harnesses｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness｜更新日 2026-12-21
+      - 出典 Billing rates and management｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management｜更新日 2026-12-04
     relations:
       - page: comparison-flows
         type: leads_to
@@ -279,8 +284,8 @@ pages:
     message: 課金と管理画面が機能ごとに違うため、導入前に管理者と確認が必要です。
     summary: 導入前に確認する、課金、管理、状態、提供地域の観点を示す。日本のテナントでの提供状況は未確認であることも伝える
     key_points:
-      - 課金、Agent Builder は、テナントに割り当てたライセンスで使える機能が決まる。標準ハーネスは従来の Copilot Studio ライセンス、Microsoft Copilot ハーネスと各ワークフローは Copilot クレジット、クラウドフローは Power Automate のライセンス
-      - エージェントフローをトピックから動かすと「クラシックの回答」1 回分、生成型で動かすと「自律的なアクション」1 回分とフローのアクション分を消費する
+      - 課金、Agent Builder は、テナントに割り当てたライセンスで使える機能が決まる。標準ハーネスは従来の Copilot Studio ライセンスのままで、使用量は Copilot クレジットで計測される。Microsoft Copilot ハーネスと各ワークフローは Copilot クレジット、クラウドフローは Power Automate のライセンス
+      - エージェントフローをトピックから動かすと「クラシックの回答」1 回分、生成型で動かすと「自律的なアクション」1 回分とフローのアクション分を消費する（このページには入りきらないので、付録 C の「ツールの課金（2）」に、確認できていないこととして載せる）
       - Copilot クレジットが尽きると、新しいフローの実行はブロックされる（実行中のものは完了する）。従量課金の有効化を検討する
       - 管理、Agent Builder は Microsoft 365 管理センター、Copilot Studio は Power Platform の環境とコネクターの管理
       - Workflows は DLP ポリシーに SharePoint、Approvals、Teams、Planner、Outlook などのコネクターを含める必要がある
@@ -289,6 +294,7 @@ pages:
       - 出典 Agent flows overview｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview｜更新日 2026-11-12
       - 出典 Choose between Agent Builder and Copilot Studio｜https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience｜更新日 2026-11-16
       - 出典 Get started with Workflows in Microsoft Copilot（Microsoft サポート記事）｜https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-workflows-in-microsoft-365-copilot｜更新表示 2026 年 4 月（月まで）
+      - 出典 Billing rates and management｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management｜更新日 2026-12-04
     selected_draft: a
 
   - id: chapter2
@@ -300,7 +306,7 @@ pages:
       - 凡例、【想定】はこちらで作った業務の設定。【公式】は公式ページで確認できた事実。【提案】はこちらの提案や整理で、公式の判断手順ではない。【未確認】は公式ページで確認できていないこと
       - 業務の設定（部署、課題、データ）は、こちらで作った想定例。実在の業務や公式の事例ではない
       - 使う機能の説明と制約は、公式ページで確認できたものだけ。確認できない設定は「公式ページに記載なし」と書く
-      - 第 2 章で追加した出典の取得日は 2026-12-24（第 1 章は 2026-12-22、付録 A、B は 2026-12-25）
+      - 第 2 章で追加した出典の取得日は 2026-12-24（第 1 章は 2026-12-22、付録 A、B は 2026-12-25、付録 C は 2026-12-26）
       - シナリオ 1、2 は 2 ページ、シナリオ 3〜5 は 3 ページ。1 ページ目は業務と機能の選び方、その後は設計（トリガー、作る順番）と、向かない点や制約
     relations:
       - page: cautions
@@ -587,14 +593,14 @@ pages:
     role: closing
     title: 最初の一歩
     message: 4 つの質問で候補を絞り、管理者への確認を済ませてから、小さく試しましょう。
-    summary: 選び方のページと導入前の注意のページを受けて、読者が次にとる行動をまとめる。新しい事実は足さない。管理者に確認する点と、試し方の提案を示す。付録 A と B の存在を 1 行で知らせる
+    summary: 選び方のページと導入前の注意のページを受けて、読者が次にとる行動をまとめる。新しい事実は足さない。管理者に確認する点と、試し方の提案を示す。付録 A、B、C の存在を 1 行で知らせる
     key_points:
       - 管理者に確認する 3 点、ライセンスと Copilot クレジットの容量、DLP と環境の設定、日本のテナントでの提供状況
       - 自分の業務を 1 つ選び、第 1 章の「選び方の道筋」の 4 つの質問に当てはめて、候補を 1〜2 機能に絞る（こちらの提案）
       - 状態がプレビューや Frontier の機能は、本番の業務に入れる前に、公式ページの最新の状態を確認する
       - 第 2 章の 5 本のうち、自分の業務に近い 1 本を選び、設計のページの「作る順番」と「向かない点」を当てはめて、試す範囲を決める（こちらの提案）
-      - 標準ハーネスのエージェントにナレッジを足すときは付録 A の「ナレッジソースの選び方」、トリガーを設定するときは付録 B を使う
-      - 見直し方は、出典一覧（6）のページに書いてある
+      - 標準ハーネスのエージェントにナレッジを足すときは付録 A の「ナレッジソースの選び方」、トリガーを設定するときは付録 B、ツールを足すときは付録 C を使う
+      - 見直し方は、出典一覧（8）のページに書いてある
     relations:
       - page: decision
         type: supports
@@ -608,6 +614,9 @@ pages:
       - page: appendix-b
         type: leads_to
         note: トリガーの設定は、付録 B で詳しく示す
+      - page: appendix-c
+        type: leads_to
+        note: ツールの種類と選び方は、付録 C で詳しく示す
     selected_draft: a
 
   - id: appendix
@@ -910,17 +919,288 @@ pages:
       - 【公式】課金と上限、ペイロード 1 回が、利用者のメッセージ 1 回と同じように処理され、Copilot クレジットで課金される（例、10 分ごとの Recurrence は 10 分ごと）。頻度が高いとクォータで制限される
       - 【公式】管理者の制御、管理者は環境でブロックでき、ソリューション対応のクラウドフロー共有がオンの環境でだけ追加できる。使えるトリガーは、データポリシーで決まる
       - 【公式】テストと公開、公開前は自動で動かず、過去のイベントを選んでテストできる。公開後は、イベントのたびに自動で動く。内容は「Edit in Power Automate」で後から変えられる
-      - 【未確認】課金について、第 1 章の導入前の注意（標準ハーネスは従来の Copilot Studio ライセンス）との関係は、公式ページに記載なし
+      - 【公式】課金のモデル、標準ハーネスは従来の Copilot Studio ライセンスのままで、使用量は Copilot クレジットで計測される（付録 C「ツールの課金」）
       - これは、エージェントフローのイベントトリガーとは別の機能。エージェントフローのトリガーは、付録 B では扱わない
       - 出典 Event triggers overview｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers-about｜更新日 2026-11-04
       - 出典 Add an event trigger｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-trigger-event｜更新日 2026-09-10
     selected_draft: a
 
+  - id: appendix-c
+    role: section
+    title: 付録 C 標準ハーネスのツール
+    message: 標準ハーネスのツールを、種類、設定、選び方、制限、課金で整理します。
+    summary: 付録 C の扉。対象が標準ハーネスのツールであること、取得日、凡例、扱わないものを示す
+    key_points:
+      - 位置づけは、参照用の付録。本編は第 2 章までで完結する
+      - 対象は、標準ハーネスのエージェントに追加するツール
+      - 【公式】読んだ公式の 9 ページは、すべて標準ハーネスの機能と明記している（課金のページは、料金表が標準ハーネス向けと明記）
+      - 出典の取得日は 2026-12-26
+      - 凡例は付録 A、B と同じ。【公式】は公式ページで確認した事実、【提案】はこちらの整理、【未確認】は確認できていないこと
+      - 扱わないもの、他のハーネスのツール、コネクターごとの個別の仕様、MCP サーバーの作り方、エージェントフローの中身（第 1 章で扱う）
+    selected_draft: a
+
+  - id: tools-map
+    role: content
+    title: ツールの全体像
+    message: ツールは 7 種類。エージェントが自動で選ぶ使い方と、トピックから呼ぶ使い方があります。
+    summary: 標準ハーネスのツール 7 種類と、ツールのような動きをする 2 つ、ツールの 2 通りの使い方、追加する場所を 1 枚で示す。種類ごとの詳しい説明は、次の 2 ページに任せる
+    key_points:
+      - 【公式】ツールは、エージェントが外部のシステムとやり取りするための部品。利用者の要求や、自律トリガーに応じて、エージェントが動く
+      - 【公式】7 種類、既製のコネクター、カスタムコネクター、エージェントフロー、プロンプト、REST API（プレビュー）、Model Context Protocol（MCP）、Computer use
+      - 【公式】ツールのような動きをするもの 2 つ、Azure Bot Service のスキル、クライアントツール
+      - 【公式】2 通りの使い方、生成型オーケストレーション（既定でオン）が、要求ごとに最適なツール、トピック、知識を自動で選ぶ。トピックのノードから、明示的に呼ぶ。クラシックでは、トピックだけが応答するが、トピックからツールは呼べる
+      - 【公式】ただし、MCP と Computer use は、生成型オーケストレーションが必須。MCP は、トピックから直接は呼べない（61 ページ目の制限と注意）。Computer use を、トピックから呼べるかは、読んだページに記載なし
+      - 【公式】追加する場所は、エージェントの「Tools」ページの「Add a tool」。「See all」で REST API とカスタムコネクターも選べる
+      - 出典 Add tools to custom agents｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent｜更新日 2026-12-22
+      - 出典 Use agent tools to extend, automate, and enhance your agents｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agent-tools｜更新日 2026-12-25
+    relations:
+      - page: tools-types
+        type: leads_to
+        note: 全体像のあと、種類ごとの説明を示す
+      - page: standard-orchestration
+        type: supports
+        note: 生成型とクラシックの違い（7 ページ目）が、ツールの使い方の違いになる
+    selected_draft: a
+
+  - id: tools-types
+    role: content
+    title: ツールの種類（1）コネクター、フロー、プロンプト
+    message: コネクター 2 種類、エージェントフロー、プロンプトの 4 種類を示します。
+    summary: 7 種類のうち、既製のコネクター、カスタムコネクター、エージェントフロー、プロンプトを、公式の説明で示す。エージェントフローの中身は、第 1 章に任せる
+    key_points:
+      - 【公式】既製のコネクター、Power Platform のコネクターを通して、Microsoft と Microsoft 以外の、何千ものサービスにつなぐ
+      - 【公式】カスタムコネクター、自分のサービスに、自分で定義した Power Platform のコネクターでつなぐ。エージェントが使うには、そのコネクターが組織内で閲覧でき、共有されている必要がある
+      - 【公式】エージェントフロー、1 つ以上のアクションの流れを実行する。承認、振り分け、検証、レコード作成のような、予測できる処理に向く。
+      - 【未確認】公式の原文は、エージェントフローが「UI の自動化で、エージェントが Web やデスクトップのアプリを直接使える」と書くが、その中身（デスクトップフローなど）と、Computer use との関係は、公式ページに記載なし
+      - 【公式】プロンプト、1 回のモデルへの指示を実行する。変数で文書などを差し込める。出力は文章か JSON。Copilot Studio 内蔵のモデルと、Microsoft Foundry のモデルを選べる。提供した知識を使い、データを分析するコードも作れる。プロンプトライブラリに保存され、ライフサイクル管理、ロールベースのアクセス制御、共有に対応する
+      - 出典 Add tools to custom agents｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent｜更新日 2026-12-22
+      - 出典 Use agent tools to extend, automate, and enhance your agents｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agent-tools｜更新日 2026-12-25
+      - 出典 Use prompts to make your agent or agent flow perform specific tasks｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-prompt-node｜更新日 2026-09-13
+    relations:
+      - page: tools-types2
+        type: leads_to
+        note: 残りの種類（REST API、MCP、Computer use など）を示す
+      - page: workflows
+        type: supports
+        note: エージェントフローの中身は、第 1 章（8 ページ目）で扱う
+    selected_draft: a
+
+  - id: tools-types2
+    role: content
+    title: ツールの種類（2）REST API、MCP、Computer use
+    message: REST API、MCP、Computer use を示します。REST API はプレビューです。
+    summary: 7 種類のうち、REST API、MCP、Computer use を、公式の説明で示す。ツールのような動きをする Azure Bot Service のスキルとクライアントツールは、次のページで示す。REST API はプレビュー
+    key_points:
+      - 【公式】REST API（プレビュー）、選んだ API のエンドポイントとメソッドを呼ぶ。OpenAPI の仕様（JSON の v2。v3 は自動で v2 に変換される）、認証の詳細、使う場面の説明の 3 つを渡す
+      - 【公式】MCP、MCP サーバーに接続し、そのツールとリソースを使う。つなぎ方は、オンボーディングウィザード（推奨）と、Power Apps のカスタムコネクター。認証は、なし、API キー、OAuth 2.0
+      - 【公式】Computer use、Windows のコンピューターで、Web サイトとデスクトップアプリを、画面のボタン、メニュー、入力で操作する。API がなくても動く。自然言語で指示する
+      - 出典 Extend your agent with tools from a REST API (preview)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-rest-api｜更新日 2026-12-21
+      - 出典 Connect your agent to an existing MCP server｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent｜更新日 2026-11-20
+      - 出典 Automate web and desktop apps with computer use｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use｜更新日 2026-12-05
+    relations:
+      - page: tools-types3
+        type: leads_to
+        note: 続いて、ツールのような動きの 2 つと、プラグインとの違いを示す
+    selected_draft: a
+
+  - id: tools-types3
+    role: content
+    title: ツールの種類（3）ツールのような動きと、プラグイン
+    message: スキルとクライアントツールは、ツールのように動きます。プラグインは別物です。
+    summary: ツールのような動きをする Azure Bot Service のスキルとクライアントツールと、名前が似ている Microsoft Copilot のプラグインとの違いを、公式の説明で示す
+    key_points:
+      - 【公式】Azure Bot Service のスキル、既存の Azure Bot Service の bot の、関連するツールのまとまりを使う。コードで作る。標準ハーネスの「スキル」はこれで、Microsoft Copilot ハーネスのエージェントスキルとは別物
+      - 【公式】クライアントツール、クライアントアプリにイベントのアクティビティを送り、アプリが動作して応答を返す
+      - 【公式】名前が似ているが別物、エージェントのツールは、作成者が Copilot Studio で管理する。Microsoft Copilot のプラグインは、スキル、MCP サーバーなどのツール、エージェントをまとめ、管理者が Microsoft 365 管理センターで管理する。対応する Copilot の画面で使える
+      - 出典 Add tools to custom agents｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent｜更新日 2026-12-22
+      - 出典 Configure Azure Bot Service skills｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-add-skills｜更新日 2026-11-17
+    relations:
+      - page: tools-config
+        type: leads_to
+        note: 種類のあと、ツールの設定と動きを示す
+    selected_draft: a
+
+  - id: tools-config
+    role: content
+    title: ツールの設定（1）詳細、入力、完了
+    message: 設定は、詳細、入力、完了の 3 つの区分です。説明が、使う場面を決めます。
+    summary: ツールの設定画面の 3 つの区分（詳細、入力、完了）を、既定値つきで示す。ツールが選ばれる条件、認証、上限は、次のページで示す。画面の操作手順は書かない
+    key_points:
+      - 【公式】詳細、名前と説明。説明は、生成型オーケストレーションが、ツールを使う場面を決めるのに使う。「エージェントが自分で使うことを許可」は、生成型が有効なら既定でオン。「実行前に利用者に確認」の既定はいいえ。認証は、利用者の資格情報（既定）か、作成者の資格情報
+      - 【公式】入力、既定は AI が会話から値を埋め、見つからなければ利用者に聞く。「Customize」で、表示名、解釈、再質問、検証を決められる。「Custom value」にすると、値、変数、Power Fx の式で決められる
+      - 【公式】完了、「応答しない」（既定。ツールの出力を、エージェントが自分の応答に含める）、「生成 AI で応答を書く」、「決まった応答を送る」、「アダプティブカードを送る」。リンクやカードを正確に再現したいときは、「決まった応答」かカードを使う。生成 AI の応答は、言い換えることがある
+      - 出典 Add tools to custom agents｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent｜更新日 2026-12-22
+    relations:
+      - page: tools-config2
+        type: leads_to
+        note: 3 つの区分のあと、ツールが選ばれる条件、認証、上限を示す
+    selected_draft: a
+
+  - id: tools-config2
+    role: content
+    title: ツールの設定（2）選ばれる条件、認証、上限
+    message: ツールは、名前、説明、会話の流れで選ばれます。認証の設定にも注意が要ります。
+    summary: エージェントがツールを選ぶ条件、不足する入力の集め方、認証（利用者の資格情報か作成者の資格情報）、ツール数の上限を示す
+    key_points:
+      - 【公式】ツールが選ばれる条件、ツールの名前と説明、会話の流れ、利用者の要求、入力と出力、すでに使ったツール
+      - 【公式】不足する入力は、ツールの説明をもとに、エージェントが質問を作って集める。質問ごとのノードは要らない。AI が書いた質問であることは、「会話の開始」のシステムトピックのメッセージなどで、利用者に知らせるとよい
+      - 【未確認】認証、読んだページは「認証がオンでないとツールは動かない」と書くが、エージェントの認証設定か、ツール個別の設定かは明記されていない
+      - 【公式】認証、ツールは利用者の文脈で動く。利用者の資格情報（利用者は見られるデータだけ得る）か、作成者の資格情報（共有のリソースや、利用者にアクセス権を持たせたくないとき）
+      - 【公式】上限、生成型では、1 つのエージェントに最大 128 個のツール。最良の結果には 25〜30 個を勧める。マルチエージェントでは、子エージェントごとに 128 個
+      - 【公式】ツールのオンとオフ、新しいツールは既定でオン。オフにすると、エージェントは使わないが、接続は残る
+      - 出典 Add tools to custom agents｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent｜更新日 2026-12-22
+    relations:
+      - page: tools-choice
+        type: leads_to
+        note: 設定のあと、ツールの選び方を示す
+    selected_draft: a
+
+  - id: tools-choice
+    role: content
+    title: 選び方（1）プロンプト、フロー、スキル
+    message: プロンプトは細かい出力、フローは 1 ターン、Azure Bot Service のスキルは複数ターンに向きます。
+    summary: プロンプトとオーケストレーターの使い分け、エージェントフローと Azure Bot Service のスキルの使い分けを、公式の説明で示す
+    key_points:
+      - 【公式】プロンプトかオーケストレーターか、オーケストレーターは、固定のシステムプロンプトとツールの説明で選ぶ。作成者はシステムプロンプトを編集できず、エージェントの指示で影響を与える。プロンプトは、書式、制約、論理を細かく制御できる。Foundry のモデル、Dataverse のグラウンディング、ファイル入力、コードインタープリターも使える
+      - 【公式】プロンプトが向く場面、文体の細かい指定や、長い報告から複数の項目を抜き出して関係づける複雑な抽出。一般的な推論、ツールの選択、軽い書式で足りるなら、オーケストレーター
+      - 【公式】エージェントフローか、Azure Bot Service のスキルか、フローは、エージェントの作成者が作る再利用できる部品で、単純な 1 ターンの操作（例、注文、注文状況）と、サーバー側の 1 ターンの動作に向く。スキルは、開発者が自分の環境で作って運用する部品で、複雑な複数ターンの操作（例、会議の設定、フライトの予約）と、サーバー側とクライアント側の両方のイベントに向く
+      - 【未確認】コネクター、カスタムコネクター、REST API、MCP のどれで外部サービスにつなぐかの使い分けは、確認した公式ページに記載なし。「スキル」は、Azure Bot Service のスキルのことで、Microsoft Copilot ハーネスのエージェントスキルとは別
+      - 出典 Use agent tools to extend, automate, and enhance your agents｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agent-tools｜更新日 2026-12-25
+      - 出典 Configure Azure Bot Service skills｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-add-skills｜更新日 2026-11-17
+    relations:
+      - page: tools-choice2
+        type: leads_to
+        note: 続いて、Computer use の選び方を示す
+    selected_draft: a
+
+  - id: tools-choice2
+    role: content
+    title: 選び方（2）Computer use：RPA か CUA か
+    message: 画面が安定し、速さが要るなら RPA。画面が変わりやすいなら CUA です。
+    summary: Computer use（コンピューターを使うエージェント、CUA）と、従来の RPA の違いと使い分けを、公式の説明で示す。動かす場所と CUA の動きは、次のページで示す
+    key_points:
+      - 【公式】RPA と CUA の違い、RPA はルールベースで、UI ツリーを使い、スクリプトで作り、決められたルールで判断する。CUA は LLM 主導で、視覚で操作し、自然言語で指示し、視覚をもとに自律的に判断し、視覚の手がかりで自己修正する
+      - 【公式】RPA を使うとき、UI が安定している。ルールが明確。速さが重要で大量。RPA のチームが担当する
+      - 【公式】「一般提供（GA）の機能だけが許される」ときも、RPA を使う。【未確認】誰が許すのかは、原文に記載なし
+      - 【公式】CUA を使うとき、UI が変わりやすい、多くのアプリがある。早く用意したい（RPA チームの待ちが長い）。見た目（グラフ、色、変わる配置）が重要。判断があいまいで、エージェントが考えて次の手を選ぶ
+      - 出典 Use agent tools to extend, automate, and enhance your agents｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agent-tools｜更新日 2026-12-25
+      - 出典 Automate web and desktop apps with computer use｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use｜更新日 2026-12-05
+    relations:
+      - page: tools-choice3
+        type: leads_to
+        note: 使い分けのあと、Computer use を動かす場所と、CUA の動きを示す
+    selected_draft: a
+
+  - id: tools-choice3
+    role: content
+    title: 選び方（3）Computer use を動かす場所
+    message: Computer use は、3 か所で動かせます。本番では、ホステッドブラウザーを勧めません。
+    summary: Computer use を動かす場所 3 種類と、CUA が 1 ステップごとに何をするかを、公式の説明で示す
+    key_points:
+      - 【公式】動かす場所 3 種類、ホステッドブラウザー（Web の自動化と、最初の試用に向く。本番では勧めない）、クラウド PC プール（Microsoft がホストし、Microsoft Entra 参加と Intune 登録を済ませた仮想マシン）、自分のマシン（組織が用意して管理）
+      - 【公式】CUA は、各ステップでスクリーンショットを撮り、次の動作を決めて実行することを繰り返す。スクリーンショットと推論の手順は、実行履歴で見られる
+      - 出典 Automate web and desktop apps with computer use｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use｜更新日 2026-12-05
+    relations:
+      - page: tools-limits
+        type: leads_to
+        note: 選び方のあと、種類ごとの制限と注意を示す
+    selected_draft: a
+
+  - id: tools-limits
+    role: content
+    title: ツールの制限（1）MCP、Computer use
+    message: MCP と Computer use は生成型が必須です。MCP はトピックから直接は呼べません。
+    summary: MCP と Computer use の、公式ページに書かれた制限と注意を示す。REST API、プロンプト、スキルの制限は、次のページで示す
+    key_points:
+      - 【公式】MCP、トピックから直接は呼べない。ツールの説明に文脈を足せない。生成型オーケストレーションが必須。Streamable だけに対応し、SSE は 2025 年 8 月以降は非対応。信頼できるサーバーだけにつなぐ。接続は Power Platform のコネクター経由なので、データポリシーの対象
+      - 【公式】Computer use、生成型オーケストレーションが必須。公開先が Microsoft Copilot（Teams の Copilot を含む）のエージェントは非対応（ハーネスではなく、公開先の話）。共同編集では接続を共有できない。作成者の資格情報の設定で共有すると、使う人が作成者のアクセスで動かせる
+      - 出典 Use agent tools to extend, automate, and enhance your agents｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agent-tools｜更新日 2026-12-25
+      - 出典 Connect your agent to an existing MCP server｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent｜更新日 2026-11-20
+      - 出典 Automate web and desktop apps with computer use｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use｜更新日 2026-12-05
+    relations:
+      - page: tools-limits2
+        type: leads_to
+        note: 続いて、REST API、プロンプト、スキルの制限を示す
+    selected_draft: a
+
+  - id: tools-limits2
+    role: content
+    title: ツールの制限（2）REST API、プロンプト、スキル
+    message: REST API はプレビューで、本番向けではありません。スキルには個数の上限があります。
+    summary: REST API、プロンプト、Azure Bot Service のスキルの、公式ページに書かれた制限を示す。個数の上限と、作成に要る SDK の版は、参照用として載せる
+    key_points:
+      - 【公式】REST API、プレビューで、本番向けではない。作成者の資格情報と Copilot Studio のライセンスが要る。説明が薄いと、エージェントが使う場面を決めにくいので、同義語も含めて詳しく書く
+      - 【公式】プロンプト、モデルは Azure OpenAI Service と Azure AI Foundry で動く。地域が限られ、使用量の上限や容量の制限がかかることがある。匿名（認証なし）のエージェントは、Dataverse のテーブルを知識にできない
+      - 【公式】Azure Bot Service のスキル、1 つのスキルのアクションは 100 個、1 つのアクションの入力と出力は各 25 個、1 つのエージェントのスキルは 100 個まで。マニフェストは 500 KB まで
+      - 【公式】スキルの作成は、Bot Framework SDK 4.12.0 以降か、Microsoft 365 Agents SDK 1.0.0 以降
+      - 出典 Use prompts to make your agent or agent flow perform specific tasks｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-prompt-node｜更新日 2026-09-13
+      - 出典 Configure Azure Bot Service skills｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-add-skills｜更新日 2026-11-17
+      - 出典 Extend your agent with tools from a REST API (preview)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-rest-api｜更新日 2026-12-21
+    relations:
+      - page: tools-shared
+        type: leads_to
+        note: 制限のあと、共有の Tools ページと管理を示す
+    selected_draft: a
+
+  - id: tools-shared
+    role: content
+    title: 共有の Tools ページと管理
+    message: 共有の Tools ページのツールは使い回せます。使えるツールは、管理者のポリシーで制限されます。
+    summary: 共有の Tools ページの仕組みと既知の制限、管理者によるツールのブロックを示す。プラグインとの違いは、55 ページ目の「ツールの種類（3）」で示す
+    key_points:
+      - 【公式】共有の Tools ページ（以前の Library ページの後継）で、環境内の複数のエージェントが使えるツールを作って管理する。作れる種類は、プロンプト、エージェントフロー、Computer use、MCP、カスタムコネクター、REST API。既製のコネクターは、エージェントの中から追加する
+      - 【公式】複数のエージェントに追加しても、元の部品（プロンプト、REST API、カスタムコネクター、エージェントフローなど）は同じ。エージェントごとの入力、出力、設定は、ラッパーで別に決められる
+      - 【公式】既知の制限、Tools ページからはツールを削除できない（エージェント側で削除する）。Computer use のツールは一覧に出ない。Power Apps、Power Automate、トピックで作ったプロンプトは出ない。REST API のツールを作ると、カスタムコネクターも作られる（仕様）
+      - 【公式】管理、管理者のガバナンスポリシー（Power Platform のデータポリシー）で、使えるツールとコネクターを制限できる。ブロックされたツールは「Add a tool」で選べず、情報アイコンでどのポリシーか見られる
+      - 出典 Use shared tools from the Tools page｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/library-add-actions｜更新日 2026-10-22
+      - 出典 Add tools to custom agents｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent｜更新日 2026-12-22
+    relations:
+      - page: tools-billing
+        type: leads_to
+        note: 管理のあと、ツールの課金（1）を示す
+    selected_draft: a
+
+  - id: tools-billing
+    role: content
+    title: ツールの課金（1）モデルと料金
+    message: 標準ハーネスのツールには、種類ごとに Copilot クレジットの料金表があります。
+    summary: 標準ハーネスのツールに関わる課金のモデルと、Copilot クレジットの料金（エージェントの動作、Computer use、エージェントフロー、AI ツール）を示す。標準ハーネスは従来のライセンスのままで、使用量はクレジットで計測される、という関係を先に示す。追加料金なしの条件と注意は、次のページで示す
+    key_points:
+      - 【公式】標準ハーネスのエージェントは、従来の Copilot Studio のライセンスモデルのまま（Compare Copilot Studio agent harnesses）。その使用量は、Copilot クレジットで計測される。Microsoft Copilot ハーネスは、AI の作成と使用が使用量課金で、別の課金。第 1 章の課金の説明も、この関係に合わせて直した
+      - 【公式】エージェントの動作は、1 回 5 クレジット
+      - 【公式】Computer use は、1 ステップ 5 クレジット（上位のモデルは 15 クレジット）。Microsoft 365 Copilot のライセンスの利用者でも、追加料金なしの対象外
+      - 【公式】エージェントフローは、100 アクションで 13 クレジット。エージェントフローのトリガーの実行も、1 アクションと同じ料金
+      - 【公式】AI ツール（プロンプト）、テキストと生成 AI のツールは、基本が 10 応答で 1 クレジット、標準が 10 応答で 15 クレジット、上位が 1,000 トークンで 10 クレジット。コンテンツ処理のツールは、1 ページで 8 クレジット
+      - 料金の数値は更新が速いので、取得日（2026-12-26）を確かめて使う
+      - 出典 Compare Copilot Studio agent harnesses｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness｜更新日 2026-12-21
+      - 出典 Billing rates and management｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management｜更新日 2026-12-04
+      - 出典 Automate web and desktop apps with computer use｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use｜更新日 2026-12-05
+    relations:
+      - page: tools-billing2
+        type: leads_to
+        note: 料金のあと、追加料金なしの条件と注意を示す
+    selected_draft: a
+
+  - id: tools-billing2
+    role: content
+    title: ツールの課金（2）追加料金なしと注意
+    message: 追加料金なしになるのは、条件を満たすときだけです。請求との関係は、確認できていません。
+    summary: Microsoft 365 Copilot のライセンスによる追加料金なしの条件と対象外、公平な利用の上限、持ち込みモデルの課金を示す。クレジットがライセンスの容量から引かれるのか別に請求されるのか、トピックから動かしたときの数え方は、確認できていないこととして示す
+    key_points:
+      - 【公式】Microsoft 365 Copilot のライセンスを持つ利用者が、その本人の認証で使うときは、エージェントの動作などは追加料金なし。エージェントフローは、「When an agent calls the flow」のトリガーのときだけ
+      - 【公式】対象外、自律的に動くとき（イベントトリガーなど）は、標準の料金。Computer use と Microsoft Copilot ハーネスも、この「追加料金なし」の対象外
+      - 【公式】公平な利用の上限がある。Foundry など、自分のモデルを持ち込む場合は、別に課金される
+      - 【未確認】計測されたクレジットが、従来ライセンスに含まれる容量から引かれるのか、別に請求されるのかは、読んだページに記載なし。管理者に確認する
+      - 【未確認】エージェントフローをトピックから動かしたときと、生成型で動かしたときの、クレジットの数え方は、読んだページに記載なし
+      - 出典 Billing rates and management｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management｜更新日 2026-12-04
+      - 出典 Automate web and desktop apps with computer use｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use｜更新日 2026-12-05
+    selected_draft: a
+
   - id: sources
     role: content
     title: 出典一覧（1）
-    message: 各ページの根拠は、次の公式ページです。30 件を 6 ページに分け、ここでは最初の 5 件を示します。
-    summary: 使った出典 30 件のうち、最初の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。残りは次のページ以降
+    message: 各ページの根拠は、次の公式ページです。39 件を 8 ページに分け、ここでは最初の 5 件を示します。
+    summary: 使った出典 39 件のうち、最初の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。残りは次のページ以降
     key_points:
       - Choose between Agent Builder and Copilot Studio｜Learn｜https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience｜2026-11-16
       - Agent Builder overview｜Learn｜https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/agent-builder｜2026-11-16
@@ -933,7 +1213,7 @@ pages:
     role: content
     title: 出典一覧（2）
     message: 次の 5 件です。ワークフローとエージェントフローの出典が中心です。
-    summary: 使った出典 30 件のうち、2 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）
+    summary: 使った出典 39 件のうち、2 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）
     key_points:
       - Understand orchestration patterns｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/understand-harnesses｜2026-11-24
       - Orchestrate agent behavior with generative AI｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions｜2026-11-10
@@ -946,7 +1226,7 @@ pages:
     role: content
     title: 出典一覧（3）
     message: 次の 5 件です。Power Automate、プライバシー、先行提供の機能の出典です。
-    summary: 使った出典 30 件のうち、3 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）
+    summary: 使った出典 39 件のうち、3 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）
     key_points:
       - Overview of cloud flows｜Learn｜https://learn.microsoft.com/en-us/power-automate/overview-cloud｜2026-12-02
       - Types of Power Automate licenses｜Learn｜https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types｜2026-09-22
@@ -959,7 +1239,7 @@ pages:
     role: content
     title: 出典一覧（4）
     message: 次の 5 件です。付録 A（標準ハーネスのナレッジソース）の出典の前半です。
-    summary: 使った出典 30 件のうち、4 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。取得日は 2026-12-25
+    summary: 使った出典 39 件のうち、4 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。取得日は 2026-12-25
     key_points:
       - Knowledge sources summary｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio｜2026-12-04
       - Add a public website as a knowledge source｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-public-website｜2026-09-30
@@ -972,7 +1252,7 @@ pages:
     role: content
     title: 出典一覧（5）
     message: 次の 6 件です。付録 A の出典の後半と、Microsoft Copilot ハーネスの出典です。
-    summary: 使った出典 30 件のうち、5 ページ目の 6 件の一覧（名前、種類、更新日、URL、使ったページ）
+    summary: 使った出典 39 件のうち、5 ページ目の 6 件の一覧（名前、種類、更新日、URL、使ったページ）
     key_points:
       - Add Copilot connectors as a knowledge source｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-connectors｜2026-12-04
       - Unstructured data as a knowledge source｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data｜2026-11-05
@@ -984,14 +1264,39 @@ pages:
 
   - id: sources-appendix3
     role: content
-    title: 出典一覧（6）と見直し方
-    message: 最後の 4 件です。更新日が調査日より新しい出典から見直してください。
-    summary: 使った出典 30 件のうち、最後の 4 件（付録 B のトリガー）の一覧（名前、種類、更新日、URL、使ったページ）。一覧の下に、見直すときの手順を添える
+    title: 出典一覧（6）
+    message: 付録 B の 4 件です。トリガーの出典を示します。
+    summary: 使った出典 39 件のうち、6 ページ目の 4 件（付録 B のトリガー）の一覧（名前、種類、更新日、URL、使ったページ）
     key_points:
       - Set topic triggers｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers｜2026-11-18
       - Event triggers overview｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers-about｜2026-11-04
       - Add an event trigger｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-trigger-event｜2026-09-10
       - Design effective trigger phrases｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/trigger-phrases-best-practices｜2026-11-24
-      - 見直し方、更新日が調査日（第 1 章の出典は 2026-12-22、第 2 章は 2026-12-24、付録 A、B は 2026-12-25）より新しい出典を探し、そのページを使っているスライドを読み直す
-      - 先に見直すのは、取得日と同じ日に更新されたページ（ナレッジソースの設定。取得の直前に変わった可能性がある）、公式の表に誤りが疑われるページ（Set topic triggers）、プレビューや Frontier と書かれた機能（新ワークフロー、Workflows、カスタムスキル）
+    selected_draft: a
+
+  - id: sources-appendix4
+    role: content
+    title: 出典一覧（7）
+    message: 付録 C の 6 件です。ツールの追加、選び方、種類ごとの出典を示します。
+    summary: 使った出典 39 件のうち、7 ページ目の 6 件（付録 C のツール）の一覧（名前、種類、更新日、URL、使ったページ）
+    key_points:
+      - Add tools to custom agents｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent｜2026-12-22
+      - Use agent tools to extend, automate, and enhance your agents｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agent-tools｜2026-12-25
+      - Use prompts to make your agent or agent flow perform specific tasks｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-prompt-node｜2026-09-13
+      - Extend your agent with tools from a REST API (preview)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-rest-api｜2026-12-21
+      - Automate web and desktop apps with computer use｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use｜2026-12-05
+      - Connect your agent to an existing MCP server｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent｜2026-11-20
+    selected_draft: a
+
+  - id: sources-appendix5
+    role: content
+    title: 出典一覧（8）と見直し方
+    message: 最後の 3 件です。更新日が調査日より新しい出典から見直してください。
+    summary: 使った出典 39 件のうち、最後の 3 件（付録 C のツール）の一覧（名前、種類、更新日、URL、使ったページ）。一覧の下に、見直すときの手順を添える
+    key_points:
+      - Use shared tools from the Tools page｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/library-add-actions｜2026-10-22
+      - Configure Azure Bot Service skills｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-add-skills｜2026-11-17
+      - Billing rates and management｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management｜2026-12-04
+      - 見直し方、更新日が調査日（第 1 章の出典は 2026-12-22、第 2 章は 2026-12-24、付録 A、B は 2026-12-25、付録 C は 2026-12-26）より新しい出典を探し、そのページを使っているスライドを読み直す
+      - 先に見直すのは、取得日の前日か当日に更新されたページ（ナレッジソースの設定、ツールの選び方の指針。取得の直前に変わった可能性がある）、公式の表に誤りが疑われるページ（Set topic triggers）、プレビューや Frontier と書かれた機能（新ワークフロー、Workflows、カスタムスキル、REST API のツール）
     selected_draft: a

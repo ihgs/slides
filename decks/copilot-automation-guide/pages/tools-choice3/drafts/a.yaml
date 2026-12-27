@@ -1,0 +1,18 @@
+version: 1
+page: tools-choice3
+concept: Computer use を動かす場所 3 種類と、CUA の動きを、4 枚のカードで並べる案。
+template: cards-src
+slots:
+  cards:
+    - heading: ホステッド ブラウザー
+      text: 【公式】Web の自動化と、最初の試用に向く。本番では勧めない
+    - heading: クラウド PC プール
+      text: 【公式】Microsoft がホストし、Entra 参加と Intune 登録を済ませた仮想マシン
+    - heading: 自分のマシン
+      text: 【公式】組織が用意して管理するマシン
+    - heading: CUA の動き
+      text: 【公式】各ステップで画面を撮り、次の動作を決めて実行する。履歴で見られる
+  sources:
+    - name: Automate web and desktop apps with computer use
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use
+      date: 更新日 2026-12-05

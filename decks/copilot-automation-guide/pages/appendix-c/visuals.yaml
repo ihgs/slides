@@ -1,0 +1,5 @@
+version: 1
+page: appendix-c
+status: approved
+decision: 付録の扉で、対象、取得日、凡例を示すだけのページ。扉のテンプレートがそのまま見せられ、図を足しても message は早く伝わらないため、図は使わない
+visuals: []

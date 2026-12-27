@@ -1,0 +1,20 @@
+version: 1
+page: tools-config2
+concept: ツールが選ばれる条件、入力の集め方、認証、上限、オンとオフを、1 行ずつ並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 選ばれる条件
+      text: 【公式】ツールの名前と説明、会話の流れ、利用者の要求、入力と出力、すでに使ったツール
+    - label: 不足する入力
+      text: 【公式】ツールの説明をもとに、エージェントが質問を作って集める。質問ごとのノードは要らない。AI が書いた質問であることは、「会話の開始」のメッセージなどで知らせるとよい
+    - label: 認証
+      text: 【公式】利用者の資格情報（見られるデータだけ得る）か、作成者の資格情報（共有のリソースなど）。【未確認】「認証がオンでないと動かない」の、どの認証設定かは記載なし
+    - label: 上限
+      text: 【公式】生成型では、1 つのエージェントに最大 128 個。最良の結果には 25〜30 個を勧める。マルチエージェントでは、子エージェントごとに 128 個
+    - label: オンとオフ
+      text: 【公式】新しいツールは既定でオン。オフにすると、エージェントは使わないが、接続は残る
+  sources:
+    - name: Add tools to custom agents
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent
+      date: 更新日 2026-12-22

@@ -1,0 +1,23 @@
+version: 1
+page: tools-billing2
+concept: 追加料金なしの条件と対象外、上限を示し、請求との関係の未確認を最後に断る案。
+template: rows2-src
+slots:
+  rows:
+    - label: 追加料金なし
+      text: 【公式】Microsoft 365 Copilot のライセンスの利用者が本人の認証で使うと、エージェントの動作などは追加料金なし。フローは「When an agent calls the flow」のときだけ
+    - label: 対象外
+      text: 【公式】自律的に動くとき（イベントトリガーなど）は、通常の料金。Computer use と Microsoft Copilot ハーネスも対象外
+    - label: 上限と持ち込み
+      text: 【公式】公平な利用の上限がある。Foundry など、自分のモデルを持ち込む場合は、別に課金される
+    - label: 請求との関係
+      text: 【未確認】計測されたクレジットが、従来ライセンスの容量から引かれるのか、別に請求されるのかは、記載なし。管理者に確認する
+    - label: 数え方
+      text: 【未確認】フローをトピックから動かしたときと、生成型で動かしたときの、クレジットの数え方は、記載なし
+  sources:
+    - name: Billing rates and management
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+      date: 更新日 2026-12-04
+    - name: Automate web and desktop apps with computer use
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use
+      date: 更新日 2026-12-05
