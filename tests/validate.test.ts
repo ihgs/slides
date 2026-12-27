@@ -39,6 +39,7 @@ describe("エラー", () => {
     ["outline から引き継ぐ文の文字数の超過", (d) => d.edit("outline.yaml", "title: 在庫照合の手作業が欠品の主因になっている", `title: ${"あ".repeat(41)}`), `${DRAFT} slots.title`],
     ["必須スロットを null にした", (d) => d.edit(DRAFT, "slots:", "slots:\n  title: null"), `${DRAFT} slots.title`],
     ["項目数の超過", (d) => d.edit(DRAFT, "  visual:", "    - text: 四\n    - text: 五\n  visual:"), `${DRAFT} slots.points`],
+    ["©表記の文字数の超過", (d) => d.edit("outline.yaml", "theme: default", `theme: default\ncopyright: ${"あ".repeat(41)}`), "outline.yaml copyright"],
     ["数値をそのまま書いた", (d) => d.edit(DRAFT, "text: 差異に気づくのは欠品の後", "text: 2026"), `${DRAFT} slots.points[2].text`],
     ["存在しないアイコン", (d) => d.edit(VISUALS, "[warehouse,", "[no-such-icon,"), `${VISUALS} visuals[0].icons[0]`],
     ["画像がない", (d) => d.edit(VISUALS, "visuals:", "visuals:\n  - { id: photo, kind: image, purpose: 現場を見せる, src: a.png, aspect: square, alt: 倉庫 }"), `${VISUALS} visuals[0].src`],

@@ -1,4 +1,4 @@
-.t-rows-src { padding-bottom: var(--sp-4); row-gap: var(--sp-4); grid-template-rows: auto minmax(0, 1fr) auto; }
+.t-rows-src { padding-bottom: var(--footer-space); row-gap: var(--sp-3); grid-template-rows: auto minmax(0, 1fr) auto; }
 
 .t-rows-src .rows { display: flex; flex-direction: column; }
 .t-rows-src .rows li {

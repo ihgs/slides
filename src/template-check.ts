@@ -5,7 +5,7 @@ import { emptyDir, writeHtml } from "./build.ts";
 import { checkLayout } from "./check.ts";
 import type { Deck, DeckPage } from "./deck.ts";
 import type { Issue } from "./issues.ts";
-import { loadLibrary, type Library } from "./library.ts";
+import { COPYRIGHT_MAX_CHARS, loadLibrary, type Library } from "./library.ts";
 import { ROOT } from "./paths.ts";
 import { renderDeck } from "./render.ts";
 import type { SlotDef, Template, Visual } from "./types.ts";
@@ -101,6 +101,7 @@ export function sampleDeck(
       audience: "検査用",
       goal: "検査用",
       theme,
+      copyright: `© ${filler(COPYRIGHT_MAX_CHARS - 1)}`,
       status: "approved" as const,
       pages: pages.map((p) => p.outline),
     }),

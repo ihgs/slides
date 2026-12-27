@@ -31,6 +31,7 @@ export interface Outline {
   duration_min?: number;
   tone?: string;
   theme: string;
+  copyright?: string;
   status: Approval;
   open_questions?: string[];
   pages: OutlinePage[];
@@ -81,4 +82,11 @@ export interface Template {
   roles: PageRole[];
   options?: Record<string, { values: string[]; default: string }>;
   slots: Record<string, SlotDef>;
+  footer?: Partial<Footer>;
+}
+
+export type FooterPosition = "left" | "center" | "right" | "none";
+export interface Footer {
+  page_number: FooterPosition;
+  copyright: FooterPosition;
 }

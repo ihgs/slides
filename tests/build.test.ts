@@ -45,6 +45,24 @@ describe("build", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  test("©表記は全ページに、ページ番号は表紙以外に、テンプレートの指定した位置で出す", () => {
+    const deck = copyDeck();
+    deck.edit("outline.yaml", "theme: default", "theme: default\ncopyright: © 2026 <Example>");
+    const html = buildDeck(deck.dir).output!.rendered.html;
+    const footers = [...html.matchAll(/<footer class="slide-footer">[\s\S]*?<\/footer>/g)].map((m) => m[0]);
+    expect(footers).toHaveLength(3);
+    expect(footers[0]).toBe('<footer class="slide-footer"><span class="copyright at-left">© 2026 &lt;Example&gt;</span></footer>');
+    expect(footers[1]).toBe(
+      '<footer class="slide-footer"><span class="copyright at-left">© 2026 &lt;Example&gt;</span><span class="page-number at-right">2</span></footer>',
+    );
+  });
+
+  test("©表記がなければ、ページ番号だけを出す", () => {
+    const html = buildDeck(copyDeck().dir).output!.rendered.html;
+    expect(html).not.toContain('class="copyright');
+    expect(html).toContain('<footer class="slide-footer"><span class="page-number at-right">3</span></footer>');
+  });
+
   test("null のスロットは表示しない", () => {
     const deck = copyDeck();
     deck.edit(DRAFT, "slots:", "slots:\n  lead: null");
@@ -117,7 +135,7 @@ describe("check --page", () => {
     const { issues, output } = await checkDeck(deck.dir, { page: "current-issue" });
     expect(issues.filter((i) => i.level === "error")).toEqual([]);
     expect(output!.html).toBe(join(deck.dir, "build/pages/current-issue/index.html"));
-    expect(output!.rendered.html).toContain('<span class="page-number">2</span>');
+    expect(output!.rendered.html).toContain('<span class="page-number at-right">2</span>');
     expect(readdirSync(output!.screenshots)).toEqual(["current-issue.png"]);
     expect(existsSync(join(deck.dir, "build/report.json"))).toBe(false);
   }, TIMEOUT);

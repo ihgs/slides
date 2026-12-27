@@ -5,7 +5,7 @@ import nunjucks from "nunjucks";
 import { visualFile, type Deck, type DeckPage } from "./deck.ts";
 import { embedIcon, embedSvg } from "./embed.ts";
 import { escapeHtml, richText } from "./html.ts";
-import type { Library } from "./library.ts";
+import { resolveFooter, type Library } from "./library.ts";
 import { ROOT } from "./paths.ts";
 import type { Draft, OutlinePage, SlotDef, Template } from "./types.ts";
 
@@ -119,7 +119,7 @@ function createRenderer(deck: Deck, library: Library) {
   return { result, slide, finish };
 
   function slide(page: DeckPage, index: number, draftId: string): string {
-    const { id, role } = page.outline;
+    const { id } = page.outline;
     const draft = page.drafts.get(draftId)!.data;
     const { dir, data: template } = library.templates.get(draft.template)!;
     if (!used.has(template.id)) {
@@ -130,8 +130,17 @@ function createRenderer(deck: Deck, library: Library) {
       slots: convertFields(template.slots, resolveSlots(template, draft, page.outline), page),
       options: resolveOptions(template, draft),
     });
-    const number = role === "cover" ? "" : `\n<span class="page-number">${index + 1}</span>`;
-    return `<section class="slide t-${template.id}" data-page="${id}" data-draft="${draftId}">\n${body.trim()}${number}\n</section>`;
+    return `<section class="slide t-${template.id}" data-page="${id}" data-draft="${draftId}">\n${body.trim()}${footer(template, index)}\n</section>`;
+  }
+
+  function footer(template: Template, index: number): string {
+    const { page_number: number, copyright } = resolveFooter(template);
+    const text = deck.outline.data.copyright;
+    const items = [
+      text !== undefined && copyright !== "none" ? `<span class="copyright at-${copyright}">${escapeHtml(text)}</span>` : "",
+      number !== "none" ? `<span class="page-number at-${number}">${index + 1}</span>` : "",
+    ].join("");
+    return items ? `\n<footer class="slide-footer">${items}</footer>` : "";
   }
 
   function finish(body: string, extraCss?: string): RenderedDeck {

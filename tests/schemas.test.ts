@@ -19,6 +19,7 @@ pages: [{ id: p, role: content, title: あ, message: あ, summary: あ, selected
 
 describe("outline", () => {
   test("正しい例", () => expect(problems(outlineSchema, OUTLINE)).toEqual([]));
+  test("©表記を書いた例", () => expect(problems(outlineSchema, OUTLINE + "copyright: © 2026 Example Inc.\n")).toEqual([]));
 
   test.each([
     ["version: 1", "version: 2", /^version: 1 にして/],
@@ -28,6 +29,7 @@ describe("outline", () => {
     ["status: draft", "status: done", /^status: draft \/ approved/],
     ["selected_draft: null", "selected_draft: abc", /^pages\.0\.selected_draft: .*英小文字 1 文字/],
     ["goal: あ", "duration_min: 0\ngoal: あ", /^duration_min: 0 より大きく/],
+    ["goal: あ", "copyright: ''\ngoal: あ", /^copyright: .*空白以外/],
   ])("%s → %s", (from, to, expected) => {
     expect(problems(outlineSchema, OUTLINE.replace(from, to))).toEqual([expect.stringMatching(expected)]);
   });
@@ -60,8 +62,18 @@ describe("visuals", () => {
 });
 
 describe("template", () => {
-  const template = (slots: string) =>
-    problems(templateSchema, `{ version: 1, id: t, name: あ, use_when: あ, roles: [content], slots: ${slots} }`);
+  const template = (slots: string, extra = "") =>
+    problems(templateSchema, `{ version: 1, id: t, name: あ, use_when: あ, roles: [content], slots: ${slots}${extra} }`);
+
+  test("フッターの位置", () => {
+    const slots = "{ a: { type: icon, required: true } }";
+    expect(template(slots, ", footer: { page_number: none, copyright: center }")).toEqual([]);
+    expect(template(slots, ", footer: {}")).toEqual([]);
+    expect(template(slots, ", footer: { page_number: top }")).toEqual([
+      "footer.page_number: left / center / right / none のどれかにしてください。",
+    ]);
+    expect(template(slots, ", footer: { logo: left }")).toEqual([expect.stringMatching(/^footer\.logo: 定義にない/)]);
+  });
 
   test("入れ子のスロット", () => {
     const slots = (max: string) =>

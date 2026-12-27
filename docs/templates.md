@@ -80,17 +80,32 @@ slots:
     required: true
     width: 600
     height: 460
+footer:                       # 省略可。下の既定値になる
+  page_number: right          # left | center | right | none
+  copyright: left             # left | center | right | none
 ```
 
-`use_when` と `avoid_when` は、`layout-designer` がテンプレートを選ぶときに読む。`max_chars` は全角を 1、半角を 0.5 と数える。`title` と `lead` は、それぞれ 1 行に収まる長さを上限にする。
+`use_when` と `avoid_when` は、`layout-designer` がテンプレートを選ぶときに読む。
 
+`footer` は、スライド下端の余白（`--slide-pad` の帯）に出すものの位置を決める。
+
+- `page_number`: ページ番号。既定は `right`
+- `copyright`: `outline.yaml` の `copyright`。既定は `left`。デッキに `copyright` がなければ出さない
+- `none` にすると出さない。`page_number` と `copyright` は同じ位置にできない（`none` どうしは可）
+- ベースの `cover` は `page_number: none`（©表記は出す）。ほかのベーステンプレートは既定値のまま
+- 下端の余白に本文を広げたいテンプレートは、`padding-bottom: var(--footer-space)` まで詰めてよい。`--footer-space` はフッターの高さと間隔から `templates/common/slide.css` で計算している
+- 中身は、ビルドが `<footer class="slide-footer">` として差し込む。テンプレートの側では書かない。背景色を変えたテンプレートでは、`style.css` で `.t-<ID> .slide-footer` の文字色だけを変えてよい（ベースの `cover` は `--c-on-primary`）
+
+`max_chars` は全角を 1、半角を 0.5 と数える。`title` と `lead` は、それぞれ 1 行に収まる長さを上限にする。
 
 `template-check <template-id>` は、定義から次の 2 種類の例を自動で作り、`options` の全組み合わせで描画して検査する。例を手で書く必要はない。
 
 - 最少: 必須のスロットだけを、最少の項目数と短い文字で埋める
 - 上限: すべてのスロットを、最大の項目数と上限の文字数で埋める
 
-検査するのは、はみ出しと、`visual` の枠が `width` `height` で宣言した大きさで描画されること。
+どちらの例も、©表記は上限の 40 字で埋める。
+
+検査するのは、はみ出しと、フッターが本文の要素に重ならないことと、`visual` の枠が `width` `height` で宣言した大きさで描画されること。
 
 ### テンプレートの一覧
 
@@ -119,7 +134,7 @@ slots:
 
 ## template.html
 
-- Nunjucks で書き、スライド 1 枚の中身だけを出力する。外側の `<section class="slide t-<template-id>">` とページ番号はビルド側で付ける。
+- Nunjucks で書き、スライド 1 枚の中身だけを出力する。外側の `<section class="slide t-<template-id>">` とフッター（ページ番号、©表記）はビルド側で付ける。フッターの位置は `template.yaml` の `footer` で指定する。
 - `slots.<名前>` と `options.<名前>` を参照できる。スロットの値は、ビルド側で型に応じた HTML（書式付きの文字、埋め込み SVG、アイコン）に変換済みなので、`{{ slots.title }}` と書くだけでよい。
 - タイトルとリード文は、共通の部品 `{% include "common/header.html" %}` を使う。
 - 高さに限りがある領域には `data-fit` 属性を付ける。`check` は、この領域から中身がはみ出していないかを調べる。

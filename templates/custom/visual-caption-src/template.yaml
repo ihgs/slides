@@ -19,7 +19,7 @@ slots:
     type: visual
     required: true
     width: 1168
-    height: 360
+    height: 348
   caption:
     type: text
     required: true

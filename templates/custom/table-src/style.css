@@ -1,4 +1,4 @@
-.t-table-src { padding-bottom: var(--sp-4); row-gap: var(--sp-4); grid-template-rows: auto minmax(0, 1fr) auto; }
+.t-table-src { padding-bottom: var(--footer-space); row-gap: var(--sp-3); grid-template-rows: auto minmax(0, 1fr) auto; }
 
 .t-table-src table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: var(--fs-small); line-height: 1.4; }
 .t-table-src th, .t-table-src td { padding: 6px 12px; text-align: left; border-bottom: 1px solid var(--c-border); word-break: auto-phrase; }

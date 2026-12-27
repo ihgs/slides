@@ -1,4 +1,4 @@
-.t-rows2-src { padding-bottom: var(--sp-4); row-gap: var(--sp-4); grid-template-rows: auto minmax(0, 1fr) auto; }
+.t-rows2-src { padding-bottom: var(--footer-space); row-gap: var(--sp-3); grid-template-rows: auto minmax(0, 1fr) auto; }
 
 .t-rows2-src .rows { display: flex; flex-direction: column; }
 .t-rows2-src .rows li {
@@ -6,7 +6,7 @@
   grid-template-columns: 280px minmax(0, 1fr);
   column-gap: var(--sp-4);
   align-items: start;
-  padding: calc(var(--sp-2) * 0.75) 0;
+  padding: calc(var(--sp-1) * 1.25) 0;
   border-top: 1px solid var(--c-border);
 }
 .t-rows2-src .rows li:last-child { border-bottom: 1px solid var(--c-border); }

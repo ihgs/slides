@@ -1,4 +1,4 @@
-.t-sources-list { padding-bottom: var(--sp-4); row-gap: var(--sp-3); grid-template-rows: auto minmax(0, 1fr) auto; }
+.t-sources-list { padding-bottom: var(--footer-space); row-gap: var(--sp-3); grid-template-rows: auto minmax(0, 1fr) auto; }
 
 .t-sources-list .entries { display: flex; flex-direction: column; }
 .t-sources-list .entries li {

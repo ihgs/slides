@@ -9,3 +9,4 @@
 .t-cover .subtitle { margin-top: var(--sp-4); font-size: var(--fs-body); }
 .t-cover .meta { font-size: var(--fs-lead); }
 .t-cover strong { color: inherit; }
+.t-cover .slide-footer { right: calc(var(--slide-pad) * 1.6); left: calc(var(--slide-pad) * 1.6); color: var(--c-on-primary); }

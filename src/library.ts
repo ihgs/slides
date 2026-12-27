@@ -3,8 +3,16 @@ import { basename, join } from "node:path";
 import type { Issue } from "./issues.ts";
 import { ROOT } from "./paths.ts";
 import { templateSchema } from "./schemas.ts";
-import type { SlotDef, Template } from "./types.ts";
+import type { Footer, SlotDef, Template } from "./types.ts";
 import { readYaml, type YamlFile } from "./yaml-file.ts";
+
+/** outline.yaml の copyright の文字数の上限。template-check の例もこの長さで埋める */
+export const COPYRIGHT_MAX_CHARS = 40;
+
+/** template.yaml の footer に既定値を補う。 */
+export function resolveFooter(template: Template): Footer {
+  return { page_number: "right", copyright: "left", ...template.footer };
+}
 
 export interface Library {
   templates: Map<string, { dir: string; data: Template }>;
@@ -72,6 +80,12 @@ function checkLimits(template: YamlFile<Template>): Issue[] {
     }
   };
   visit(template.data.slots, ["slots"]);
+  const footer = resolveFooter(template.data);
+  if (footer.page_number !== "none" && footer.page_number === footer.copyright) {
+    issues.push(
+      template.issue("error", ["footer", "page_number"], `copyright と同じ位置（${footer.copyright}）です。別の位置か none にしてください。`),
+    );
+  }
   return issues;
 }
 

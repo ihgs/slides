@@ -96,6 +96,16 @@
 
 完了条件: ベースを変更せずに、会話だけで追加したテンプレートとテーマが使える。
 
+## M7 の後の追加: フッター
+
+- [x] 仕様（`outline.yaml` の `copyright`、`template.yaml` の `footer`）
+- [x] スキーマ、`src/types.ts`、テスト
+- [x] ビルド（フッターの差し込み、表紙の番号をテンプレートの設定に移す）
+- [x] 検査（フッターと本文の重なり、`template-check` の例への©表記）
+- [x] `examples/` の更新と目視確認（`template-gallery` に©表記を入れた）
+- [x] `slide-template` スキルに `footer` の説明を追加
+- [x] 出典つきのカスタムテンプレート（`*-src` `sources-list`）の出典欄を©表記の上に移した。下端の余白は `--footer-space` まで詰め、文字数と項目数の上限は変えていない。`copilot-automation-guide` に©表記を入れた複製で `check` が通ることを確認した
+
 ## 決定事項
 
 | 内容 | 決定 |

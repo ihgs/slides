@@ -60,6 +60,20 @@ describe("template-check が見つける問題", () => {
   test("存在しないテンプレート", async () => {
     expect((await checkTemplate("none")).issues[0]?.message).toMatch(/使えるもの: .*bullets/);
   });
+
+  test("ページ番号と©表記を同じ位置にした", () => {
+    const library = customLibrary("template.yaml", "slots:", "footer: { page_number: left }\nslots:");
+    expect(library.issues).toEqual([
+      expect.objectContaining({ path: "footer.page_number", message: expect.stringMatching(/copyright と同じ位置/) }),
+    ]);
+  });
+
+  test("本文がフッターに重なる", async () => {
+    const library = customLibrary("style.css", ".t-my-visual .body {", ".t-my-visual .header { position: absolute; left: 0; bottom: 0; }\n.t-my-visual .body {");
+    const { issues } = await checkTemplate("my-visual", library);
+    expect(issues.length).toBeGreaterThan(0);
+    expect(issues.every((i) => /フッター（©表記）に重なって/.test(i.message))).toBe(true);
+  }, TIMEOUT);
 });
 
 // カスタムテンプレートはユーザーが slide-template で増やすものなので、見本で網羅する対象はベースだけにする

@@ -3,7 +3,8 @@ import { basename, join } from "node:path";
 import { loadDeck, visualFile, type Deck, type DeckPage } from "./deck.ts";
 import { iconExists } from "./icons.ts";
 import type { Issue } from "./issues.ts";
-import { listDirs, listFiles, loadLibrary, type Library } from "./library.ts";
+import { COPYRIGHT_MAX_CHARS, listDirs, listFiles, loadLibrary, type Library } from "./library.ts";
+import { countChars } from "./text.ts";
 import { checkSlots } from "./slots.ts";
 import { checkSvg, MIN_FONT_SIZE, unknownIcon, type SvgInfo } from "./svg.ts";
 import type { Draft } from "./types.ts";
@@ -31,6 +32,9 @@ function checkOutline(deck: Deck, library: Library, issues: Issue[]): void {
 
   if (data.id !== basename(deck.dir)) add("error", ["id"], `ディレクトリ名と同じ "${basename(deck.dir)}" にしてください。`);
   if (!library.themes.has(data.theme)) add("error", ["theme"], notFound("テーマ", data.theme, library.themes.keys()));
+  if (data.copyright !== undefined && countChars(data.copyright) > COPYRIGHT_MAX_CHARS) {
+    add("error", ["copyright"], `${countChars(data.copyright)} 字あります。${COPYRIGHT_MAX_CHARS} 字以内に短くしてください（全角を 1、半角を 0.5 と数える）。`);
+  }
   data.open_questions?.forEach((question, i) =>
     add("warning", ["open_questions", i], `未確認の事項が残っています: ${question}`),
   );

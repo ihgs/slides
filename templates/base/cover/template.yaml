@@ -3,6 +3,8 @@ id: cover
 name: 表紙
 use_when: 資料の最初のページ
 roles: [cover]
+footer:
+  page_number: none
 slots:
   title:
     type: text
