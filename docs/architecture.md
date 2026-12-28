@@ -108,7 +108,7 @@ slide-generator/
 │   ├── base/<theme-id>/theme.css
 │   └── custom/<theme-id>/theme.css
 ├── examples/
-│   ├── decks/                # 検証とビルドのテストに使う完成例
+│   ├── decks/                # 検証とビルドのテストに使う完成例（inventory-renewal）
 │   └── briefs/               # スキルの動作確認に使う依頼文
 └── decks/                    # ユーザーが作るスライド
 ```

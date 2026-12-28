@@ -1,7 +1,0 @@
-version: 1
-page: cover
-concept: 簡潔な表紙
-template: cover
-slots:
-  subtitle: 探す時間を減らし、知見を使い回せる職場へ
-  meta: テンプレートの見本（内容と数値は架空）

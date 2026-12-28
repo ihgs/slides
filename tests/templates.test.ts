@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, onTestFinished, test } from "vitest";
@@ -7,11 +7,9 @@ import { loadLibrary } from "../src/library.ts";
 import { ROOT } from "../src/paths.ts";
 import { checkTemplate } from "../src/template-check.ts";
 import { checkTheme, checkThemeFile } from "../src/theme-check.ts";
-import { validateDeck } from "../src/validate.ts";
-import { copyDeck, MY_EXAMPLES, SAMPLE, writeSet } from "./helpers.ts";
+import { copyDeck, MY_EXAMPLES, writeSet } from "./helpers.ts";
 
 const TIMEOUT = 60_000;
-const GALLERY = join(ROOT, "examples/decks/template-gallery");
 
 
 describe("ベーステンプレートは、最少でも上限でも枠に収まる", () => {
@@ -105,18 +103,12 @@ describe("template-check が見つける問題", () => {
   }, TIMEOUT);
 });
 
-// カスタムテンプレートはユーザーが slide-template で増やすものなので、見本で網羅する対象はベースだけにする
-test("見本のデッキは検証を通り、サンプルと合わせて全ベーステンプレートを使っている", () => {
-  expect(validateDeck(GALLERY)).toEqual([]);
-  const used = [GALLERY, SAMPLE].flatMap((dir) =>
-    readdirSync(join(dir, "pages"), { recursive: true, encoding: "utf8" })
-      .filter((name) => /drafts\/\w\.yaml$/.test(name))
-      .map((name) => /^template: (.+)$/m.exec(readFileSync(join(dir, "pages", name), "utf8"))?.[1]),
-  );
+// 見本は examples.yaml に置き、gallery で一覧にする。カスタムは slide-template で増やすものなので、必須にするのはベースだけ
+test("全ベーステンプレートに examples.yaml がある", () => {
   const baseDir = join(ROOT, "templates", "base");
-  const base = [...loadLibrary().templates].filter(([, t]) => t.dir.startsWith(baseDir)).map(([id]) => id);
-  expect(base).toContain("agenda");
-  expect([...new Set(used)].filter((id) => base.includes(id ?? "")).sort()).toEqual(base.sort());
+  const base = [...loadLibrary().templates].filter(([, t]) => t.dir.startsWith(baseDir));
+  expect(base.map(([id]) => id)).toContain("agenda");
+  expect(base.filter(([, t]) => !existsSync(join(t.dir, "examples.yaml"))).map(([id]) => id)).toEqual([]);
 });
 
 describe("ドラフトの比較", () => {

@@ -66,7 +66,7 @@ base: [cover, section, closing, bullets]  # 一緒に使うベーステンプレ
 | `table` | 表 | `title` `lead` `table` |
 | `closing` | まとめと次の行動 | `title` `lead` `points`（1〜4） `next_actions`（1〜3） |
 
-全テンプレートの見本は `examples/decks/template-gallery`（`text-visual` は `inventory-renewal`）にある。カスタムを含めた全テンプレートを 1 枚の HTML で見比べるときは `gallery` を使う（「テンプレートの一覧」）。
+各テンプレートの見本は、そのディレクトリの `examples.yaml` に書く。カスタムを含めた全テンプレートの見本を 1 枚の HTML で見比べるときは `gallery` を使う（「テンプレートの一覧」）。
 
 選び方の目安
 

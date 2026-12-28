@@ -123,6 +123,7 @@
 - [x] ベーステンプレート 13 個の `examples.yaml`（最小と最大）
 - [x] `slide-template` スキルで、カスタムのテンプレートにも例を書く
 - [x] `knowledge` セットの 11 個の `examples.yaml`（最小と最大）
+- [x] 見本デッキ `examples/decks/template-gallery` を廃止し、見本を `examples.yaml` と `gallery` に一本化した（全ベーステンプレートに `examples.yaml` があることをテストで確かめる）。PDF 化の試作 `examples/spike/` は `tests/fixtures/spike/` に移した
 
 ## 決定事項
 

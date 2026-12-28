@@ -15,7 +15,7 @@ afterAll(async () => {
 describe("htmlToPdf", () => {
   test("試作の HTML を、16:9 の 1 ページで Noto Sans JP を埋め込んだ PDF にする", async () => {
     const out = join(dir, "spike.pdf");
-    await htmlToPdf(resolve("examples/spike/index.html"), out);
+    await htmlToPdf(resolve("tests/fixtures/spike/index.html"), out);
     const pdf = (await readFile(out)).toString("latin1");
     expect(pdf.startsWith("%PDF-")).toBe(true);
     expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(1);

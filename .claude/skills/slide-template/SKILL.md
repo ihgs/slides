@@ -28,7 +28,7 @@ description: ユーザーと会話しながら、カスタムのテンプレー�
 | 両方 | テーマとテンプレートを別々に作る |
 | 用途ごとに、使うテンプレートとテーマをまとめたい | **テンプレートセット** |
 
-先に、ベースで足りないかを確かめる。`docs/templates.md` の一覧、`examples/decks/template-gallery` の見本、`templates/base/*/template.yaml` の `use_when` を見て、既存のテンプレートと `options` で表せるなら、そのことを伝えて、作らずに済ませる。「見た目だけの違い」はテーマで足りることが多い。
+先に、ベースで足りないかを確かめる。`docs/templates.md` の一覧、`npm run slide -- gallery` の一覧（各テンプレートの `examples.yaml` の例）、`templates/base/*/template.yaml` の `use_when` を見て、既存のテンプレートと `options` で表せるなら、そのことを伝えて、作らずに済ませる。「見た目だけの違い」はテーマで足りることが多い。
 
 次のものは、このスキルでは作れない。できないと伝え、代わりの案を示す。
 
@@ -46,7 +46,7 @@ description: ユーザーと会話しながら、カスタムのテンプレー�
 
 - `name` と `use_when`: どんな資料に使うセットか。`slide-outline` がセットを選ぶときに読むので、用途と読み手を具体的に書く
 - `theme`: このセットで使うテーマ。ベースのもの、または手順 4 で作るもの
-- `base`: 一緒に使うベーステンプレート。`examples/decks/template-gallery` の見本を見せながら、用途に合うものを選んでもらう。カスタムで置き換えるもの（表紙を独自にするなど）は外す。迷うなら `all`
+- `base`: 一緒に使うベーステンプレート。`npm run slide -- gallery` の一覧を見せながら、用途に合うものを選んでもらう。カスタムで置き換えるもの（表紙を独自にするなど）は外す。迷うなら `all`
 
 書いたら `npm run slide -- gallery --set <セット ID>` を実行し、出力された HTML でセットの中身を一緒に確かめる。
 

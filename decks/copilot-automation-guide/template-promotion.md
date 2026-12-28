@@ -55,7 +55,7 @@
    - `sources` の件数、文字数の上限を超えるとエラーになり、メッセージにファイル、項目、直し方が入る。
    - 同じ入力から同じ HTML が出る。
 6. **実装する。** 手順 3 の変更を `templates/base/` に入れる。`rows` は `templates/base/rows/` に新しく作る。カスタムの 5 つを、`templates/base/` に移すか、方式 A なら削除する。
-7. **目で確認する。** `npm run slide -- template-check <ID>` を、変更した全テンプレートで実行する。最少と上限のスクリーンショットを開いて見る。`examples/decks/template-gallery` に `sources` の例を足してビルドし、全ページを見る。
+7. **目で確認する。** `npm run slide -- template-check <ID>` を、変更した全テンプレートで実行する。最少と上限のスクリーンショットを開いて見る。変更したテンプレートの `examples.yaml` に `sources` の例を足し、`npm run slide -- gallery` で全テンプレートを見る。
 8. **この資料を移行する。** `decks/copilot-automation-guide/pages/*/drafts/*.yaml` の `template:` を、`-src` なしの ID に書き換える。`sources` はそのまま使えるようにする。移行後に `npm run slide -- validate` と `check` を通す。
 9. **記録する。** `docs/templates.md` のベーステンプレートの一覧と選び方の目安、`docs/roadmap.md` の進捗、`docs/architecture.md` の「設計判断」（出典を共通スロットにした理由）を更新する。
 
