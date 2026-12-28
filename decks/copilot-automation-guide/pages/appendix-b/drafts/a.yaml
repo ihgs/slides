@@ -8,7 +8,7 @@ slots:
     - mark: 対象
       text: 標準ハーネスのトピックのトリガーと、イベントトリガー
     - mark: 除外
-      text: フローのトリガー、システムトピック、他のハーネス
+      text: フローのトリガー、システムトピック、Customer Conversation
     - mark: 【公式】
       text: 公式ページで確認した事実
     - mark: 【提案】

@@ -1,0 +1,5 @@
+version: 1
+page: tools-copilot-harness
+status: approved
+decision: 付録 A の最後のページ（Microsoft Copilot ハーネスのナレッジ）と同じ形にそろえ、5 つの観点を見出しと 2 行の説明で並べる。対応表の「対応」「予定」「未対応」を色の塗り分けで見せる案もあるが、色だけで意味を持たせないため、図にはしない
+visuals: []

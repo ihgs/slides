@@ -1,0 +1,27 @@
+version: 1
+page: trigger-copilot-harness
+concept: 付録 A の最後のページと同じ形で、5 つの観点を見出しと 2 行の説明で並べる。種類の対応、トリガーの種類、フック、公開と課金、公式に記載がないこと。
+template: rows2-src
+slots:
+  lead: 自律的な起動はどちらも対応し、トピックはフックに替わります。
+  rows:
+    - label: 種類の対応
+      text: 【公式】自律的な起動は、どちらも対応。意図で動くトピックと、メッセージの受信などのシステムトリガーは、Microsoft Copilot ではフックに替わる
+    - label: トリガーの種類
+      text: 【公式】会話は「Chat with the agent」（Copilot、Teams）。イベントは定時と、Outlook、OneDrive、OneNote、SharePoint の新しい項目。Agents SDK、MCP と A2A（プレビュー）も
+    - label: フック
+      text: 【公式】会話の開始、メッセージの送信、エラー、ツールの実行前、実行後、失敗のときに、ワークフローを毎回動かす。ツールを実行前に止められるのは、実行前のフックだけ
+    - label: 公開と課金
+      text: 【公式】チャネルのページはなく、Teams と Copilot は「Chat with the agent」に自動で変わった。公開まで自律では動かず、過去のイベントで試せる。自律の分は課金される
+    - label: 公式に記載なし
+      text: 【未確認】トリガーの数や頻度の上限、データポリシーによる制御、フックの時間切れまでの長さ。トリガー全体がプレビューか（概要のページはプレビューと書く）
+  sources:
+    - name: About agents powered by the Microsoft Copilot harness
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview
+      date: 更新日 2026-12-22
+    - name: Add triggers to an agent (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger
+      date: 更新日 2026-12-22
+    - name: Hooks (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/hooks-overview
+      date: 更新日 2026-12-21

@@ -1,0 +1,27 @@
+version: 1
+page: tools-copilot-harness
+concept: 付録 A の最後のページと同じ形で、5 つの観点を見出しと 2 行の説明で並べる。種類の対応、こちらだけの機能、追加のしかた、制限と認証、公式に記載がないこと。
+template: rows2-src
+slots:
+  lead: 主なツールは同じで、プロンプトがスキルに替わります。
+  rows:
+    - label: 種類の対応
+      text: 【公式】コネクター、MCP、ワークフロー、接続したエージェントは、どちらも対応。Computer use は Microsoft Copilot では「予定」。プロンプトは未対応で、スキルに替わる
+    - label: こちらだけの機能
+      text: 【公式】スキルと Bash コンテナー（標準にないツールやライブラリを使える）は、Microsoft Copilot だけ。コードインタープリターは、標準はオプトイン、こちらは組み込み
+    - label: 追加のしかた
+      text: 【公式】「Build」タブの「Plugins」から、コネクター、ワークフロー、スキルを選んで追加する。エージェントは、ツールの説明を読んで、いつ呼ぶかを決める
+    - label: 制限と認証
+      text: 【公式】エージェントが作るファイルは 1 件 10 MB まで。手動またはカスタムの認証は未対応。データポリシーで止めたツールは選べず、公開や実行が失敗することがある
+    - label: 公式に記載なし
+      text: 【未確認】REST API のツールを使えるか、ツールの総数の上限、ツールごとの料金、Bash コンテナーで何ができるか、スキルの注記「GH agents only」の意味
+  sources:
+    - name: About agents powered by the Microsoft Copilot harness
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview
+      date: 更新日 2026-12-22
+    - name: Compare Copilot Studio agent harnesses
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness
+      date: 更新日 2026-12-21
+    - name: Add a tool to an agent (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-tools-custom-agent
+      date: 更新日 2026-12-22

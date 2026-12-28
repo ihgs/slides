@@ -5,7 +5,7 @@ template: visual-caption-src
 slots:
   visual:
     ref: tools-overview
-  caption: 【公式】MCP と Computer use は生成型が必須。MCP はトピックから直接は呼べない（p.61）。Computer use は、トピックから呼べるかの記載なし。クラシックでは、トピックだけが応答する
+  caption: 【公式】MCP と Computer use は生成型が必須。MCP はトピックから直接は呼べない（p.62）。Computer use は、トピックから呼べるかの記載なし。クラシックでは、トピックだけが応答する
   sources:
     - name: Add tools to custom agents
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent

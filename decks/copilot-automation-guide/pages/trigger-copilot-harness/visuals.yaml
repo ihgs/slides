@@ -1,0 +1,5 @@
+version: 1
+page: trigger-copilot-harness
+status: approved
+decision: 付録 A の最後のページ（Microsoft Copilot ハーネスのナレッジ）と同じ形にそろえ、5 つの観点を見出しと 2 行の説明で並べる。2 つのハーネスの関係は第 1 章の図で見せているため、このページに図は足さない
+visuals: []

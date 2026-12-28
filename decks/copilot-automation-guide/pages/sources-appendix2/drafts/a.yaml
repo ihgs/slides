@@ -28,7 +28,7 @@ slots:
       kind: Learn
       date: 更新日 2026-12-22
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview
-      used_in: p.41
+      used_in: p.41・51・67
     - name: Add knowledge sources to an agent (Microsoft Copilot)
       kind: Learn
       date: 更新日 2026-11-12

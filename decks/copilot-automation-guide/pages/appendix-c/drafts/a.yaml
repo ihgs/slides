@@ -8,7 +8,7 @@ slots:
     - mark: 対象
       text: 標準ハーネスのツール（公式 9 ページが明記）
     - mark: 除外
-      text: 他ハーネス、個別の仕様、MCP の作り方、フローの中身
+      text: Customer Conversation、個別の仕様、MCP の作り方、フローの中身
     - mark: 【公式】
       text: 公式ページで確認した事実
     - mark: 【提案】
