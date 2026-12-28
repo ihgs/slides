@@ -1,0 +1,23 @@
+version: 1
+page: tools-copilot-harness3
+concept: 作れるもの、パッケージ、受け取り方、上限と保存、Bash コンテナーを、見出しと 2 行の説明で並べる案。Bash コンテナーは公式の説明が 1 文しかないことを書く。
+template: rows2-src
+slots:
+  rows:
+    - label: 作れるもの
+      text: 【公式】（プレビュー）報告書、表計算、画像、グラフ、コード、データの抜き出しなど。添付したファイルを直して返すこともできる。設定は要らない
+    - label: パッケージ
+      text: 【公式】python-docx、openpyxl、python-pptx、reportlab、pandas、matplotlib などの Python パッケージを使う。インストールもコードも要らない
+    - label: 受け取り方
+      text: 【公式】メッセージの下のカードからダウンロードする。Preview タブ、Teams、Microsoft Copilot、Web チャットで表示。続けて直しも頼める
+    - label: 上限と保存
+      text: 【公式】1 件 10 MB まで。超えたファイルは返らないので、分けるよう頼む。会話の最後の操作から 28 日で消える（添付したファイルと同じ）
+    - label: Bash コンテナー
+      text: 【公式】標準にないツールやライブラリを使える、とだけある。【未確認】何ができるか、上のパッケージとの関係、外部に出られるかは記載なし
+  sources:
+    - name: Files the agent creates (Microsoft Copilot) (preview)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/created-files-overview
+      date: 更新日 2026-12-25
+    - name: Compare Copilot Studio agent harnesses
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness
+      date: 更新日 2026-12-21

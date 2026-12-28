@@ -1,0 +1,26 @@
+version: 1
+page: appendix-copilot-harness5
+concept: 覚えるもの、覚えないもの、見られる人、保存とオフ、注意を、見出しと 2 行の説明で並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 覚えるもの
+      text: 【公式】利用者ごとに、本人のこと、意見、進行中の仕事、参照先などを保存する。頼まれたときと、会話やトリガーの実行中に自動で保存する
+    - label: 覚えないもの
+      text: 【公式】パスワードや認証情報、覚えないよう頼まれたこと、他の人の個人情報、内密の話、他の利用者の内容。判断の目安で、確実に除く仕組みではない
+    - label: 見られる人
+      text: 【公式】本人だけが見られ、作った人や他の利用者には見えない。管理者が見るにはサポートへの問い合わせが要る。本人はチャットで直し、忘れさせられる
+    - label: 保存とオフ
+      text: 【公式】28 日使わないと消え、延ばせない。作った人がオフにすると、保存と利用は止まるが、保存済みの記憶は消えない。エージェントの間で移せない
+    - label: 注意
+      text: 【公式】（プレビュー）記憶は権限の根拠にならず、承認を飛ばせない。すべてを保存し、思い出すとは限らない
+  sources:
+    - name: Memory (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-overview
+      date: 更新日 2026-12-22
+    - name: Memory management and privacy (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-manage-privacy
+      date: 更新日 2026-12-22
+    - name: How agents determine what to remember (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-what-agents-remember
+      date: 更新日 2026-12-22

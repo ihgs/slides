@@ -1,0 +1,26 @@
+version: 1
+page: appendix-copilot-harness4
+concept: ソースと添付の違いを先頭に置き、添付できるもの、添付の上限、Work IQ、Work IQ の管理と課金を、見出しと 2 行の説明で並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: ソースと添付
+      text: 【公式】ナレッジソースは、作った人が設定し、全員に共通。添付は、利用者が会話ごとに渡すもの
+    - label: 添付できるもの
+      text: 【公式】Word、Excel、PowerPoint、PDF、テキスト（.txt、.csv、.html、.md）、画像、公開 URL。Preview タブ、Teams、Microsoft Copilot、Web チャットで使える
+    - label: 添付の上限
+      text: 【公式】1 件 16 MiB まで。URL は 30 秒以内に取得でき、サインインなしで届くものだけ。会話の最後の操作から 28 日で消える
+    - label: Work IQ
+      text: 【公式】新しいエージェントに最初から入る。既定は Teams、OneDrive、SharePoint、予定表、メールなど。サイトやメールボックスは選べない。書き込みも既定でオン
+    - label: Work IQ の管理
+      text: 【公式】管理者は Microsoft 365 管理センターで管理する。使用量は Copilot クレジットで計測。【未確認】題は「プレビュー」、本文は「一般提供」と食い違う
+  sources:
+    - name: Available knowledge sources for agents (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-sources-overview
+      date: 更新日 2026-12-21
+    - name: Attach files to a conversation (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/attachments-overview
+      date: 更新日 2026-12-16
+    - name: Work IQ in Microsoft Copilot Studio (Microsoft Copilot) (preview)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-work-iq
+      date: 更新日 2026-12-16

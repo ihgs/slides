@@ -16,7 +16,7 @@ open_questions:
   - 付録 B の「トリガーの全体像」にある、会話で動かすかイベントで動かすかの選び方は、こちらの整理で、公式の判断手順ではない
   - 公式の表（Set topic triggers）の「他のトピックから呼ばれたとき」の行に、無操作の時間の設定の説明が混ざっている。公式の誤りと見られるが、確認はできていない
   - 付録 A では、Power Platform コネクターをナレッジにする機能（プレビュー）と、ファイルグループ、コードインタープリター、Dataverse の複数行テキストとファイル列の検索（プレビュー）を扱わない
-  - 付録 A は、標準ハーネスが対象。Microsoft Copilot ハーネスは、標準との違いだけを最後のページに示し、上限や検索の仕組みの違いは確認していない。Agent Builder と Customer Conversation ハーネスは対象外
+  - 付録 A は、標準ハーネスが対象。Microsoft Copilot ハーネスは、標準との違いを最後の 5 ページに示す。ナレッジの件数やファイルの大きさの上限、検索の仕組み（意味検索、更新の間隔）が標準と同じかは、公式ページに記載がない。Agent Builder と Customer Conversation ハーネスは対象外
   - 付録 A の生成型の「25 件」（サポートする入力数）と、「ナレッジソースの総数が 25 を超えると絞り込む」の関係は、公式ページに記載がない
   - ナレッジを使う要求の課金（Microsoft Copilot の生成型回答のメッセージ料金）と、第 1 章の導入前の注意に書いたライセンスと容量との関係は、公式ページに記載がない
   - 「エージェント 2 種類」を標準ハーネスと Microsoft Copilot ハーネスと仮定した（Customer Conversation ハーネスは、Copilot Studio のエージェントのページの補足だけ）
@@ -29,8 +29,12 @@ open_questions:
   - 日本語環境と日本のテナントでの提供状況は確認できていない
   - 付録 C（標準ハーネスのツール）の出典の取得日は 2026-12-26。「ツールの選び方の指針」のページは、更新日が取得日の前日（2026-12-25）で、直前に変わった可能性がある
   - 付録 C は、公式の 9 ページから整理した。Customer Conversation ハーネスのツール、コネクターごとの個別の仕様、MCP サーバーの作り方は、公式ページを読んでいないため扱わない
-  - 付録 B、C の Microsoft Copilot ハーネスのページ（51、67 ページ目）は、公式の 5 ページから整理し、取得日は 2026-12-28。標準との違いだけを示す。スキル、MCP の追加、ワークフローのエージェントノードの個別のページは読んでいない
-  - Microsoft Copilot ハーネスの MCP の追加のページは、追加の場所を「Tools」と書き、ツールの追加のページは「Plugins」と書いていて、食い違っている。67 ページ目は「Plugins」で書いた
+  - 付録 A、B、C の Microsoft Copilot ハーネスのページ（41〜45、55〜57、73〜76 ページ目）のうち、付録 A の 42〜45 ページ目は、ナレッジの公式の 16 ページから整理し、取得日は 2026-12-28。Foundry IQ と Fabric IQ、Customer Conversation ハーネスのナレッジは扱わない
+  - Microsoft Copilot ハーネスで追加できるソースの分け方（Featured、Advanced、Copilot コネクター）は、公式のページの間で食い違っている
+  - Work IQ のページは、題に「プレビュー」、本文に「一般提供」と書いていて、食い違っている
+  - 付録 B、C の Microsoft Copilot ハーネスのページ（55〜57、73〜76 ページ目）は、公式の 16 ページ（うち 11 ページを出典に載せた）から整理し、取得日は 2026-12-28。標準との違いに絞り、ワークフローのエージェントノード、スキルの共有と管理、MCP の個別の設定は扱わない
+  - Microsoft Copilot ハーネスのツールの追加の場所は、ツールの追加のページが「Plugins」、MCP とワークフローの追加のページが「Tools」の「Add tool」と書いていて、食い違っている
+  - ワークフローの追加のページは、ワークフローを外すか一時的にオフにする方法を、管理のページで示すとしているが、管理のページはオン・オフを MCP のツールについてだけ書いている
   - 対応表のスキルの注記「GH agents only」の意味と、Bash コンテナーで何ができるかは、公式ページに説明がない
   - REST API のツールはプレビュー。ほかのツールの一般提供かプレビューかは、公式ページに明記がないものがある
   - ツールの課金（付録 C の「ツールの課金」）と、第 1 章の導入前の注意に書いたライセンスと容量との関係は、公式ページに記載がない
@@ -39,7 +43,7 @@ pages:
   - id: cover
     role: cover
     title: Copilot の自動化機能 使い分けガイド
-    message: エージェントとワークフローを、調査日 2026-12-22（第 1 章）、2026-12-24（第 2 章）、2026-12-25（付録 A、B）、2026-12-26（付録 C）、2026-12-28（付録 B、C の Microsoft Copilot ハーネス）時点で整理しました
+    message: エージェントとワークフローを、調査日 2026-12-22（第 1 章）、2026-12-24（第 2 章）、2026-12-25（付録 A、B）、2026-12-26（付録 C）、2026-12-28（付録 A、B、C の Microsoft Copilot ハーネス）時点で整理しました
     summary: 表題、調査日、副題（Agent Builder、Copilot Studio、Power Automate の比較）
     selected_draft: a
 
@@ -55,7 +59,7 @@ pages:
       - Microsoft Learn の更新日は、ページのメタデータ（updated_at）の日付
       - Microsoft サポート記事は月までの更新表示（2026 年 4 月）、ブログは公開日で、更新日とは性質が違う
       - 公式ページに書かれていないことは断定せず、「公式ページに記載なし」と示す
-      - 第 2 章の業務シナリオは、こちらで作った想定例。使う機能の説明と制約だけが公式ページにもとづく。第 2 章で追加した出典は取得日が 2026-12-24、付録 A、B で追加した出典は 2026-12-25、付録 C は 2026-12-26、付録 B、C の Microsoft Copilot ハーネスのページは 2026-12-28
+      - 第 2 章の業務シナリオは、こちらで作った想定例。使う機能の説明と制約だけが公式ページにもとづく。第 2 章で追加した出典は取得日が 2026-12-24、付録 A、B で追加した出典は 2026-12-25、付録 C は 2026-12-26、付録 A、B、C の Microsoft Copilot ハーネスのページは 2026-12-28
     selected_draft: a
 
   - id: chapter1
@@ -172,7 +176,7 @@ pages:
   - id: comparison-agents
     role: content
     title: エージェントの機能差
-    message: 3 つは、作る場所、公開先、課金で分かれます。標準の課金と容量の関係は未確認です（p.66）。
+    message: 3 つは、作る場所、公開先、課金で分かれます。標準の課金と容量の関係は未確認です（p.72）。
     summary: エージェント 3 つ（Agent Builder、標準ハーネス、Microsoft Copilot ハーネス）を横に並べた比較表。観点は作る場所、外部連携、公開先、課金と管理。公式ページに書かれていない欄は「公式ページに記載なし」とする
     key_points:
       - Agent Builder は Microsoft 365 Copilot の画面で作り、外部アクションは作れず、Microsoft 365 のエージェント管理で統制する。公開先は組織内の共有と org カタログ
@@ -642,7 +646,7 @@ pages:
     key_points:
       - 位置づけ、本編は第 2 章までで完結する。付録 A は、標準ハーネスのエージェントにナレッジを足すときの参照用
       - 【公式】対象は、Copilot Studio の標準ハーネスのナレッジソース。公式ページが、標準ハーネスの機能と明記している。本編の「知識源」は、この付録 A の「ナレッジ」と同じもの
-      - 対象外、Agent Builder と Customer Conversation ハーネスのナレッジ。Microsoft Copilot ハーネスのナレッジは、標準との違いだけを、付録 A の最後のページ（41 ページ目）に示す
+      - 対象外、Agent Builder と Customer Conversation ハーネスのナレッジ。Microsoft Copilot ハーネスのナレッジは、標準との違いを、付録 A の最後の 5 ページ（41〜45 ページ目）に示す
       - 扱わない機能、Power Platform コネクターをナレッジにする機能（プレビュー）、ファイルグループ、コードインタープリター、Dataverse の複数行テキストとファイル列の検索（プレビュー）。公式ページを読んでいない、または本編の範囲外のため
       - 流れ、全体像、種類ごとの違い、ナレッジソースの選び方、制限（上限）、設定と課金、Microsoft Copilot ハーネスとの違い
       - 出典 Knowledge sources summary｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio｜更新日 2026-12-04
@@ -757,24 +761,109 @@ pages:
 
   - id: appendix-copilot-harness
     role: content
-    title: Microsoft Copilot ハーネスのナレッジ
-    message: 付録の 5 種類は同じで、使い方に違いがあります。
-    summary: 標準ハーネスとの違いを、種類の対応表と使い方の違いで示す。公式ページに記載がない点も、そう書く。付録の他のページは標準ハーネスの内容であることを、読者が取り違えないようにする
+    title: Microsoft Copilot ハーネスのナレッジ（1）標準との対応
+    message: 5 種類は同じで、Web 検索、添付、Work IQ、記憶の扱いが違います。
+    summary: 標準ハーネスのナレッジが、Microsoft Copilot ハーネスでどうなるかを 1 行ずつ示す。同じもの、ないもの、違うもの、こちらだけのものを区別する。付録 A の他のページは標準ハーネスの内容であることを、読者が取り違えないようにする。出典の取得日は 2026-12-25（このページの元の版）と 2026-12-28
     key_points:
       - 【公式】種類、公開 Web サイト、ファイルのアップロード、SharePoint、Graph コネクター、Dataverse の表は、どちらのハーネスも対応。Azure AI Search だけ、標準は対応、Microsoft Copilot は未対応
-      - 【公式】使い方の違い、一般知識のオン・オフの設定がなく、追加したソースでナレッジへのアクセスを管理する。ファイルのアップロードは常に使える。設定は「Build」タブの「Knowledge」ボタン
-      - 【公式】追加できる主なソース、公開 Web サイト、SharePoint、OneDrive for Business、Salesforce、ServiceNow、Azure SQL。「詳細」のタブに Azure DevOps Wiki、カスタムコネクターなど。管理者は「Knowledge sources for agents」の設定でソースを制限できる
-      - 【公式】OneDrive for Business は、管理者が一度に選べる数を決められる。公式の例は 5 件
-      - 【公式】関連する違い、カスタムエンティティと、手動またはカスタムの認証は、標準は対応、Microsoft Copilot は未対応。記憶（Memory）は、標準は未対応、Microsoft Copilot は対応
-      - 【公式】標準ハーネスにあるナレッジの設定の一部は、Microsoft Copilot ハーネスでは、画面や既定の動きが違うことがある。公式は、Preview タブで試して比べるよう案内している
-      - 【未確認】公式ページに記載なし、付録の上限（件数、ファイルの大きさ）が同じか、検索の仕組み（意味検索、更新の間隔）が同じか、SharePoint の 2 つの方式を選べるか
+      - 【公式】一般知識、オン・オフの設定がなく、追加したソースでナレッジへのアクセスを管理する。Web 全体の検索は「Search all websites」で決める（42 ページ目）
+      - 【公式】追加できるソース、公開 Web サイト、SharePoint、OneDrive for Business、Salesforce、ServiceNow、Azure SQL。詳細のタブに Azure DevOps Wiki、カスタムコネクターなど。管理者は「Knowledge sources for agents」の設定でソースを制限できる
+      - 【公式】ソースと添付、ナレッジソースは作った人が設定し、全員に共通。利用者が会話ごとに渡すファイルは、添付として別に扱う（44 ページ目）
+      - 【公式】Work IQ、新しいエージェントに最初から入っていて、Microsoft 365 のメール、会議、ファイルなどを横断する（44 ページ目）
+      - 【公式】記憶（Memory）、標準は未対応、Microsoft Copilot は対応（45 ページ目）
       - 出典 About agents powered by the Microsoft Copilot harness｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview｜更新日 2026-12-22
       - 出典 Add knowledge sources to an agent (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-existing-copilot｜更新日 2026-11-12
+      - 出典 Available knowledge sources for agents (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-sources-overview｜更新日 2026-12-21
       - 出典 Knowledge sources summary｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio｜更新日 2026-12-04
     relations:
       - page: appendix-compare
         type: contrasts
         note: 標準ハーネスのナレッジソースの種類ごとの違い（37 ページ目）に対し、こちらは Microsoft Copilot ハーネスとの違い
+      - page: appendix-copilot-harness2
+        type: leads_to
+        note: 対応のあと、ソースごとの条件を示す
+    selected_draft: a
+
+  - id: appendix-copilot-harness2
+    role: content
+    title: Microsoft Copilot ハーネスのナレッジ（2）Web と SharePoint
+    message: Web 検索は最初からオンで、オンの間は特定のサイトを足せません。
+    summary: 公開 Web サイト、Web 検索、SharePoint と OneDrive の絞り込み、SharePoint のリストの条件と上限を示す。標準ハーネスとの違いが分からない点も、そう書く
+    key_points:
+      - 【公式】公開 Web サイト、URL は 2 階層まで。クエリ文字列やファイルの拡張子（.pdf、.aspx など）は付けられない。Bing で見つかるサイトだけ。名前（100 文字まで）と説明（2,500 文字まで）が必須
+      - 【公式】Web 検索、「Search all websites」は、新しいエージェントでは最初からオン。オンの間は、特定の Web サイトと Bing Custom Search を足せず、足してあるサイトは使われない。管理者がオフにすると、切り替えられない
+      - 【公式】SharePoint と OneDrive の絞り込み、作成者、更新日、ファイルの種類、大きさなどで、含めるか除くかを 10 条件まで決められる（詳細設定のタブ）。SharePoint の内容の変更は自動で反映される
+      - 【公式】SharePoint のリスト（プレビュー）、1 つのエージェントに 10 リストまで。全部で 12 万行までが最もよく動き、超えると質と速さが落ちることがある。集計や分析の質問にも答える
+      - 【未確認】公式ページに記載なし、SharePoint の 2 つの方式（取り込むか、直接検索するか）を選べるか、ファイルの大きさや件数の上限が標準と同じか、検索の更新の間隔
+      - 出典 Add a public website as a knowledge source (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-public-website｜更新日 2026-12-02
+      - 出典 Manage knowledge sources in an agent (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-edit-source｜更新日 2026-12-02
+      - 出典 Add SharePoint lists (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-sharepoint-lists｜更新日 2026-11-12
+    relations:
+      - page: appendix-settings
+        type: contrasts
+        note: 標準ハーネスの Web 検索の設定（40 ページ目）に対し、こちらは Microsoft Copilot ハーネスの Web 検索
+      - page: appendix-copilot-harness3
+        type: leads_to
+        note: Web と SharePoint のあと、Azure SQL、Dataverse、管理を示す
+    selected_draft: a
+
+  - id: appendix-copilot-harness3
+    role: content
+    title: Microsoft Copilot ハーネスのナレッジ（3）業務データと管理
+    message: Azure SQL は、作った人の接続で読めるデータをもとに答えます。
+    summary: Azure SQL と Dataverse の条件、ソースの管理、管理者の設定による制約を示す。Azure SQL では、利用者ごとの権限ではなく、作った人の接続の権限で答えることを目立たせる
+    key_points:
+      - 【公式】Azure SQL の権限、利用者は、作った人が設定した接続とデータベースの権限で読めるデータをもとに、答えを受け取る。接続の ID が、選んだ表とビューを読めなければならない
+      - 【公式】Azure SQL の前提、Power Platform から届くネットワーク（ファイアウォールの規則など）と、Entra ID か SQL Server の認証が要る。表とビューを選ぶ。各表に主キーを置くのを勧めている
+      - 【公式】Dataverse、1 つのソースに 15 表まで（標準と同じ）。環境で Dataverse 検索をオンにし、エージェントの認証を「Authenticate with Microsoft」にする必要がある
+      - 【公式】管理者の設定、Dataverse の検索と索引の設定によっては、Dataverse とアップロードしたファイルのソースを新しく足せない。作った人には変えられない
+      - 【公式】管理、ソースは「Build」タブにチップで並び、索引の状態が出る。チップの × は確認なしですぐ外れる。外しても元の内容は消えない
+      - 出典 Add Azure SQL tables and views as a knowledge source (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-azure-sql-tables｜更新日 2026-11-12
+      - 出典 Add Dataverse tables to your agent as a knowledge source (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-dataverse-tables｜更新日 2026-12-25
+      - 出典 Manage knowledge sources in an agent (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-edit-source｜更新日 2026-12-02
+    relations:
+      - page: appendix-choice
+        type: contrasts
+        note: 標準ハーネスの選び方の質問 3（利用者ごとに見える範囲を変えるか、38 ページ目）にあたる注意で、Azure SQL は作った人の権限で答える
+      - page: appendix-copilot-harness4
+        type: leads_to
+        note: 作った人が設定するソースのあと、利用者が渡す添付と、Work IQ を示す
+    selected_draft: a
+
+  - id: appendix-copilot-harness4
+    role: content
+    title: Microsoft Copilot ハーネスのナレッジ（4）添付と Work IQ
+    message: 会話ごとのファイルは添付で渡し、Microsoft 365 の情報は Work IQ で使います。
+    summary: ナレッジソースと添付の違い、添付の形式と上限、Work IQ の範囲、既定の動き、管理と課金を示す。Work IQ の提供状況の表記が食い違っていることも書く
+    key_points:
+      - 【公式】ソースと添付の違い、ナレッジソースは作った人が設定し、全員に共通。添付は、利用者が会話ごとに渡すもの
+      - 【公式】添付できるもの、Word、Excel、PowerPoint、PDF、テキスト（.txt、.csv、.html、.md）、画像、公開 URL。Preview タブ、Teams、Microsoft Copilot、Web チャットで使える
+      - 【公式】添付の上限、1 件 16 MiB まで。URL は 30 秒以内に取得でき、サインインなしで届くものだけ。会話の最後の操作から 28 日で消える
+      - 【公式】Work IQ、新しいエージェントに最初から入る。既定で Teams、OneDrive、SharePoint、People、Calendar、Outlook のメールを使い、Business Apps は使わない。サイトやメールボックスを個別には選べない。書き込みの操作も既定でオン
+      - 【公式】Work IQ の管理と課金、管理者は Microsoft 365 管理センターで管理する。使用量は Copilot クレジットで計測される。【未確認】ページの題は「プレビュー」、本文は「一般提供」と書いていて食い違う
+      - 出典 Available knowledge sources for agents (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-sources-overview｜更新日 2026-12-21
+      - 出典 Attach files to a conversation (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/attachments-overview｜更新日 2026-12-16
+      - 出典 Work IQ in Microsoft Copilot Studio (Microsoft Copilot) (preview)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-work-iq｜更新日 2026-12-16
+    relations:
+      - page: appendix-copilot-harness5
+        type: leads_to
+        note: 添付と Work IQ のあと、記憶を示す
+    selected_draft: a
+
+  - id: appendix-copilot-harness5
+    role: content
+    title: Microsoft Copilot ハーネスのナレッジ（5）記憶
+    message: 記憶は利用者ごとに保存され、作った人にも見えません。28 日使わないと消えます。
+    summary: 標準ハーネスにない記憶（Memory、プレビュー）を、覚えるもの、覚えないもの、見られる人、保存とオフ、注意で示す
+    key_points:
+      - 【公式】覚えるもの、利用者ごとに、本人のこと、意見、進行中の仕事、参照先などを保存する。頼まれたときと、会話やトリガーの実行中に自動で保存する。頼まれても、残す価値を判断する
+      - 【公式】覚えないもの、パスワードや認証情報、覚えないよう頼まれたこと、他の人の個人情報（番号、生年月日、住所など）、内密の話、他の利用者の内容。ただし、これは判断の目安で、確実に除く仕組みではない
+      - 【公式】見られる人、記憶は本人だけが見られ、作った人や他の利用者には見えない。管理者が見るには、サポートへの問い合わせが要る。本人はチャットで確かめ、直し、忘れさせられる
+      - 【公式】保存とオフ、28 日使わないと消え、延ばせない。作った人が「Build」タブでオフにすると、保存と利用は止まるが、保存済みの記憶は消えない。エージェントの間で移せない
+      - 【公式】注意、記憶は権限の根拠にならず、承認を飛ばせない。すべてを保存し、思い出すとは限らない
+      - 出典 Memory (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-overview｜更新日 2026-12-22
+      - 出典 Memory management and privacy (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-manage-privacy｜更新日 2026-12-22
+      - 出典 How agents determine what to remember (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-what-agents-remember｜更新日 2026-12-22
     selected_draft: a
 
   - id: appendix-b
@@ -788,7 +877,7 @@ pages:
       - 出典の取得日は 2026-12-25
       - 凡例は付録 A と同じ。【公式】は公式ページで確認した事実、【提案】はこちらの整理、【未確認】は確認できていないこと
       - 扱わないもの、エージェントフローのトリガー（手動、スケジュール、イベント）、システムトピックの個別の説明、Customer Conversation ハーネスのイベント
-      - Microsoft Copilot ハーネスのトリガーは、標準との違いだけを、付録 B の最後のページ（51 ページ目）に示す。取得日は 2026-12-28
+      - Microsoft Copilot ハーネスのトリガーは、標準との違いを、付録 B の最後の 3 ページ（55〜57 ページ目）に示す。取得日は 2026-12-28
     selected_draft: a
 
   - id: trigger-map
@@ -799,7 +888,7 @@ pages:
     key_points:
       - 【公式】2 系統、トピックのトリガー（ユーザーの入力や会話のイベントで、トピックを動かす）と、イベントトリガー（外部のイベントで、エージェントが自分で動く）
       - 【公式】トピックのトリガーの既定は、生成型が「エージェントが選ぶ」、クラシックが「ユーザーがフレーズを言う」。イベントトリガーは、生成型だけで使える
-      - 【提案】選ぶときの分かれ目、誰もいなくても動かしたいか。動かすときの権限が作成者のものでよいか。後者は、イベントトリガーだけに必要な確認で、公開前に確かめる（49 ページ目）。公式の判断手順ではない
+      - 【提案】選ぶときの分かれ目、誰もいなくても動かしたいか。動かすときの権限が作成者のものでよいか。後者は、イベントトリガーだけに必要な確認で、公開前に確かめる（53 ページ目）。公式の判断手順ではない
       - 出典 Set topic triggers｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers｜更新日 2026-11-18
       - 出典 Event triggers overview｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers-about｜更新日 2026-11-04
     relations:
@@ -932,26 +1021,63 @@ pages:
 
   - id: trigger-copilot-harness
     role: content
-    title: Microsoft Copilot ハーネスのトリガー
-    message: 自律的な起動はどちらも対応し、トピックはフックに替わります。
-    summary: 付録 A の最後のページと同じ形で、標準ハーネスとのトリガーの違いを、種類の対応、トリガーの種類、フック、公開と課金、公式に記載がないことで示す。付録 B の他のページは標準ハーネスの内容であることを、読者が取り違えないようにする。出典の取得日は 2026-12-28
+    title: Microsoft Copilot ハーネスのトリガー（1）標準との対応
+    message: 会話の入口は指示に、決まった流れはワークフローに、毎回の処理はフックに替わります。
+    summary: 標準ハーネスのトリガーの仕組みが、Microsoft Copilot ハーネスで何に替わるかを、観点ごとの表で示す。付録 B の他のページは標準ハーネスの内容であることを、読者が取り違えないようにする。出典の取得日は 2026-12-28
     key_points:
-      - 【公式】種類の対応、自律的な起動は、どちらのハーネスも対応（Microsoft Copilot ハーネスは、トリガー（プレビュー）か、Workflows のエージェントノードを使う）。意図で動くトピックと、その他のシステムトリガー（メッセージの受信など）は、Microsoft Copilot ハーネスではフックに置き換わる
-      - 【公式】トリガーの種類、会話のトリガー「Chat with the agent」（Copilot と Teams）。イベントのトリガー、Recurrence（決まった時刻）、Office 365 Outlook、OneDrive for Business、OneNote（Business）、SharePoint の新しい項目。ほかに Microsoft 365 Agents SDK、MCP と A2A（どちらもプレビュー）
-      - 【公式】フック、セッションの開始、メッセージの送信、エラー、ツールの実行前、実行後、失敗のときに、ワークフローを毎回動かす。ツールは、エージェントが必要と判断したときだけ動く点が違う。ツールの呼び出しを実行前に止められるのは、実行前のフックだけ
-      - 【公式】設定と公開、エージェントの「Triggers」で追加する。チャネルのページはなく、Teams と Copilot のチャネルは「Chat with the agent」に自動で変わった。公開するまで自律では動かない。過去のイベントを選んで試せる
-      - 【公式】課金、自律的に動いた分は Copilot Studio の料金で課金される。共有したときは、利用者ごとの使用量を合計し、エージェントのある環境に請求される
-      - 【未確認】公式ページに記載なし、トリガーの数や頻度の上限、管理者による制御（データポリシー）、フックの時間切れまでの長さ。概要のページはトリガーを「プレビュー」と書くが、トリガーのページは MCP と A2A だけをプレビューと書いている
+      - 【公式】会話の入口、標準はトピックとトリガーフレーズで組み立てる。Microsoft Copilot ハーネスは、明示的なトピックや分岐を作らず、エージェントが指示を読んで判断する
+      - 【公式】決まった流れ、標準は定義したトピック、Microsoft Copilot ハーネスはワークフローで、決まった応答にする
+      - 【公式】毎回の処理、意図で動くトピックと、その他のシステムトリガー（メッセージの受信など）は、Microsoft Copilot ハーネスではフックに置き換わる（57 ページ目）
+      - 【公式】公開先、標準はチャネルを使う。Microsoft Copilot ハーネスにチャネルのページはなく、Teams と Copilot のチャネルは「Chat with the agent」のトリガーに自動で変わった
+      - 【公式】自律的な起動は、どちらも対応。Microsoft Copilot ハーネスは、トリガー（プレビュー）か、Workflows のエージェントノードを使う（56 ページ目）
       - 出典 About agents powered by the Microsoft Copilot harness｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview｜更新日 2026-12-22
+      - 出典 Compare Copilot Studio agent harnesses｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness｜更新日 2026-12-21
       - 出典 Add triggers to an agent (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger｜更新日 2026-12-22
-      - 出典 Hooks (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/hooks-overview｜更新日 2026-12-21
     relations:
       - page: trigger-map
         type: contrasts
-        note: 標準ハーネスのトリガーの全体像（43 ページ目）に対し、こちらは Microsoft Copilot ハーネスとの違い
-      - page: appendix-copilot-harness
-        type: supports
-        note: 付録 A の最後のページと同じ形で、トリガーの違いを示す
+        note: 標準ハーネスのトリガーの全体像（47 ページ目）に対し、こちらは Microsoft Copilot ハーネスとの違い
+      - page: trigger-copilot-harness2
+        type: leads_to
+        note: 対応のあと、トリガーの種類と設定を示す
+    selected_draft: a
+
+  - id: trigger-copilot-harness2
+    role: content
+    title: Microsoft Copilot ハーネスのトリガー（2）種類と設定
+    message: 会話とイベントの起動を「Triggers」でまとめて設定し、公開後に有効にします。
+    summary: Microsoft Copilot ハーネスのトリガーの種類、設定、テストと公開、課金、公式に記載がないことを示す。標準ハーネスのイベントトリガー（54 ページ目）と同じ点も示す
+    key_points:
+      - 【公式】種類、会話のトリガー「Chat with the agent」（Copilot と Teams）。イベントのトリガー、Recurrence（決まった時刻）、Office 365 Outlook、OneDrive for Business、OneNote（Business）、SharePoint の新しい項目。ほかに Microsoft 365 Agents SDK、MCP と A2A（どちらもプレビュー）
+      - 【公式】設定、エージェントの「Triggers」で選び、接続、追加の指示、起動の条件を決める。「Runs in」で、毎回新しい会話にするか、同じ会話を続けるかを選ぶ（既定は同じ会話）
+      - 【公式】テストと公開、過去のイベントを選ぶか、待ち受けて起きたイベントで試せる。公開するまで自律では動かない（標準のイベントトリガーと同じ）。公開後、自分だけで動かすか、ほかの人と共有して各自の認証で動かすかを選ぶ
+      - 【公式】課金、自律的に動いた分は、Copilot Studio の料金で課金される。共有したときは、利用者ごとの使用量を合計し、エージェントのある環境に請求される
+      - 【未確認】公式ページに記載なし、トリガーの数や頻度の上限、管理者による制御（データポリシー）。概要のページはトリガーを「プレビュー」と書くが、トリガーのページは MCP と A2A だけをプレビューと書いている
+      - 出典 Add triggers to an agent (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger｜更新日 2026-12-22
+      - 出典 About agents powered by the Microsoft Copilot harness｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview｜更新日 2026-12-22
+    relations:
+      - page: event-trigger-limits
+        type: contrasts
+        note: 標準ハーネスのイベントトリガーの課金と公開（54 ページ目）に対し、こちらは Microsoft Copilot ハーネスのトリガー
+      - page: trigger-copilot-harness3
+        type: leads_to
+        note: トリガーのあと、トピックに代わるフックを示す
+    selected_draft: a
+
+  - id: trigger-copilot-harness3
+    role: content
+    title: Microsoft Copilot ハーネスのトリガー（3）フック
+    message: フックは、決まったきっかけで毎回ワークフローを動かします。
+    summary: 標準ハーネスのトピックとシステムトリガーに代わるフックを、ツールとの違い、きっかけ、返せること、失敗の扱い、設定と公開で示す
+    key_points:
+      - 【公式】ツールとの違い、ツールは、エージェントが必要と判断したときだけ動く。フックは、きっかけが起きるたびに必ず動き、返した内容でエージェントの次の動きが変わる。標準ハーネスのトピックとシステムトリガーに代わる仕組み
+      - 【公式】6 つのきっかけ、会話の開始、メッセージの送信、エラー（ツールの外）、ツールの実行前、実行後、失敗のとき。ツールの 3 つは、対象のツールを絞れる
+      - 【公式】返せること、文脈の追加、入力の書き換え、エラーの再試行や中止、ツールの引数や結果の書き換え。ツールの呼び出しを実行前に止められるのは、実行前のフックだけ
+      - 【公式】失敗の扱い、フック自体が失敗したとき、「Continue」（既定）は何も返さなかったものとして続け、「Stop」はその回を終える。終わった処理は元に戻らない
+      - 【公式】設定と公開、上のメニューの「…」の「Hooks」で作る。動かすのは公開済みのワークフローだけ。保存して公開するまで、利用者には動かない
+      - 【未確認】公式ページに記載なし、時間切れまでの長さ、フックの数の上限、公開前にテストする方法
+      - 出典 Hooks (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/hooks-overview｜更新日 2026-12-21
+      - 出典 About agents powered by the Microsoft Copilot harness｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview｜更新日 2026-12-22
     selected_draft: a
 
   - id: appendix-c
@@ -966,7 +1092,7 @@ pages:
       - 出典の取得日は 2026-12-26
       - 凡例は付録 A、B と同じ。【公式】は公式ページで確認した事実、【提案】はこちらの整理、【未確認】は確認できていないこと
       - 扱わないもの、Customer Conversation ハーネスのツール、コネクターごとの個別の仕様、MCP サーバーの作り方、エージェントフローの中身（第 1 章で扱う）
-      - Microsoft Copilot ハーネスのツールは、標準との違いだけを、付録 C の最後のページ（67 ページ目）に示す。取得日は 2026-12-28
+      - Microsoft Copilot ハーネスのツールは、標準との違いを、付録 C の最後の 4 ページ（73〜76 ページ目）に示す。取得日は 2026-12-28
     selected_draft: a
 
   - id: tools-map
@@ -979,7 +1105,7 @@ pages:
       - 【公式】7 種類、既製のコネクター、カスタムコネクター、エージェントフロー、プロンプト、REST API（プレビュー）、Model Context Protocol（MCP）、Computer use
       - 【公式】ツールのような動きをするもの 2 つ、Azure Bot Service のスキル、クライアントツール
       - 【公式】2 通りの使い方、生成型オーケストレーション（既定でオン）が、要求ごとに最適なツール、トピック、知識を自動で選ぶ。トピックのノードから、明示的に呼ぶ。クラシックでは、トピックだけが応答するが、トピックからツールは呼べる
-      - 【公式】ただし、MCP と Computer use は、生成型オーケストレーションが必須。MCP は、トピックから直接は呼べない（62 ページ目の制限と注意）。Computer use を、トピックから呼べるかは、読んだページに記載なし
+      - 【公式】ただし、MCP と Computer use は、生成型オーケストレーションが必須。MCP は、トピックから直接は呼べない（68 ページ目の制限と注意）。Computer use を、トピックから呼べるかは、読んだページに記載なし
       - 【公式】追加する場所は、エージェントの「Tools」ページの「Add a tool」。「See all」で REST API とカスタムコネクターも選べる
       - 出典 Add tools to custom agents｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent｜更新日 2026-12-22
       - 出典 Use agent tools to extend, automate, and enhance your agents｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agent-tools｜更新日 2026-12-25
@@ -1176,7 +1302,7 @@ pages:
     role: content
     title: 共有の Tools ページと管理
     message: 共有の Tools ページのツールは使い回せます。使えるツールは、管理者のポリシーで制限されます。
-    summary: 共有の Tools ページの仕組みと既知の制限、管理者によるツールのブロックを示す。プラグインとの違いは、56 ページ目の「ツールの種類（3）」で示す
+    summary: 共有の Tools ページの仕組みと既知の制限、管理者によるツールのブロックを示す。プラグインとの違いは、62 ページ目の「ツールの種類（3）」で示す
     key_points:
       - 【公式】共有の Tools ページ（以前の Library ページの後継）で、環境内の複数のエージェントが使えるツールを作って管理する。作れる種類は、プロンプト、エージェントフロー、Computer use、MCP、カスタムコネクター、REST API。既製のコネクターは、エージェントの中から追加する
       - 【公式】複数のエージェントに追加しても、元の部品（プロンプト、REST API、カスタムコネクター、エージェントフローなど）は同じ。エージェントごとの入力、出力、設定は、ラッパーで別に決められる
@@ -1228,33 +1354,93 @@ pages:
 
   - id: tools-copilot-harness
     role: content
-    title: Microsoft Copilot ハーネスのツール
-    message: 主なツールは同じで、プロンプトがスキルに替わります。
-    summary: 付録 A の最後のページと同じ形で、標準ハーネスとのツールの違いを、種類の対応、Microsoft Copilot ハーネスだけの機能、追加のしかた、制限と認証、公式に記載がないことで示す。付録 C の他のページは標準ハーネスの内容であることを、読者が取り違えないようにする。出典の取得日は 2026-12-28
+    title: Microsoft Copilot ハーネスのツール（1）標準との対応
+    message: コネクターと MCP は同じで、プロンプト、フロー、コードの実行が替わります。
+    summary: 標準ハーネスのツールの種類ごとに、Microsoft Copilot ハーネスでどうなるかを 1 行ずつ示す。同じもの、替わるもの、まだないものを区別する。付録 C の他のページは標準ハーネスの内容であることを、読者が取り違えないようにする。出典の取得日は 2026-12-28
     key_points:
-      - 【公式】種類の対応、コネクター、MCP、ワークフロー、接続したエージェント（Copilot Studio、Foundry、A2A、Microsoft 365 Agents SDK）は、どちらのハーネスも対応。Computer use は、Microsoft Copilot ハーネスでは「予定（Planned）」。プロンプトは未対応で、スキル（Skills）に置き換わる
-      - 【公式】Microsoft Copilot ハーネスだけの機能、スキル（標準は未対応）、Bash コンテナー（標準にないツールやライブラリを使える）。コードインタープリターは、標準はオプトイン、Microsoft Copilot ハーネスは組み込み
-      - 【公式】追加のしかた、「Build」タブの部品のパネルの「Plugins」から、コネクター、ワークフロー、スキルを選んで追加する。オーケストレーターは、ツールの説明をもとに、いつ呼ぶかを決める
-      - 【公式】制限と認証、エージェントが作るファイルは 1 件 10 MB まで。手動またはカスタムの認証は未対応。データポリシーでブロックされたツールは選べず、使うエージェントの公開や実行が失敗することがある
-      - 【公式】課金、AI の作成と使用は使用量課金で、エージェントの使用、作成、テスト、評価で Copilot クレジットを消費することがある。ツールごとの料金は、読んだページに記載なし
-      - 【未確認】公式ページに記載なし、REST API のツールを使えるか、ツールの総数の上限、Bash コンテナーで何ができるか。対応表のスキルの注記「GH agents only」の意味
+      - 【公式】コネクターと MCP は、どちらのハーネスも対応。接続したエージェント（Copilot Studio、Foundry、A2A、Microsoft 365 Agents SDK）も、どちらも対応
+      - 【公式】フロー、標準はエージェントフロー、Microsoft Copilot ハーネスはワークフロー（ツールとしての追加はプレビュー）。ワークフローのコネクターの操作は、呼び出した利用者の接続と権限で動く
+      - 【公式】プロンプト、Microsoft Copilot ハーネスは未対応で、スキルに置き換わる（次のページ）
+      - 【公式】コードの実行、コードインタープリターは、標準はオプトイン、Microsoft Copilot ハーネスは組み込み
+      - 【公式】Computer use、標準は対応、Microsoft Copilot ハーネスは「予定（Planned）」
+      - 【公式】認証、手動またはカスタムの認証は、標準は対応、Microsoft Copilot ハーネスは未対応
+      - 【未確認】REST API のツール、標準はプレビューで対応。Microsoft Copilot ハーネスで使えるかは、読んだページに記載なし
       - 出典 About agents powered by the Microsoft Copilot harness｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview｜更新日 2026-12-22
-      - 出典 Compare Copilot Studio agent harnesses｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness｜更新日 2026-12-21
-      - 出典 Add a tool to an agent (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-tools-custom-agent｜更新日 2026-12-22
+      - 出典 Add a workflow to your agent as a tool (Microsoft Copilot) (preview)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-add-workflow｜更新日 2026-12-16
+      - 出典 Extend your agent with tools from a REST API (preview)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-rest-api｜更新日 2026-12-21
     relations:
       - page: tools-map
         type: contrasts
-        note: 標準ハーネスのツールの全体像（53 ページ目）に対し、こちらは Microsoft Copilot ハーネスとの違い
-      - page: appendix-copilot-harness
-        type: supports
-        note: 付録 A の最後のページと同じ形で、ツールの違いを示す
+        note: 標準ハーネスのツールの全体像（59 ページ目）に対し、こちらは Microsoft Copilot ハーネスとの違い
+      - page: tools-copilot-harness2
+        type: leads_to
+        note: 替わるもののうち、プロンプトに代わるスキルを次に示す
+    selected_draft: a
+
+  - id: tools-copilot-harness2
+    role: content
+    title: Microsoft Copilot ハーネスのツール（2）スキル
+    message: プロンプトの代わりに、Markdown で書いた手順をスキルとして渡します。
+    summary: 標準ハーネスのプロンプトに代わるスキルを、プロンプトとの違い、作り方、アップロードの形式、組み込みと共有、公式に記載がないことで示す
+    key_points:
+      - 【公式】プロンプトとの違い、スキルは標準のプロンプトに置き換わる。名前、説明、Markdown の指示のまとまりで、エージェントは必要なときだけ読み込む。ツールは外部のサービスにつなぐもの、スキルは手順と判断のまとまり
+      - 【公式】作り方、「Build」タブで追加する。白紙から書く、AI で生成する、ファイルをアップロードする、の 3 通り
+      - 【公式】アップロードの形式、先頭に名前と説明を書いた Markdown か、SKILL.md を含む ZIP。ZIP には、スクリプト、テンプレート、参考資料も入れられる。UTF-8（BOM なし）で保存する
+      - 【公式】組み込みと共有、CSV、Word、HTML、Markdown、PDF、PowerPoint、Excel を扱う文書のスキルが組み込まれている。作ったスキルは、Markdown やパッケージで書き出せ、組織の人と共有できる（共有はプレビュー）
+      - 【未確認】公式ページに記載なし、指示や説明の長さの上限、アップロードの大きさの上限、管理者による制御。対応表のスキルの注記「GH agents only」の意味
+      - 出典 Skills overview for agents (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-overview｜更新日 2026-12-21
+      - 出典 Add and manage an uploaded skill (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-add-existing｜更新日 2026-12-21
+      - 出典 About agents powered by the Microsoft Copilot harness｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview｜更新日 2026-12-22
+    relations:
+      - page: tools-copilot-harness3
+        type: leads_to
+        note: スキルのあと、ファイルの作成とパッケージを示す
+    selected_draft: a
+
+  - id: tools-copilot-harness3
+    role: content
+    title: Microsoft Copilot ハーネスのツール（3）ファイルの作成
+    message: ファイルの作成とデータの分析を、設定なしで頼めます。
+    summary: Microsoft Copilot ハーネスで、エージェントがファイルを作る機能（プレビュー）と、使える Python パッケージ、受け取り方、上限と保存期間、Bash コンテナーを示す。Bash コンテナーは公式の説明が 1 文しかないことを断る
+    key_points:
+      - 【公式】作れるもの（プレビュー）、報告書、表計算、画像、グラフ、コード、データの抜き出しなど。添付したファイルを直して返すこともできる。設定は要らない
+      - 【公式】パッケージ、python-docx、openpyxl、python-pptx、reportlab、pandas、matplotlib などの Python パッケージを、エージェントが使う。インストールもコードを書く必要もない（公式は「例」として挙げている）
+      - 【公式】受け取り方、メッセージの下にファイルのカードが出て、ダウンロードできる。Preview タブ、Teams、Microsoft Copilot、Web チャットで表示される。続けて「グラフを縦長に」のように直しを頼める
+      - 【公式】上限と保存、1 件 10 MB まで。超えたファイルは返らないので、分けるよう頼む。会話の最後の操作から 28 日で消える（添付したファイルと同じ）
+      - 【公式】Bash コンテナー、標準ハーネスにないツールやライブラリを使える、とだけ書かれている。【未確認】何ができるか、上のパッケージとの関係、外部のネットワークに出られるかは、読んだページに記載なし
+      - 出典 Files the agent creates (Microsoft Copilot) (preview)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/created-files-overview｜更新日 2026-12-25
+      - 出典 Compare Copilot Studio agent harnesses｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness｜更新日 2026-12-21
+    relations:
+      - page: tools-copilot-harness4
+        type: leads_to
+        note: 機能のあと、追加、管理、接続を示す
+    selected_draft: a
+
+  - id: tools-copilot-harness4
+    role: content
+    title: Microsoft Copilot ハーネスのツール（4）追加、管理、接続
+    message: 追加は「Build」タブから。利用者は、自分の接続でツールを使います。
+    summary: Microsoft Copilot ハーネスのツールの追加の場所、管理、利用者ごとの接続、制限と管理者の制御、公式に記載がないことを示す。公式ページの間の食い違いも、そう書く
+    key_points:
+      - 【公式】追加の場所、「Build」タブの「Plugins」から、コネクター、ワークフロー、スキルを選ぶ。MCP とワークフローのページは「Tools」の「Add tool」と書いていて、画面の名前が食い違う。エージェントは、ツールの説明を読んで、いつ呼ぶかを決める
+      - 【公式】管理、名前、説明、入力、使うアクションを直せる。MCP は、ツールごとにオン・オフできる。外しても、コネクターや MCP サーバー自体は消えない
+      - 【公式】利用者ごとの接続、接続がないと、チャットに「Connection Required」のカードが出る。接続は、エージェントとチャネルごとに保存される。期限切れは「Renew」で直す
+      - 【公式】制限と管理者、手動またはカスタムの認証は未対応。データポリシーでブロックされたツールは選べず、使うエージェントの公開や実行が失敗することがある。SharePoint の 1 行テキストの列は 255 文字まで
+      - 【未確認】公式ページに記載なし、ツールの総数の上限、同時に動かせる MCP サーバーの数、ツールごとの料金。ワークフローをオフにする方法（ワークフローのページは管理のページを示すが、管理のページは MCP のオン・オフだけを書く）
+      - 出典 Add a tool to an agent (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-tools-custom-agent｜更新日 2026-12-22
+      - 出典 Manage and delete tools in an agent (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-manage｜更新日 2026-12-16
+      - 出典 Set up your connections when an agent asks (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/end-user-connections｜更新日 2026-11-26
+    relations:
+      - page: tools-shared
+        type: contrasts
+        note: 標準ハーネスのツールの管理（70 ページ目）に対し、こちらは Microsoft Copilot ハーネスの管理
     selected_draft: a
 
   - id: sources
     role: content
     title: 出典一覧（1）
-    message: 各ページの根拠は、次の公式ページです。42 件を 8 ページに分け、ここでは最初の 5 件を示します。
-    summary: 使った出典 42 件のうち、最初の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。残りは次のページ以降
+    message: 各ページの根拠は、次の公式ページです。59 件を 11 ページに分け、ここでは最初の 5 件を示します。
+    summary: 使った出典 59 件のうち、最初の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。残りは次のページ以降
     key_points:
       - Choose between Agent Builder and Copilot Studio｜Learn｜https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience｜2026-11-16
       - Agent Builder overview｜Learn｜https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/agent-builder｜2026-11-16
@@ -1267,7 +1453,7 @@ pages:
     role: content
     title: 出典一覧（2）
     message: 次の 5 件です。ワークフローとエージェントフローの出典が中心です。
-    summary: 使った出典 42 件のうち、2 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）
+    summary: 使った出典 59 件のうち、2 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）
     key_points:
       - Understand orchestration patterns｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/understand-harnesses｜2026-11-24
       - Orchestrate agent behavior with generative AI｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions｜2026-11-10
@@ -1280,7 +1466,7 @@ pages:
     role: content
     title: 出典一覧（3）
     message: 次の 5 件です。Power Automate、プライバシー、先行提供の機能の出典です。
-    summary: 使った出典 42 件のうち、3 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）
+    summary: 使った出典 59 件のうち、3 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）
     key_points:
       - Overview of cloud flows｜Learn｜https://learn.microsoft.com/en-us/power-automate/overview-cloud｜2026-12-02
       - Types of Power Automate licenses｜Learn｜https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types｜2026-09-22
@@ -1293,7 +1479,7 @@ pages:
     role: content
     title: 出典一覧（4）
     message: 次の 5 件です。付録 A（標準ハーネスのナレッジソース）の出典の前半です。
-    summary: 使った出典 42 件のうち、4 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。取得日は 2026-12-25
+    summary: 使った出典 59 件のうち、4 ページ目の 5 件の一覧（名前、種類、更新日、URL、使ったページ）。取得日は 2026-12-25
     key_points:
       - Knowledge sources summary｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio｜2026-12-04
       - Add a public website as a knowledge source｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-public-website｜2026-09-30
@@ -1306,7 +1492,7 @@ pages:
     role: content
     title: 出典一覧（5）
     message: 次の 6 件です。付録 A の出典の後半と、Microsoft Copilot ハーネスの出典です。
-    summary: 使った出典 42 件のうち、5 ページ目の 6 件の一覧（名前、種類、更新日、URL、使ったページ）
+    summary: 使った出典 59 件のうち、5 ページ目の 6 件の一覧（名前、種類、更新日、URL、使ったページ）
     key_points:
       - Add Copilot connectors as a knowledge source｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-connectors｜2026-12-04
       - Unstructured data as a knowledge source｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data｜2026-11-05
@@ -1320,7 +1506,7 @@ pages:
     role: content
     title: 出典一覧（6）
     message: 付録 B の 4 件です。トリガーの出典を示します。
-    summary: 使った出典 42 件のうち、6 ページ目の 4 件（付録 B のトリガー）の一覧（名前、種類、更新日、URL、使ったページ）
+    summary: 使った出典 59 件のうち、6 ページ目の 4 件（付録 B のトリガー）の一覧（名前、種類、更新日、URL、使ったページ）
     key_points:
       - Set topic triggers｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers｜2026-11-18
       - Event triggers overview｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers-about｜2026-11-04
@@ -1332,7 +1518,7 @@ pages:
     role: content
     title: 出典一覧（7）
     message: 付録 C の 6 件です。ツールの追加、選び方、種類ごとの出典を示します。
-    summary: 使った出典 42 件のうち、7 ページ目の 6 件（付録 C のツール）の一覧（名前、種類、更新日、URL、使ったページ）
+    summary: 使った出典 59 件のうち、7 ページ目の 6 件（付録 C のツール）の一覧（名前、種類、更新日、URL、使ったページ）
     key_points:
       - Add tools to custom agents｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent｜2026-12-22
       - Use agent tools to extend, automate, and enhance your agents｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agent-tools｜2026-12-25
@@ -1344,9 +1530,9 @@ pages:
 
   - id: sources-appendix5
     role: content
-    title: 出典一覧（8）と見直し方
-    message: 最後の 6 件です。更新日が調査日より新しい出典から見直してください。
-    summary: 使った出典 42 件のうち、最後の 6 件（付録 C のツールと、付録 B、C の Microsoft Copilot ハーネス）の一覧（名前、種類、更新日、URL、使ったページ）。一覧の下に、見直すときの手順を添える
+    title: 出典一覧（8）
+    message: 次の 6 件です。付録 C のツールの残りと、Microsoft Copilot ハーネスの出典です。
+    summary: 使った出典 59 件のうち、8 ページ目の 6 件（付録 C のツールと、付録 B、C の Microsoft Copilot ハーネス）の一覧（名前、種類、更新日、URL、使ったページ）
     key_points:
       - Use shared tools from the Tools page｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/library-add-actions｜2026-10-22
       - Configure Azure Bot Service skills｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-add-skills｜2026-11-17
@@ -1354,6 +1540,47 @@ pages:
       - Add triggers to an agent (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger｜2026-12-22
       - Hooks (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/hooks-overview｜2026-12-21
       - Add a tool to an agent (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-tools-custom-agent｜2026-12-22
-      - 見直し方、更新日が調査日（第 1 章の出典は 2026-12-22、第 2 章は 2026-12-24、付録 A、B は 2026-12-25、付録 C は 2026-12-26、付録 B、C の Microsoft Copilot ハーネスのページは 2026-12-28）より新しい出典を探し、そのページを使っているスライドを読み直す
-      - 先に見直すのは、取得日の前日か当日に更新されたページ（ナレッジソースの設定、ツールの選び方の指針。取得の直前に変わった可能性がある）、公式の表に誤りが疑われるページ（Set topic triggers）、プレビューや Frontier と書かれた機能（新ワークフロー、Workflows、カスタムスキル、REST API のツール）
+    selected_draft: a
+
+  - id: sources-appendix6
+    role: content
+    title: 出典一覧（9）
+    message: 次の 6 件です。付録 C の Microsoft Copilot ハーネスのツールの出典です。
+    summary: 使った出典 59 件のうち、9 ページ目の 6 件（付録 C の Microsoft Copilot ハーネスのツール）の一覧（名前、種類、更新日、URL、使ったページ）
+    key_points:
+      - Add a workflow to your agent as a tool (Microsoft Copilot) (preview)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-add-workflow｜2026-12-16
+      - Skills overview for agents (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-overview｜2026-12-21
+      - Add and manage an uploaded skill (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-add-existing｜2026-12-21
+      - Files the agent creates (Microsoft Copilot) (preview)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/created-files-overview｜2026-12-25
+      - Manage and delete tools in an agent (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-manage｜2026-12-16
+      - Set up your connections when an agent asks (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/end-user-connections｜2026-11-26
+    selected_draft: a
+
+  - id: sources-appendix7
+    role: content
+    title: 出典一覧（10）
+    message: 次の 6 件です。付録 A の Microsoft Copilot ハーネスのナレッジの出典の前半です。
+    summary: 使った出典 59 件のうち、10 ページ目の 6 件（付録 A の Microsoft Copilot ハーネスのナレッジ）の一覧（名前、種類、更新日、URL、使ったページ）
+    key_points:
+      - Available knowledge sources for agents (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-sources-overview｜2026-12-21
+      - Add a public website as a knowledge source (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-public-website｜2026-12-02
+      - Manage knowledge sources in an agent (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-edit-source｜2026-12-02
+      - Add SharePoint lists (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-sharepoint-lists｜2026-11-12
+      - Add Azure SQL tables and views as a knowledge source (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-azure-sql-tables｜2026-11-12
+      - Add Dataverse tables to your agent as a knowledge source (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-dataverse-tables｜2026-12-25
+    selected_draft: a
+
+  - id: sources-appendix8
+    role: content
+    title: 出典一覧（11）と見直し方
+    message: 最後の 5 件です。更新日が調査日より新しい出典から見直してください。
+    summary: 使った出典 59 件のうち、最後の 5 件（付録 A の Microsoft Copilot ハーネスの添付、Work IQ、記憶）の一覧（名前、種類、更新日、URL、使ったページ）。一覧の下に、見直すときの手順を添える
+    key_points:
+      - Attach files to a conversation (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/attachments-overview｜2026-12-16
+      - Work IQ in Microsoft Copilot Studio (Microsoft Copilot) (preview)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-work-iq｜2026-12-16
+      - Memory (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-overview｜2026-12-22
+      - Memory management and privacy (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-manage-privacy｜2026-12-22
+      - How agents determine what to remember (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-what-agents-remember｜2026-12-22
+      - 見直し方、更新日が調査日（第 1 章の出典は 2026-12-22、第 2 章は 2026-12-24、付録 A、B は 2026-12-25、付録 C は 2026-12-26、付録 A、B、C の Microsoft Copilot ハーネスのページは 2026-12-28）より新しい出典を探し、そのページを使っているスライドを読み直す
+      - 先に見直すのは、取得日の前日か当日に更新されたページ（ナレッジソースの設定、ツールの選び方の指針、Microsoft Copilot ハーネスのファイルの作成と Dataverse。取得の直前に変わった可能性がある）、公式の表に誤りが疑われるページ（Set topic triggers）、プレビューや Frontier と書かれた機能（新ワークフロー、Workflows、カスタムスキル、REST API のツール、Microsoft Copilot ハーネスのトリガー、ファイルの作成、記憶、Work IQ）
     selected_draft: a

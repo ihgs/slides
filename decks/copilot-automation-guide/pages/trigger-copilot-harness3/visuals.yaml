@@ -1,0 +1,5 @@
+version: 1
+page: trigger-copilot-harness3
+status: approved
+decision: ツールとの違い、きっかけ、返せること、失敗の扱い、設定と公開の 5 点を、見出しと 2 行の説明で並べる。きっかけを会話の流れの上に置く図も考えられるが、公式ページに流れの順序の説明がないため、図は足さない
+visuals: []

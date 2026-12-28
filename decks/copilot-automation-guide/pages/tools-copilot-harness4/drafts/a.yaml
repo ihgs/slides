@@ -1,0 +1,26 @@
+version: 1
+page: tools-copilot-harness4
+concept: 追加の場所、管理、利用者ごとの接続、制限と管理者、未確認を、見出しと 2 行の説明で並べる案。公式ページの間の食い違いも書く。
+template: rows2-src
+slots:
+  rows:
+    - label: 追加の場所
+      text: 【公式】「Build」タブの「Plugins」から選ぶ。MCP とワークフローのページは「Tools」の「Add tool」と書き、食い違う。いつ呼ぶかは、ツールの説明で決まる
+    - label: 管理
+      text: 【公式】名前、説明、入力、使うアクションを直せる。MCP はツールごとにオン・オフできる。外しても、コネクターや MCP サーバー自体は消えない
+    - label: 利用者ごとの接続
+      text: 【公式】接続がないと、チャットに「Connection Required」のカードが出る。接続はエージェントとチャネルごとに保存され、期限切れは「Renew」で直す
+    - label: 制限と管理者
+      text: 【公式】手動またはカスタムの認証は未対応。データポリシーで止めたツールは選べず、公開や実行が失敗することがある。SharePoint の 1 行テキストは 255 文字まで
+    - label: 公式に記載なし
+      text: 【未確認】ツールの総数の上限、同時に動かせる MCP サーバーの数、ツールごとの料金。ワークフローをオフにする方法（管理のページは MCP だけ書く）
+  sources:
+    - name: Add a tool to an agent (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-tools-custom-agent
+      date: 更新日 2026-12-22
+    - name: Manage and delete tools in an agent (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-manage
+      date: 更新日 2026-12-16
+    - name: Set up your connections when an agent asks (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/end-user-connections
+      date: 更新日 2026-11-26

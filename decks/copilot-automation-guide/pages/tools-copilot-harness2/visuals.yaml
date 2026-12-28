@@ -1,0 +1,5 @@
+version: 1
+page: tools-copilot-harness2
+status: approved
+decision: プロンプトとの違い、作り方、アップロードの形式、組み込みと共有、未確認の 5 点を、見出しと 2 行の説明で並べる。図は足さない
+visuals: []

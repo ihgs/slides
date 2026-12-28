@@ -1,20 +1,23 @@
 version: 1
 page: appendix-copilot-harness
-concept: 5 つの観点を、見出しと 2 行の説明で並べる。付録の 5 種類の対応、使い方の違い、追加できるソース、関連する違い、公式に記載がないこと。
-template: rows2-src
+concept: 標準ハーネスのナレッジが Microsoft Copilot ハーネスでどうなるかを 1 行ずつ並べる案。同じもの、ないもの、違うもの、こちらだけのものの順。
+template: rows-src
 slots:
-  lead: 付録の 5 種類は同じで、使い方に違いがあります。
   rows:
-    - label: 種類の対応
-      text: 【公式】付録の 5 種類は、どちらも対応（コネクターは、公式の表では Graph コネクター）。Azure AI Search は標準だけ対応。付録では扱っていない
-    - label: 使い方の違い
-      text: 【公式】一般知識のオン・オフの設定がなく、追加したソースで、ナレッジへのアクセスを管理する。ファイルのアップロードは常に使える
+    - label: 5 種類
+      text: 【公式】Web、ファイル、SharePoint、コネクター、Dataverse は同じ
+    - label: Azure AI Search
+      text: 【公式】標準は対応、Microsoft Copilot は未対応
+    - label: 一般知識
+      text: 【公式】オン・オフの設定はない。Web 検索の設定で決める（p.42）
     - label: 追加できるソース
-      text: 【公式】画面の例は、公開 Web、SharePoint、OneDrive for Business、Salesforce、ServiceNow、Azure SQL。標準での扱いは記載なし。管理者が制限できる
-    - label: 関連する違い
-      text: 【公式】カスタムエンティティと、手動またはカスタムの認証は標準だけ対応。記憶（Memory）は Microsoft Copilot だけ対応。一部の設定は画面や既定が違う
-    - label: 公式に記載なし
-      text: 【未確認】付録の上限（件数、サイズ）が同じか、検索の仕組みが同じか、SharePoint の 2 つの方式を選べるか、Graph コネクターが付録のコネクターか
+      text: 【公式】OneDrive、Salesforce、ServiceNow、Azure SQL も選べる
+    - label: ソースと添付
+      text: 【公式】ソースは全員共通。会話ごとのファイルは添付で渡す（p.44）
+    - label: Work IQ
+      text: 【公式】最初から入り、Microsoft 365 の情報を横断する（p.44）
+    - label: 記憶
+      text: 【公式】標準は未対応、Microsoft Copilot は対応（p.45）
   sources:
     - name: About agents powered by the Microsoft Copilot harness
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview
@@ -22,6 +25,9 @@ slots:
     - name: Add knowledge sources to an agent (Microsoft Copilot)
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-existing-copilot
       date: 更新日 2026-11-12
+    - name: Available knowledge sources for agents (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-sources-overview
+      date: 更新日 2026-12-21
     - name: Knowledge sources summary
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio
       date: 更新日 2026-12-04

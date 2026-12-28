@@ -1,9 +1,9 @@
 version: 1
 page: sources
-concept: 出典 42 件のうち最初の 5 件を、名前、種類、更新日、URL、使ったページの順に縦に並べる案。
+concept: 出典 59 件のうち最初の 5 件を、名前、種類、更新日、URL、使ったページの順に縦に並べる案。
 template: sources-list
 slots:
-  lead: 各ページの根拠です。42 件を 8 ページに分けます。p. はこの資料のページ番号
+  lead: 各ページの根拠です。59 件を 11 ページに分けます。p. はこの資料のページ番号
   entries:
     - name: Choose between Agent Builder and Copilot Studio
       kind: Learn
@@ -29,6 +29,6 @@ slots:
       kind: Learn
       date: 更新日 2026-12-21
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness
-      used_in: p.6,10,12-13,15,23,25-28,32,65,67
+      used_in: p.6,10,12-13,15,23,25-28,32,55,71,75
   notes:
     - text: 各ページの足元に載せきれなかった出典も、この一覧にある

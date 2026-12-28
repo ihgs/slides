@@ -1,0 +1,36 @@
+version: 1
+page: sources-appendix6
+concept: 付録 C の Microsoft Copilot ハーネスのツールの出典 6 件を並べる案。
+template: sources-list
+slots:
+  entries:
+    - name: Add a workflow to your agent as a tool (Microsoft Copilot) (preview)
+      kind: Learn
+      date: 更新日 2026-12-16
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-add-workflow
+      used_in: p.73
+    - name: Skills overview for agents (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-21
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-overview
+      used_in: p.74
+    - name: Add and manage an uploaded skill (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-21
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-add-existing
+      used_in: p.74
+    - name: Files the agent creates (Microsoft Copilot) (preview)
+      kind: Learn
+      date: 更新日 2026-12-25
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/created-files-overview
+      used_in: p.75
+    - name: Manage and delete tools in an agent (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-16
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-manage
+      used_in: p.76
+    - name: Set up your connections when an agent asks (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-11-26
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/end-user-connections
+      used_in: p.76

@@ -5,7 +5,7 @@ template: visual-caption-src
 slots:
   visual:
     ref: trigger-two-lines
-  caption: 【提案】分かれ目は、誰もいなくても動かしたいか、作成者の権限でよいか。後者はイベントトリガーだけで、公開前に確認する（p.49）。公式の手順ではない
+  caption: 【提案】分かれ目は、誰もいなくても動かしたいか、作成者の権限でよいか。後者はイベントトリガーだけで、公開前に確認する（p.53）。公式の手順ではない
   sources:
     - name: Set topic triggers
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers

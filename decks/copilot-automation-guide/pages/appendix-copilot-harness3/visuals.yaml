@@ -1,0 +1,5 @@
+version: 1
+page: appendix-copilot-harness3
+status: approved
+decision: Azure SQL の権限、Azure SQL の前提、Dataverse、管理者の設定、管理の 5 点を、見出しと 2 行の説明で並べる。Azure SQL の権限の流れ（作った人の接続を経て利用者に答える）を図にする案もあるが、公式ページの説明が 1 文で、図にすると読み手が細部を補ってしまうため、図は足さない
+visuals: []
