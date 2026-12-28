@@ -1,0 +1,35 @@
+version: 1
+template: steps-tips
+examples:
+  - id: max
+    name: 最大
+    slots:
+      title: 部署の使い分けを決める 4 つの手順
+      lead: 1 回の打ち合わせで決め、1 か月使ってから見直す
+      steps:
+        - label: 手順 1
+          heading: 連絡の種類を出す
+          text: この 1 か月に部署でやり取りした連絡を、種類ごとに書き出して並べる
+        - label: 手順 2
+          heading: 読み返すかを見る
+          text: 種類ごとに、後から読み返すかどうかを話し合い、読み返すものに印を付ける
+        - label: 手順 3
+          heading: 手段を決める
+          text: 印の付いたものはメール、付かないものはチャットにし、例外があれば書き添える
+        - label: 手順 4
+          heading: 1 か月後に見直す
+          text: 迷った連絡と困ったことを集め、使い分けの表を直して部署に知らせ直す
+      tips:
+        label: うまくいくコツ
+        text: 例外を増やしすぎない。迷ったら「後から読み返すか」の 1 点だけで決め、細かい場合分けは見直しのときに足す
+  - id: min
+    name: 最小
+    slots:
+      title: 決め方
+      steps:
+        - heading: 書き出す
+        - heading: 決める
+        - heading: 見直す
+      tips:
+        label: コツ
+        text: 迷ったら読み返すかで決める

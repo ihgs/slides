@@ -1,0 +1,26 @@
+version: 1
+template: visual-caption-src
+examples:
+  - id: max
+    name: 最大
+    slots:
+      title: 連絡の手段を選ぶ流れ
+      lead: 社外かどうか、読み返すかどうかの 2 つの問いで決まる
+      visual: 「社外の人とのやり取りか」「後から読み返すか」の 2 つの問いに順に答えると、メールかチャットかが決まる流れの図
+      caption: 【注意】機密の区分が社外秘以上の資料は、どちらの手段でも添付せず、共有サイトのリンクで渡す。規程では、この点だけは部署で変えられない
+      sources:
+        - name: 社内コミュニケーション規程（第 3 版）
+          url: https://example.com/rules/communication-policy
+          date: 更新日 2026-11-04
+        - name: 情報の機密区分と取り扱いの基準
+          url: https://example.com/rules/information-classification
+          date: 更新日 2026-06-01
+  - id: min
+    name: 最小
+    slots:
+      title: 手段を選ぶ流れ
+      caption: 機密の資料はリンクで渡す
+      sources:
+        - name: 社内コミュニケーション規程
+          url: https://example.com/rules/communication-policy
+          date: 更新日 2026-11-04

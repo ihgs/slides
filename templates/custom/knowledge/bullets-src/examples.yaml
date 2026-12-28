@@ -1,0 +1,38 @@
+version: 1
+template: bullets-src
+examples:
+  - id: max
+    name: 最大
+    slots:
+      title: 規程が定めているのは、社外とのやり取りと保存の期間
+      lead: 社内の連絡にどちらを使うかは、規程では決まっておらず部署に任されている
+      points:
+        - text: 社外の人との正式なやり取りは、メールで行い記録を残す
+          detail: 見積もりや契約に関わる連絡は、チャットではなくメールで送る
+        - text: 業務の記録は 5 年間保存し、チャットの投稿もその対象になる
+          detail: 個人のメッセージでも、業務の内容なら消さずに残しておく
+        - text: 機密の区分が「社外秘」以上の資料は、添付せずリンクで渡す
+          detail: リンクの先で閲覧できる人を絞り、転送されても読めないようにする
+        - text: 社内の連絡にどちらを使うかは、各部署で決めてよい
+          detail: 規程には定めがないため、部署ごとの取り決めを作る必要がある
+      sources:
+        - name: 社内コミュニケーション規程（第 3 版）
+          url: https://example.com/rules/communication-policy
+          date: 更新日 2026-11-04
+        - name: チャットツールの管理者向けガイド
+          url: https://example.com/guide/chat-admin
+          date: 更新日 2026-10-21
+        - name: 社内アンケート：連絡手段の使い方
+          url: https://example.com/survey/2026-communication
+          date: 公開日 2026-09-30
+  - id: min
+    name: 最小
+    slots:
+      title: 規程が定めていること
+      points:
+        - text: 社外とはメールで
+        - text: 記録は 5 年保存
+      sources:
+        - name: 社内コミュニケーション規程
+          url: https://example.com/rules/communication-policy
+          date: 更新日 2026-11-04

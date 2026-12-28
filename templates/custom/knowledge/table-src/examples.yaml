@@ -1,0 +1,38 @@
+version: 1
+template: table-src
+examples:
+  - id: max
+    name: 最大（数値を右寄せ）
+    options: { value_align: right }
+    slots:
+      title: 部署ごとの、連絡に使う手段の割合
+      lead: どの部署も社内の連絡の半分以上がチャットで、社外とのやり取りはメール
+      table:
+        columns: ["", チャット（社内の連絡）, メール（社内の連絡）, メール（社外との連絡）]
+        rows:
+          - [企画部, 72%, 28%, 96%]
+          - [営業部, 58%, 42%, 99%]
+          - [情報システム部, 85%, 15%, 91%]
+          - [人事部, 51%, 49%, 97%]
+      sources:
+        - name: 社内コミュニケーション規程（第 3 版）
+          url: https://example.com/rules/communication-policy
+          date: 更新日 2026-11-04
+        - name: チャットツールの管理者向けガイド
+          url: https://example.com/guide/chat-admin
+          date: 更新日 2026-10-21
+        - name: 社内アンケート：連絡手段の使い方
+          url: https://example.com/survey/2026-communication
+          date: 公開日 2026-09-30
+  - id: min
+    name: 最小
+    slots:
+      title: 手段の割合
+      table:
+        columns: [部署]
+        rows:
+          - [企画部]
+      sources:
+        - name: 社内コミュニケーション規程
+          url: https://example.com/rules/communication-policy
+          date: 更新日 2026-11-04

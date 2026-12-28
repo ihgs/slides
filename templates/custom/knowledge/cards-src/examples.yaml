@@ -1,0 +1,44 @@
+version: 1
+template: cards-src
+examples:
+  - id: max
+    name: 最大
+    slots:
+      title: チャットに向く連絡の 4 つの型
+      lead: どれも、すぐに返事が欲しく、後から読み返すことが少ない連絡
+      cards:
+        - icon: message-circle
+          heading: ちょっとした確認
+          text: 会議の場所や資料の置き場所など、一言で答えられる質問を投げる
+        - icon: bell
+          heading: 進み具合の共有
+          text: 作業の開始や完了を、関係する人にまとめて知らせて、聞かれる手間を減らす
+        - icon: users
+          heading: 複数人での相談
+          text: 3 人以上で意見を出し合い、その場で結論を出したいときに使う
+        - icon: siren
+          heading: 急ぎの連絡
+          text: 障害や締め切りの変更など、すぐに気づいてほしいことを伝える
+      sources:
+        - name: 社内コミュニケーション規程（第 3 版）
+          url: https://example.com/rules/communication-policy
+          date: 更新日 2026-11-04
+        - name: チャットツールの管理者向けガイド
+          url: https://example.com/guide/chat-admin
+          date: 更新日 2026-10-21
+        - name: 社内アンケート：連絡手段の使い方
+          url: https://example.com/survey/2026-communication
+          date: 公開日 2026-09-30
+  - id: min
+    name: 最小
+    slots:
+      title: チャットに向く連絡
+      cards:
+        - heading: 確認
+          text: 一言で答えられる質問
+        - heading: 共有
+          text: 作業の開始と完了
+      sources:
+        - name: 社内コミュニケーション規程
+          url: https://example.com/rules/communication-policy
+          date: 更新日 2026-11-04
