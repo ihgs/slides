@@ -2,6 +2,7 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { withPage } from "./browser.ts";
 import { emptyDir, writeHtml } from "./build.ts";
+import { loadExamples } from "./examples.ts";
 import { checkLayout } from "./check.ts";
 import type { Deck, DeckPage } from "./deck.ts";
 import type { Issue } from "./issues.ts";
@@ -34,6 +35,9 @@ export async function checkTemplate(
   const file = join(entry.dir, "template.yaml");
   const dir = outDir;
   const pages = samplePages(entry.data, file, dir).map((s) => s.page);
+  // 書いた例があっても、上限まで埋まっているとは限らないので、自動生成の例は必ず検査する
+  const examples = loadExamples(entry.dir, entry.data, dir);
+  pages.push(...(examples.samples ?? []).map((s) => s.page));
   const deck = sampleDeck({ id: entry.data.id, title: entry.data.name, theme, file, root: dir }, pages);
   const html = join(dir, "index.html");
   const screenshots = join(dir, "screenshots");
@@ -42,7 +46,7 @@ export async function checkTemplate(
   writeHtml(html, renderDeck(deck, library));
 
   const findings = await checkLayout(html, screenshots, ({ page }) => page);
-  const issues = findings.map((f): Issue => ({ level: f.level, file, path: f.page, message: f.problem }));
+  const issues = [...examples.issues, ...findings.map((f): Issue => ({ level: f.level, file, path: f.page, message: f.problem }))];
   issues.push(...(await checkVisualSizes(html, entry.data, file)));
   return { issues, output: { html, screenshots } };
 }
@@ -50,7 +54,10 @@ export async function checkTemplate(
 /** 自動生成した例の 1 ページ分。gallery でも使う。 */
 export interface Sample {
   page: DeckPage;
-  size: Size;
+  /** example は examples.yaml に書いた例 */
+  size: Size | "example";
+  /** examples.yaml の例の見出し */
+  name?: string;
   options: Record<string, string>;
 }
 

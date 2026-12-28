@@ -1,0 +1,32 @@
+version: 1
+template: metrics
+examples:
+  - id: max
+    name: 最大
+    slots:
+      title: 試行した 2 部署では、探す時間が 4 割減った
+      lead: 3 か月の試行の前後で、同じ 40 人に同じ方法で測った結果
+      metrics:
+        - value: "42"
+          unit: 分
+          label: 試行前の資料探し（1 人 1 日）
+          note: 全社員への調査で、自分で記録した時間の平均
+        - value: "25"
+          unit: 分
+          label: 試行後の資料探し（1 人 1 日）
+          note: 試行した企画部と営業部の 40 人の平均
+        - value: "40"
+          unit: "%"
+          label: 探す時間の減り方
+          note: 試行前の 42 分に対して 17 分減った
+        - value: "3"
+          unit: か月
+          label: 全部署へ広げる期間
+          note: 部署ごとに推進役を置いて、順に広げた場合の見込み
+  - id: min
+    name: 最小
+    slots:
+      title: 探す時間
+      metrics:
+        - value: "42"
+          label: 1 日に探す時間

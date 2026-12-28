@@ -3,6 +3,7 @@ import { writeHtml } from "./build.ts";
 import type { Issue } from "./issues.ts";
 import { loadLibrary, setTemplates, type Library } from "./library.ts";
 import { ROOT } from "./paths.ts";
+import { loadExamples } from "./examples.ts";
 import { renderGallery, type GallerySection } from "./render.ts";
 import { sampleDeck, samplePages } from "./template-check.ts";
 
@@ -30,15 +31,21 @@ export function buildGallery(
     const known = [...library.themes.keys()].join(", ");
     return { issues: [{ level: "error", file: join(ROOT, "themes"), message: `テーマ "${theme}" を読み込めません。使えるもの: ${known}` }] };
   }
+  const issues = [...library.issues];
   const sections: GallerySection[] = ids.map((id) => {
     const { dir, data, set: owner } = library.templates.get(id)!;
+    // examples.yaml があれば書いた例を、なければ（または誤りがあれば）自動生成の例を使う
+    const examples = loadExamples(dir, data, outDir, `${data.id}--`);
+    issues.push(...examples.issues);
     return {
       template: data,
       ...(owner !== undefined && { set: owner }),
-      // 上限の例を先に見せる
-      samples: samplePages(data, join(dir, "template.yaml"), outDir, `${data.id}--`, { labels: true }).sort(
-        (a, b) => Number(a.size === "min") - Number(b.size === "min"),
-      ),
+      samples:
+        examples.samples ??
+        // 上限の例を先に見せる
+        samplePages(data, join(dir, "template.yaml"), outDir, `${data.id}--`, { labels: true }).sort(
+          (a, b) => Number(a.size === "min") - Number(b.size === "min"),
+        ),
     };
   });
   const pages = sections.flatMap((s) => s.samples.map((x) => x.page));
@@ -49,5 +56,5 @@ export function buildGallery(
   );
   const html = join(outDir, set !== undefined ? `set-${set}.html` : `${theme}.html`);
   writeHtml(html, renderGallery(deck, library, sections, set));
-  return { issues: [...library.issues], output: { html } };
+  return { issues, output: { html } };
 }

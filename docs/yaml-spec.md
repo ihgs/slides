@@ -9,6 +9,7 @@
 | `drafts/*.yaml` | `draft.schema.json` |
 | `template.yaml` | `template.schema.json` |
 | `set.yaml` | `set.schema.json` |
+| `examples.yaml` | `examples.schema.json` |
 
 JSON Schema では表せない規則（ID の参照切れ、テンプレートごとのスロットの内容と文字数、SVG の規則）は、スクリプトで検査する。
 

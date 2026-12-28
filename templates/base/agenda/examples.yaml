@@ -1,0 +1,23 @@
+version: 1
+template: agenda
+examples:
+  - id: max
+    name: 最大
+    slots:
+      title: 本日の進め方と、決めていただきたいこと
+      items:
+        - text: 資料探しに、1 人 1 日 42 分かかっている現状
+        - text: 探す時間が長くなる 3 つの原因と、その背景
+        - text: 残し方をそろえる方針と、既存ツールの使い方
+        - text: 2 部署での試行の結果と、見えてきた課題
+        - text: 全部署へ広げる手順と、3 か月のスケジュール
+        - text: 必要な費用と体制、各部署にお願いすること
+        - text: 本日決めていただきたいことと、次の一歩
+  - id: min
+    name: 最小
+    slots:
+      title: 本日の流れ
+      items:
+        - text: 現状
+        - text: 方針
+        - text: 進め方

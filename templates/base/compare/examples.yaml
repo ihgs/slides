@@ -1,0 +1,35 @@
+version: 1
+template: compare
+examples:
+  - id: max
+    name: 最大（右を強調）
+    options: { emphasis: right }
+    slots:
+      title: 取り決めの前と後で、資料の探し方はこう変わる
+      lead: 置き場所と名前がそろえば、聞かずに自分で見つけられるようになる
+      left:
+        heading: いま（取り決めの前）
+        points:
+          - text: 部署ごとに置き場所が違い、まず場所を探す
+          - text: 名前がばらばらで、検索しても見つからない
+          - text: 似たファイルが並び、どれが最新か分からない
+          - text: 結局、詳しい人に聞いて教えてもらう
+      right:
+        heading: これから（取り決めの後）
+        points:
+          - text: 共有サイトの決まったフォルダーだけを見ればよい
+          - text: 日付と案件名で検索すれば、すぐに見つかる
+          - text: 版は上書きで残るので、最新版は 1 つだけになる
+          - text: 冒頭の問い合わせ先を見て、担当者に直接聞ける
+  - id: min
+    name: 最小
+    slots:
+      title: 前と後
+      left:
+        heading: 前
+        points:
+          - text: 場所を探す
+      right:
+        heading: 後
+        points:
+          - text: すぐ見つかる

@@ -101,3 +101,9 @@ export interface TemplateSet {
   theme: string;
   base: "all" | string[];
 }
+
+export interface TemplateExamples {
+  version: 1;
+  template: string;
+  examples: { id: string; name: string; options?: Record<string, string>; slots: Record<string, unknown> }[];
+}

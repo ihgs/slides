@@ -1,6 +1,6 @@
 import { parse } from "yaml";
 import { describe, expect, test } from "vitest";
-import { outlineSchema, schemaProblems, setSchema, templateSchema, visualsSchema } from "../src/schemas.ts";
+import { examplesSchema, outlineSchema, schemaProblems, setSchema, templateSchema, visualsSchema } from "../src/schemas.ts";
 
 const problems = (schema: Parameters<typeof schemaProblems>[0], yaml: string) =>
   schemaProblems(schema, parse(yaml)).map((p) => `${p.path.join(".")}: ${p.message}`);
@@ -108,5 +108,19 @@ describe("set", () => {
     ["name: あ", "name: あ, extra: 1", /^extra: 定義にない/],
   ])("%s → %s", (from, to, expected) => {
     expect(problems(setSchema, SET.replace(from, to))).toEqual([expect.stringMatching(expected)]);
+  });
+});
+
+describe("examples", () => {
+  const EXAMPLES = "{ version: 1, template: agenda, examples: [{ id: max, name: 最大, options: { side: left }, slots: { title: あ } }] }";
+  test("正しい例", () => expect(problems(examplesSchema, EXAMPLES)).toEqual([]));
+  test.each([
+    ["examples: [{ id: max, name: 最大, options: { side: left }, slots: { title: あ } }]", "examples: []", /^examples: 1 個以上/],
+    ["id: max", "id: Max", /^examples\.0\.id: .*kebab-case/],
+    ["name: 最大, ", "", /^examples\.0\.name: 必須/],
+    ["slots: { title: あ }", "slot: { title: あ }", /^examples\.0\.(slots: 必須|slot: 定義にない)/],
+    ["{ side: left }", "{ side: 1 }", /^examples\.0\.options\.side: 文字列/],
+  ])("%s → %s", (from, to, expected) => {
+    expect(problems(examplesSchema, EXAMPLES.replace(from, to))).toContainEqual(expect.stringMatching(expected));
   });
 });

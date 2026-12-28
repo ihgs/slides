@@ -3,7 +3,7 @@ import { join } from "node:path";
 import type { ErrorObject, ValidateFunction } from "ajv";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { ROOT } from "./paths.ts";
-import type { Draft, Outline, Template, TemplateSet, Visuals } from "./types.ts";
+import type { Draft, Outline, Template, TemplateExamples, TemplateSet, Visuals } from "./types.ts";
 
 const ajv = new Ajv2020({ allErrors: true, verbose: true, discriminator: true, allowUnionTypes: true });
 
@@ -18,6 +18,7 @@ export const visualsSchema = ajv.compile<Visuals>(read("visuals.schema.json"));
 export const draftSchema = ajv.compile<Draft>(read("draft.schema.json"));
 export const templateSchema = ajv.compile<Template>(read("template.schema.json"));
 export const setSchema = ajv.compile<TemplateSet>(read("set.schema.json"));
+export const examplesSchema = ajv.compile<TemplateExamples>(read("examples.schema.json"));
 
 export interface SchemaProblem {
   path: (string | number)[];

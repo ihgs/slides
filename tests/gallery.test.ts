@@ -1,11 +1,12 @@
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { parse } from "yaml";
 import { expect, onTestFinished, test } from "vitest";
 import { buildGallery } from "../src/gallery.ts";
 import { loadLibrary } from "../src/library.ts";
 import { ROOT } from "../src/paths.ts";
-import { writeSet } from "./helpers.ts";
+import { MY_EXAMPLES, writeSet } from "./helpers.ts";
 
 function tempDir(prefix: string): string {
   const dir = mkdtempSync(join(tmpdir(), prefix));
@@ -14,7 +15,7 @@ function tempDir(prefix: string): string {
 }
 
 /** ベースに、text-visual を複製したカスタムテンプレート my-visual を足したライブラリ */
-function libraryWithCustom(): ReturnType<typeof loadLibrary> {
+function libraryWithCustom(examples?: string): ReturnType<typeof loadLibrary> {
   const root = tempDir("slide-gallery-lib-");
   cpSync(join(ROOT, "templates/base"), join(root, "templates/base"), { recursive: true });
   cpSync(join(ROOT, "themes/base"), join(root, "themes/base"), { recursive: true });
@@ -23,15 +24,18 @@ function libraryWithCustom(): ReturnType<typeof loadLibrary> {
   for (const name of readdirSync(dir)) {
     writeFileSync(join(dir, name), readFileSync(join(dir, name), "utf8").replaceAll("text-visual", "my-visual"));
   }
+  rmSync(join(dir, "examples.yaml"), { force: true });
+  if (examples !== undefined) writeFileSync(join(dir, "examples.yaml"), examples);
   return loadLibrary(root);
 }
 
-/** テンプレートごとの例の数（上限と最少 × options の全組み合わせ） */
+/** テンプレートごとの例の数（examples.yaml があればその数、なければ上限と最少 × options の全組み合わせ） */
 function sampleCount(library: ReturnType<typeof loadLibrary>): number {
-  return [...library.templates.values()].reduce(
-    (sum, { data }) => sum + 2 * Object.values(data.options ?? {}).reduce((n, o) => n * o.values.length, 1),
-    0,
-  );
+  return [...library.templates.values()].reduce((sum, { dir, data }) => {
+    const file = join(dir, "examples.yaml");
+    if (existsSync(file)) return sum + (parse(readFileSync(file, "utf8")) as { examples: unknown[] }).examples.length;
+    return sum + 2 * Object.values(data.options ?? {}).reduce((n, o) => n * o.values.length, 1);
+  }, 0);
 }
 
 test("全テンプレートの見出しと、上限と最少の例を 1 枚の HTML に並べる", () => {
@@ -105,4 +109,23 @@ test("存在しないセットは、使えるセットを示すエラーにす�
   const { issues, output } = buildGallery("default", libraryWithCustom(), { outDir: tempDir("slide-gallery-y-"), set: "nope" });
   expect(output).toBeUndefined();
   expect(issues[0]?.message).toMatch(/"nope".*my-set/);
+});
+
+test("examples.yaml があるテンプレートは、書いた例を書いた順に並べる", () => {
+  const library = libraryWithCustom(MY_EXAMPLES);
+  const { issues, output } = buildGallery("default", library, { outDir: tempDir("slide-gallery-ex-") });
+  expect(issues).toEqual([]);
+  const html = readFileSync(output!.html, "utf8");
+  const section = html.slice(html.indexOf('id="t-my-visual"'));
+  expect([...section.matchAll(/<figcaption><b>([^<]+)<\/b>/g)].map((m) => m[1])).toEqual(["よくある使い方", "要点 1 つ"]);
+  expect(section).not.toContain("gallery-min");
+  expect(section).toContain("照合は週 1 回の手作業");
+});
+
+test("examples.yaml に誤りがあれば、エラーを出して自動生成の例にする", () => {
+  const library = libraryWithCustom(MY_EXAMPLES.replace("title: 在庫照合の現状", `title: ${"あ".repeat(40)}`));
+  const { issues, output } = buildGallery("default", library, { outDir: tempDir("slide-gallery-ex2-") });
+  expect(issues).toMatchObject([{ level: "error", path: "examples[0].slots.title" }]);
+  const section = readFileSync(output!.html, "utf8").split('id="t-my-visual"')[1]!;
+  expect(section).toContain("<b>上限</b>");
 });

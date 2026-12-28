@@ -116,6 +116,14 @@
 - [x] スキルとエージェント（`slide-outline` でセットを選ぶ、`layout-designer` と `svg-illustrator` は `templates <deck>` で読む先を決める、`slide-template` でセットを作る）
 - [ ] スキルとエージェントの動作確認（新しいセットを `slide-template` で作り、デッキに適用して `slide-layout` の案を出す）
 
+## M7 の後の追加: テンプレートの例（examples.yaml）
+
+- [x] 仕様
+- [x] スキーマ、`src/types.ts`、読み込みと検査（`template-check`）、`gallery` での表示、テスト
+- [x] ベーステンプレート 13 個の `examples.yaml`（最小と最大）
+- [x] `slide-template` スキルで、カスタムのテンプレートにも例を書く
+- [x] `knowledge` セットの 11 個の `examples.yaml`（最小と最大）
+
 ## 決定事項
 
 | 内容 | 決定 |

@@ -97,6 +97,7 @@ slide-generator/
 │   ├── common/               # 共通の部品とスタイル
 │   ├── base/<template-id>/
 │   │   ├── template.yaml     # 用途、スロット、文字数の上限
+│   │   ├── examples.yaml     # 手で書いた例（任意。一覧と検査に使う）
 │   │   ├── template.html
 │   │   └── style.css
 │   └── custom/<set-id>/      # テンプレートセット

@@ -64,7 +64,8 @@ export interface GallerySection {
   template: Template;
   /** カスタムなら属するセットの ID */
   set?: string;
-  samples: { page: DeckPage; size: "min" | "max"; options: Record<string, string> }[];
+  /** size が example なら examples.yaml の例（name が見出し） */
+  samples: { page: DeckPage; size: "min" | "max" | "example"; name?: string; options: Record<string, string> }[];
 }
 
 /** 全テンプレートの見出しと自動生成の例を、ベースとセットごとのまとまりで並べた一覧を作る。deck には samples の全ページを入れておくこと。 */
@@ -88,10 +89,11 @@ export function renderGallery(deck: Deck, library: Library, sections: GallerySec
   };
 
   let index = 0;
-  const figure = ({ page, size, options: values }: GallerySection["samples"][number]) => {
+  const figure = ({ page, size, name, options: values }: GallerySection["samples"][number]) => {
     const label = Object.entries(values).map(([k, v]) => `${k}: ${escapeHtml(v)}`).join(", ");
+    const heading = size === "example" ? escapeHtml(name ?? "") : size === "max" ? "上限" : "最少";
     return (
-      `<figure class="draft">\n<figcaption><b>${size === "max" ? "上限" : "最少"}</b><span>${label}</span></figcaption>\n` +
+      `<figure class="draft">\n<figcaption><b>${heading}</b><span>${label}</span></figcaption>\n` +
       `<div class="draft-slide">\n${renderer.slide(page, index++, "a")}\n</div>\n</figure>`
     );
   };
@@ -107,13 +109,16 @@ export function renderGallery(deck: Deck, library: Library, sections: GallerySec
       ["役割", t.roles.map((r) => `<code>${r}</code>`).join(" ")],
       ...(options.length > 0 ? [["options", `${options.join("<br>")}<br>（太字が既定）`] as [string, string]] : []),
     ];
-    const max = samples.filter((s) => s.size === "max");
+    // 最少の例だけは、開いたときに見せる
+    const shown = samples.filter((s) => s.size !== "min");
     const min = samples.filter((s) => s.size === "min");
     return (
       `<section class="gallery-template" id="t-${t.id}">\n<div class="gallery-info">\n` +
       `<h3>${escapeHtml(t.name)} <code>${t.id}</code></h3>\n<dl>\n${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("\n")}\n</dl>\n</div>\n` +
-      `<div class="gallery-samples">\n<div class="drafts">\n${max.map(figure).join("\n")}\n</div>\n` +
-      `<details class="gallery-min">\n<summary>最少の例（${min.length}）</summary>\n<div class="drafts">\n${min.map(figure).join("\n")}\n</div>\n</details>\n` +
+      `<div class="gallery-samples">\n<div class="drafts">\n${shown.map(figure).join("\n")}\n</div>\n` +
+      (min.length > 0
+        ? `<details class="gallery-min">\n<summary>最少の例（${min.length}）</summary>\n<div class="drafts">\n${min.map(figure).join("\n")}\n</div>\n</details>\n`
+        : "") +
       `</div>\n</section>`
     );
   };
@@ -135,7 +140,7 @@ export function renderGallery(deck: Deck, library: Library, sections: GallerySec
   const head =
     `<header class="gallery-head">\n<h1>テンプレートの一覧</h1>\n<p>${set !== undefined ? `セット: <code>${escapeHtml(set)}</code>（使えるテンプレートだけ）。` : ""}` +
     `テーマ: <code>${escapeHtml(deckTheme(deck.outline.data, library) ?? "")}</code>。` +
-    `例の文章は自動生成で、【 】は枠の名前（template.yaml のスロット）。上限は最大の項目数と文字数、最少は必須の項目だけ。図は仮枠。</p>\n` +
+    `例は、examples.yaml があればその例、なければ自動生成（【 】は枠の名前。上限は最大の項目数と文字数、最少は必須の項目だけ）。図は仮枠。</p>\n` +
     `<nav class="gallery-toc">\n${toc}\n</nav>\n</header>`;
   const css = ["drafts.css", "gallery.css"].map((name) => readFileSync(join(ROOT, "templates/common", name), "utf8")).join("\n\n");
   return renderer.finish([head, ...body].join("\n\n"), css);

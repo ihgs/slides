@@ -8,10 +8,11 @@ import { ROOT } from "../src/paths.ts";
 import { checkTemplate } from "../src/template-check.ts";
 import { checkTheme, checkThemeFile } from "../src/theme-check.ts";
 import { validateDeck } from "../src/validate.ts";
-import { copyDeck, SAMPLE, writeSet } from "./helpers.ts";
+import { copyDeck, MY_EXAMPLES, SAMPLE, writeSet } from "./helpers.ts";
 
 const TIMEOUT = 60_000;
 const GALLERY = join(ROOT, "examples/decks/template-gallery");
+
 
 describe("ベーステンプレートは、最少でも上限でも枠に収まる", () => {
   test.each([...loadLibrary().templates.keys()])("%s", async (id) => {
@@ -19,8 +20,8 @@ describe("ベーステンプレートは、最少でも上限でも枠に収ま�
   }, TIMEOUT);
 });
 
-/** text-visual を custom に複製し、一部を書き換えたライブラリを作る */
-function customLibrary(file: string, from: string, to: string) {
+/** text-visual を custom に複製し、一部を書き換えたライブラリを作る。examples を渡すと examples.yaml も置く */
+function customLibrary(file: string, from: string, to: string, examples?: string) {
   const root = mkdtempSync(join(tmpdir(), "slide-lib-"));
   onTestFinished(() => {
     rmSync(root, { recursive: true, force: true });
@@ -35,6 +36,8 @@ function customLibrary(file: string, from: string, to: string) {
   const before = readFileSync(join(dir, file), "utf8");
   if (!before.includes(from)) throw new Error(`"${from}" がありません`);
   writeFileSync(join(dir, file), before.replace(from, () => to));
+  rmSync(join(dir, "examples.yaml"), { force: true });
+  if (examples !== undefined) writeFileSync(join(dir, "examples.yaml"), examples);
   return loadLibrary(root);
 }
 
@@ -55,6 +58,32 @@ describe("template-check が見つける問題", () => {
     const { issues } = await checkTemplate("my-visual", library);
     expect(issues).toHaveLength(4);
     expect(issues[0]?.message).toMatch(/600×300.*600×460/);
+  }, TIMEOUT);
+
+  test("examples.yaml の例も、自動生成の例と一緒に描画して検査する", async () => {
+    const library = customLibrary("template.yaml", "name: テキスト＋図", "name: 自作", MY_EXAMPLES);
+    const { issues, output } = await checkTemplate("my-visual", library);
+    expect(issues).toEqual([]);
+    expect(readdirSync(output!.screenshots).sort()).toEqual([
+      "example-short.png",
+      "example-typical.png",
+      "max-visual_side-left.png",
+      "max-visual_side-right.png",
+      "min-visual_side-left.png",
+      "min-visual_side-right.png",
+    ]);
+    expect(readFileSync(output!.html, "utf8")).toContain("3 拠点が別々の表で在庫を管理している図");
+  }, TIMEOUT);
+
+  test("examples.yaml の誤りは、ファイルと項目を示すエラーにする", async () => {
+    const broken = MY_EXAMPLES.replace("title: 在庫照合の現状", `title: ${"あ".repeat(40)}`).replace("id: short", "id: typical").replace("template: my-visual", "template: other");
+    const library = customLibrary("template.yaml", "name: テキスト＋図", "name: 自作", broken);
+    const { issues } = await checkTemplate("my-visual", library);
+    expect(issues.map((i) => `${i.file.endsWith("examples.yaml") ? "examples.yaml" : i.file} ${i.path}`)).toEqual([
+      "examples.yaml template",
+      "examples.yaml examples[1].id",
+      "examples.yaml examples[0].slots.title",
+    ]);
   }, TIMEOUT);
 
   test("存在しないテンプレート", async () => {

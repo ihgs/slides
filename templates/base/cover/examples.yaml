@@ -1,0 +1,13 @@
+version: 1
+template: cover
+examples:
+  - id: max
+    name: 最大
+    slots:
+      title: 社内ナレッジ共有の見直し：探す時間を半分にする 3 か月の計画
+      subtitle: 置き場所、名前の付け方、版の残し方をそろえ、既存の共有サイトのまま全部署に広げる
+      meta: 2026 年 12 月 経営会議 企画部 ナレッジ共有推進チーム（担当：山田、佐藤）
+  - id: min
+    name: 最小
+    slots:
+      title: ナレッジ共有の見直し

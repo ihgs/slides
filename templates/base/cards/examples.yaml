@@ -1,0 +1,30 @@
+version: 1
+template: cards
+examples:
+  - id: max
+    name: 最大
+    slots:
+      title: 残し方をそろえるための 4 つの取り決め
+      lead: どれも新しいツールを入れずに、明日から始められることに絞った
+      cards:
+        - icon: folder
+          heading: 置き場所を 1 か所に
+          text: 部署の資料は共有サイトの決まったフォルダーに置き、個人のドライブには置かない
+        - icon: file-text
+          heading: 名前の付け方を統一
+          text: 日付、案件名、資料の種類の順で名前を付け、略語は一覧に載っているものだけを使う
+        - icon: history
+          heading: 版は上書きで残す
+          text: 複製せずに同じファイルを直し、前の版は履歴から戻す。最新版が 1 つだけになる
+        - icon: user-check
+          heading: 担当者を書いておく
+          text: 資料の冒頭に作った人と問い合わせ先を書き、異動したときは引き継ぐ人に書き換える
+  - id: min
+    name: 最小
+    slots:
+      title: 取り決め
+      cards:
+        - heading: 置き場所
+          text: 共有サイトに置く
+        - heading: 名前
+          text: 決まった順で付ける
