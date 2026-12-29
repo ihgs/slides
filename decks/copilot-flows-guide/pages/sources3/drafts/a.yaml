@@ -1,0 +1,31 @@
+version: 1
+page: sources3
+concept: 3 ページ目の出典 5 件（ワークフローの続きとクレジット）を、名前、種類、更新日、URL、使ったページの順に並べる案。
+template: sources-list
+slots:
+  entries:
+    - name: Add an agent node to a workflow (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-04
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/agent-node-workflow
+      used_in: p.17
+    - name: Manage connections for a workflow (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-16
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/manage-connections-workflow
+      used_in: p.19・29
+    - name: Enforcement policy for agents consuming Copilot Credits
+      kind: Learn
+      date: 更新日 2026-11-24
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/enforcement-policy-credits
+      used_in: p.20
+    - name: Overview of usage-based billing
+      kind: Learn
+      date: 更新日 2026-12-05
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview
+      used_in: p.20・30
+    - name: Overview of cloud flows
+      kind: Learn
+      date: 更新日 2026-12-02
+      url: https://learn.microsoft.com/en-us/power-automate/overview-cloud
+      used_in: p.22

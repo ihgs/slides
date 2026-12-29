@@ -1,0 +1,5 @@
+version: 1
+page: sources3
+status: approved
+decision: 出典の一覧で、出典のテンプレート（sources-list）でそのまま見せられるため、図は使わない
+visuals: []

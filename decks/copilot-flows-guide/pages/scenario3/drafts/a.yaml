@@ -1,0 +1,15 @@
+version: 1
+page: scenario3
+concept: 100 秒の内と外の切り分けと課金の扱いを図で見せ、図に入れない想定の出どころ、切り分けとトピック単位の理由、テストの扱いを注意書きに添える案。
+template: visual-caption-src
+slots:
+  visual:
+    ref: helpdesk-tool-split
+  caption: 【想定】使い分けガイドのシナリオ 3（23〜25 ページ）。【提案】承認の返事を待つと 100 秒に収まらないことがあるため切り分け、聞き取りの後だけで呼ぶのでトピック単位にする。【公式】テストは消費しない
+  sources:
+    - name: Add an agent flow as a tool to an agent
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-agent
+      date: 更新日 2026-11-04
+    - name: Billing rates and management
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+      date: 更新日 2026-12-04

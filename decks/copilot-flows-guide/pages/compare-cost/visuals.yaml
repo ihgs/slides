@@ -1,0 +1,5 @@
+version: 1
+page: compare-cost
+status: approved
+decision: 課金の通貨、テストの課金、尽きたときの動き、1 日の上限を 3 つのフローで比べる内容で、表（table-src）が向いている。数値をグラフにする必要もないため、図は使わない
+visuals: []

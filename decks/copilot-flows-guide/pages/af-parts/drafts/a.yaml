@@ -1,0 +1,18 @@
+version: 1
+page: af-parts
+concept: 構成、アクションの 4 分類、ソリューションを見出しつきの行で並べる案。第 3 章の wf-parts と同じ行の形にして、分類の違いを比べやすくする。
+template: rows2-src
+slots:
+  rows:
+    - label: 構成
+      text: 【公式】**トリガー 1 つ**と、1 つ以上のアクションでできている。トリガーは、手動で実行するもの、スケジュール、ほかのイベントで動くもの。アクションは **4 種類**
+    - label: AI、人の関与
+      text: 【公式】AI は文章の生成、文書の処理、プロンプトの実行、エージェントを呼ぶ、呼んだエージェントへの返答。人の関与は承認依頼、情報の入力
+    - label: 組み込み、コネクター
+      text: 【公式】組み込みのツールは、ループ、分岐、データ操作、日付と時刻、子フロー。コネクターは、Microsoft 365、Microsoft 以外、カスタム
+    - label: ソリューション
+      text: 【公式】ソリューションに入り、下書き、バージョン、エクスポート、インポートを扱える
+  sources:
+    - name: Agent flows overview
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview
+      date: 更新日 2026-11-12

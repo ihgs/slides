@@ -1,0 +1,6 @@
+version: 1
+page: chapter3
+concept: 第 3 章で扱う内容を、構成要素から課金まで、リードの 1 文で予告する扉の案。
+template: section
+slots:
+  lead: Microsoft Copilot ハーネスのフローを、構成要素、ノード単位のテスト、エージェントノード、コードノード（プレビュー）、接続とツールの条件、課金の順に示します。

@@ -1,0 +1,5 @@
+version: 1
+page: pa-convert
+status: approved
+decision: 前提と 7 つの手順、変換後に変わることと変わらないことの並びで、手順（steps-tips）や行（rows-src）で足りる。変換が戻せないことは使い分けガイドの integration の図ですでに見せており、第 5 章の scenario5 の図でも扱うため、ここでは図を使わない
+visuals: []

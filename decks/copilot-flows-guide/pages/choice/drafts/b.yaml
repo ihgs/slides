@@ -1,0 +1,23 @@
+version: 1
+page: choice
+concept: 候補ごとに、選ぶ条件を見出しと 2 行の説明で並べる案。図は使わず、条件の文と未確認の点を、読み飛ばされない行で示す。
+template: rows2-src
+slots:
+  rows:
+    - label: Power Automate のまま
+      text: 【提案】既存のクラウドフローがあり、Power Automate のライセンスで足りているとき。ただし、エージェントから直接呼べるかは未確認
+    - label: エージェントフロー
+      text: 【提案】**標準ハーネス**のエージェントから、決まった手順を呼ぶとき
+    - label: ワークフロー
+      text: 【提案】**Microsoft Copilot ハーネス**のエージェントから呼ぶとき、または途中で AI の判断や Python の処理を入れるとき
+    - label: 上限に注意
+      text: 【提案】エージェントから多く呼ばれるクラウドフローは、テナント全体の上限（24 時間に 25 万リクエスト）に注意し、Process ライセンスか、エージェントフローへの変換を考える
+    - label: ハーネスの向き
+      text: 【公式】標準は規則にもとづくエージェントと決まった手順の繰り返し、Microsoft Copilot は推論と手順が多い作業に向く。【未確認】ハーネスをまたぐ呼び出しは記載なし
+  sources:
+    - name: Harnesses in Copilot Studio
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview
+      date: 更新日 2026-11-27
+    - name: Requests limits and allocations
+      url: https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations
+      date: 更新日 2026-11-11

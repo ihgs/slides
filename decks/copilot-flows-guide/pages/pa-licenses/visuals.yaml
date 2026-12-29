@@ -1,0 +1,5 @@
+version: 1
+page: pa-licenses
+status: approved
+decision: ライセンスの種類ごとの上限とコネクターを比べる内容で、表（table-src）が向いている。数値はグラフにしないため、図は使わない
+visuals: []

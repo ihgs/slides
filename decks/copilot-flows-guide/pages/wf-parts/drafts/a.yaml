@@ -1,0 +1,20 @@
+version: 1
+page: wf-parts
+concept: 第 2 章の af-parts と同じ行の形で、構成、アクションの 5 分類、有効と無効、未確認の 2 点を並べ、コードの分類が加わったことを比べやすくする案。
+template: rows2-src
+slots:
+  rows:
+    - label: 構成
+      text: 【公式】トリガー 1 つと、1 つ以上のアクションでできている。トリガーは、オンデマンド、スケジュール、イベント。アクションは **5 種類**
+    - label: AI、人の関与
+      text: 【公式】AI は文章の生成、文書の処理、プロンプトの実行、エージェントを呼ぶ、呼んだエージェントへの返答。人の関与は情報の要求など
+    - label: 組み込み、コード、コネクター
+      text: 【公式】組み込みのツールは、ループ、分岐、データ操作、日付と時刻、子ワークフロー。**コード**は Python（プレビュー）。ほかにコネクター
+    - label: 有効と無効
+      text: 【公式】一覧の「Enabled」は、トリガーが有効かどうか。無効にすると、定義と実行履歴は残り、新しい実行が止まる
+    - label: 未確認
+      text: 【未確認】承認を求めるアクションがあるかは、公式ページに記載なし。ワークフロー全体が一般提供かプレビューかも、明記なし
+  sources:
+    - name: Workflows overview (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview
+      date: 更新日 2026-12-07

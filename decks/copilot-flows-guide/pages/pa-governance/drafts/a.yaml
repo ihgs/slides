@@ -1,0 +1,23 @@
+version: 1
+page: pa-governance
+concept: Dataverse の前提を最初の行に置き、Process ライセンスと環境、データポリシーの設定と効き方、未確認の適用範囲を印つきの行で並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 【公式】Dataverse
+      text: ソリューションに入るフローには、**環境に Dataverse が要る**。既定の環境にはある。ほかの環境は管理者が追加する
+    - label: 【公式】Process と環境
+      text: Process ライセンスは環境ごと。別の環境にインポートすると別のフローになり、フローグループと割り当てを作り直す
+    - label: 【公式】データポリシー
+      text: Power Platform 管理センターの「Security」の「Data and privacy」の「Data policy」で設定。コネクターを Business、Non-business、Blocked に分ける
+    - label: 【公式】止めたとき
+      text: 「Microsoft Copilot Studio」のコネクターを止めるとイベントのトリガー、「HTTP」を止めると HTTP 要求のノードが止まる。すぐ適用され、作る人にはツールの選択で示される
+    - label: 【未確認】フロー
+      text: このデータポリシーが、エージェントフローとクラウドフローにどう適用されるかは、読んだ公式ページに記載なし
+  sources:
+    - name: Power Automate licensing FAQ
+      url: https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/faqs
+      date: 更新日 2026-12-17
+    - name: Configure data policies for agents
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention
+      date: 更新日 2026-12-21

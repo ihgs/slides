@@ -1,0 +1,18 @@
+version: 1
+page: pa-counting
+concept: 誰のライセンスで数えるか、Process と子フロー、数え方、超えたときを印つきの行で並べる案。失敗も繰り返しも数えることを強調する。
+template: rows2-src
+slots:
+  rows:
+    - label: 【公式】誰のライセンス
+      text: 自動とスケジュールのフローは持ち主、インスタントのフロー（ボタン、Power Apps）は**起動した人**のライセンスで数える。ライセンスは足し合わせない
+    - label: 【公式】Process と子フロー
+      text: Process ライセンスのフローは、誰が動かしても Process の上限を使う。子フローは親の Process の容量を引き継がない
+    - label: 【公式】数え方
+      text: トリガーとアクションの実行を 1 回ずつ数える。**ループの中は繰り返しごと**。成功も失敗も数え、スキップしたものは数えない
+    - label: 【公式】超えたとき
+      text: 実行が遅くなる。コネクターごとの上限は別にある（例、SharePoint は 1 分に 600 アクション）
+  sources:
+    - name: Power Automate licensing FAQ
+      url: https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/faqs
+      date: 更新日 2026-12-17

@@ -1,0 +1,5 @@
+version: 1
+page: compare-build
+status: approved
+decision: 3 つのフローを、作る画面、テストの仕方、ツールにする条件の観点で比べる内容で、表（table-src）がそのまま見せられる。「公式ページに記載なし」の欄も表のセルで示せるため、図は使わない
+visuals: []

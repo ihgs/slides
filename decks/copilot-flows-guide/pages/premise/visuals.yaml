@@ -1,0 +1,5 @@
+version: 1
+page: premise
+status: approved
+decision: 調べ方、読み方、扱う範囲と扱わない範囲の説明で、関係や流れがない。使い分けガイドの前提のページと同じく、行の並び（rows-src など）で足りるため、図は使わない
+visuals: []

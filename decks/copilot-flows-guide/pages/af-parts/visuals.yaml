@@ -1,0 +1,5 @@
+version: 1
+page: af-parts
+status: approved
+decision: 「トリガー 1 つとアクション」という単純な構成と、アクションの 4 分類の並びで、分類ごとの例を行や表（rows-src、table-src）で並べれば伝わる。第 3 章の wf-parts と同じ表の形にすると、5 分類との違いも比べやすいため、図は使わない
+visuals: []

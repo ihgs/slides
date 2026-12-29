@@ -1,0 +1,5 @@
+version: 1
+page: pa-governance
+status: approved
+decision: 伝えたいことは「ソリューションには Dataverse が要る」という前提 1 つで、Process ライセンスの環境の扱いとデータポリシーの設定場所は、行（rows-src）で並べれば足りる。データポリシーのフローへの適用は未確認で、図で関係を描かないほうがよいため、図は使わない
+visuals: []

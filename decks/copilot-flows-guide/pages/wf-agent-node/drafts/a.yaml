@@ -1,0 +1,12 @@
+version: 1
+page: wf-agent-node
+concept: 流れの中のエージェントノードと 2 つの任せ先を図で見せ、図に入れない出力の形式と評価の上限を注意書きに添える案。
+template: visual-caption-src
+slots:
+  visual:
+    ref: agent-node-choice
+  caption: 【公式】出力は文章、構造化された出力、JSON スキーマで決めた出力。ファイルは .docx、.xlsx、.pptx、.pdf、.csv。評価は、AI が作るテストの方法が 1 ノード 5 つ、1 ノード 1 日 20 回まで。成功の基準はプレビュー
+  sources:
+    - name: Add an agent node to a workflow (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/agent-node-workflow
+      date: 更新日 2026-12-04

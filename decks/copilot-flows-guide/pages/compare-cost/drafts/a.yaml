@@ -1,0 +1,22 @@
+version: 1
+page: compare-cost
+concept: 3 つのフローを列に、数える単位、テストの課金、尽きたとき、1 日の上限を行にした表で、通貨の違いを一目で比べさせる案。
+template: table-src
+slots:
+  table:
+    columns: [【公式】, エージェントフロー, ワークフロー, Power Automate（クラウドフロー）]
+    rows:
+      - [数える単位, 100 アクションで 13 クレジット, アクションごとにクレジット, ユーザーか Process ライセンス]
+      - [テストの課金, デザイナー・テストチャットは消費なし, "**作り始めた時点から課金**", —]
+      - [尽きたとき, 新しい実行が止まる。実行中は最後まで, テストも止まる。実行中は最後まで, —]
+      - [1 日（24 時間）の上限, —, —, Premium 4 万、Process 25 万]
+  sources:
+    - name: Billing rates and management
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+      date: 更新日 2026-12-04
+    - name: Harnesses in Copilot Studio
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview
+      date: 更新日 2026-11-27
+    - name: Requests limits and allocations
+      url: https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations
+      date: 更新日 2026-11-11

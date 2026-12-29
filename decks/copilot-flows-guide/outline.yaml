@@ -31,7 +31,7 @@ pages:
     title: Copilot Studio のフロー 詳細ガイド
     message: エージェントフロー、ワークフロー、Power Automate を、2026-12-28 時点の公式ページで整理しました
     summary: 表題、調査日、副題（エージェントフロー、ワークフロー、Power Automate の作り方、上限、課金）
-    selected_draft: null
+    selected_draft: a
 
   - id: premise
     role: content
@@ -46,7 +46,7 @@ pages:
       - 扱うのは、Copilot Studio のエージェントフロー、ワークフロー（新しい形式、Microsoft Copilot ハーネス）、Power Automate のクラウドフローのうち Copilot Studio と組み合わせる部分
       - 扱わないのは、Microsoft 365 Copilot の Workflows、デスクトップフロー（RPA）、Customer Conversation ハーネス
       - 第 5 章のシナリオは、使い分けガイドの第 2 章の想定例を引き継ぐ。業務の設定はこちらで作った想定
-    selected_draft: null
+    selected_draft: a
 
   - id: map
     role: content
@@ -62,7 +62,7 @@ pages:
       - 出典 Harnesses in Copilot Studio｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview｜更新日 2026-11-27
       - 出典 Agent flows overview｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview｜更新日 2026-11-12
       - 出典 Billing rates and management｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management｜更新日 2026-12-04
-    selected_draft: null
+    selected_draft: a
 
   - id: chapter1
     role: section
@@ -73,7 +73,7 @@ pages:
       - 作り方とテストの比較
       - 課金と上限の比較
       - 業務の性質からの選び方
-    selected_draft: null
+    selected_draft: a
 
   - id: compare-build
     role: content
@@ -93,7 +93,7 @@ pages:
       - page: af-tool
         type: details
         note: エージェントフローのツールの条件は、第 2 章で詳しく示す
-    selected_draft: null
+    selected_draft: a
 
   - id: compare-cost
     role: content
@@ -118,7 +118,7 @@ pages:
       - page: pa-licenses
         type: details
         note: クラウドフローのライセンスと上限は、第 4 章で詳しく示す
-    selected_draft: null
+    selected_draft: a
 
   - id: choice
     role: content
@@ -138,7 +138,7 @@ pages:
       - page: compare-cost
         type: supports
         note: 課金と上限の違いが、選び方の根拠になる
-    selected_draft: null
+    selected_draft: a
 
   - id: chapter2
     role: section
@@ -149,7 +149,7 @@ pages:
       - 構成要素、作成とテスト
       - エージェントのツールにする条件
       - 高速モード（プレビュー）と課金
-    selected_draft: null
+    selected_draft: a
 
   - id: af-parts
     role: content
@@ -162,7 +162,7 @@ pages:
       - 【公式】アクションは 4 種類、AI（文章の生成、文書の処理、プロンプトの実行、エージェントを呼ぶ、呼んだエージェントへの返答）、人の関与（承認依頼、情報の入力）、組み込みのツール（ループ、分岐、データ操作、日付と時刻、子フロー）、コネクター（Microsoft 365、Microsoft 以外、カスタム）
       - 【公式】ソリューションに入り、下書き、バージョン、エクスポート、インポートを扱える
       - 出典 Agent flows overview｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview｜更新日 2026-11-12
-    selected_draft: null
+    selected_draft: a
 
   - id: af-build
     role: content
@@ -176,7 +176,7 @@ pages:
       - 【公式】テストは「Test」のパネルから、手動か自動で行う。デザイナーでのテストは容量を消費しない
       - 出典 Edit and manage your agent flow in the designer｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-designer｜更新日 2026-10-17
       - 出典 Agent flows overview｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview｜更新日 2026-11-12
-    selected_draft: null
+    selected_draft: a
 
   - id: af-tool
     role: content
@@ -189,7 +189,7 @@ pages:
       - 【公式】呼んだときの消費、トピックから呼ぶと「Classic answer」1 回分とフローのアクション。生成型のオーケストレーションから呼ぶと「Autonomous action」1 回分とフローのアクション
       - 出典 Add an agent flow as a tool to an agent｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-agent｜更新日 2026-11-04
       - 出典 Agent flows overview｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview｜更新日 2026-11-12
-    selected_draft: null
+    selected_draft: a
 
   - id: af-express
     role: content
@@ -205,7 +205,7 @@ pages:
       - 【公式】実行時の上限、2 分以内に完了、1 回の実行で 100 アクションまで（ループは繰り返しごとに数える）、Apply to each は 100 件まで、Do until は 100 回まで、変数は 1,024 文字まで、コネクターの応答は 64 KB まで
       - 【未確認】ツールの条件の「100 秒」と、ここでの「2 分」の関係は、公式ページに記載なし
       - 出典 Speed up agent flow execution with express mode (preview)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-flow-express-mode｜更新日 2026-11-30
-    selected_draft: null
+    selected_draft: a
 
   - id: af-billing
     role: content
@@ -221,7 +221,7 @@ pages:
       - 【公式】管理センターでエージェントに設定した月の上限は、そのエージェントが呼ぶフローを止めない
       - 出典 Billing rates and management｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management｜更新日 2026-12-04
       - 出典 Standard harness licensing｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing｜更新日 2026-12-14
-    selected_draft: null
+    selected_draft: a
 
   - id: chapter3
     role: section
@@ -232,7 +232,7 @@ pages:
       - 構成要素、ノード単位のテスト
       - エージェントノード、コードノード（プレビュー）
       - 接続とツールの条件、課金
-    selected_draft: null
+    selected_draft: a
 
   - id: wf-parts
     role: content
@@ -250,7 +250,7 @@ pages:
       - page: af-parts
         type: contrasts
         note: エージェントフローのアクションの分類と比べる
-    selected_draft: null
+    selected_draft: a
 
   - id: wf-test
     role: content
@@ -264,7 +264,7 @@ pages:
       - 【公式】実行履歴は「Activity」のパネル。状態は Running、Waiting、Succeeded、Failed、Canceled
       - 【公式】コピーを作ると、無効の下書きになる。ソリューションの外のワークフローなどでは使えない
       - 出典 Edit and manage your workflow in the designer (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flow-designer｜更新日 2026-12-19
-    selected_draft: null
+    selected_draft: a
 
   - id: wf-agent-node
     role: content
@@ -278,7 +278,7 @@ pages:
       - 【公式】「Request human assistance when unsure」をオンにすると、迷ったときに接続の持ち主へメールし、返事を待つ
       - 【公式】評価は、専用のエージェントだけ。AI が作るテストの方法は 1 ノード 5 つまで、評価は 1 ノード 1 日 20 回まで。成功の基準はプレビュー
       - 出典 Add an agent node to a workflow (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/agent-node-workflow｜更新日 2026-12-04
-    selected_draft: null
+    selected_draft: a
 
   - id: wf-code
     role: content
@@ -292,7 +292,7 @@ pages:
       - 【公式】入っているライブラリの例、pandas、numpy、matplotlib、openpyxl、python-docx、python-pptx、pdfplumber、pypdf、Pillow
       - 【公式】直接入力した値は文字列で届く。変換しないと失敗することがある
       - 出典 Add a code node to a workflow (preview)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/code-node-workflow｜更新日 2026-12-05
-    selected_draft: null
+    selected_draft: a
 
   - id: wf-connections
     role: content
@@ -312,7 +312,7 @@ pages:
       - page: af-tool
         type: contrasts
         note: エージェントフローのツールの条件と同じであることを示す
-    selected_draft: null
+    selected_draft: a
 
   - id: wf-billing
     role: content
@@ -333,7 +333,7 @@ pages:
       - page: af-billing
         type: contrasts
         note: エージェントフローは、テストが課金されない
-    selected_draft: null
+    selected_draft: a
 
   - id: chapter4
     role: section
@@ -344,7 +344,7 @@ pages:
       - ライセンスと上限、アクションの数え方
       - エージェントから動くクラウドフローの上限
       - エージェントフローへの変換、管理
-    selected_draft: null
+    selected_draft: a
 
   - id: pa-licenses
     role: content
@@ -360,7 +360,7 @@ pages:
       - 出典 Types of Power Automate licenses｜https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types｜更新日 2026-09-22
       - 出典 Requests limits and allocations｜https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations｜更新日 2026-11-11
       - 出典 Overview of cloud flows｜https://learn.microsoft.com/en-us/power-automate/overview-cloud｜更新日 2026-12-02
-    selected_draft: null
+    selected_draft: a
 
   - id: pa-counting
     role: content
@@ -373,7 +373,7 @@ pages:
       - 【公式】トリガーとアクションの実行を 1 回ずつ数える。ループの中は繰り返しごと。成功も失敗も数え、スキップしたものは数えない
       - 【公式】上限を超えると、実行が遅くなる。コネクターごとの上限は別にある（例、SharePoint は 1 分に 600 アクション）
       - 出典 Power Automate licensing FAQ｜https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/faqs｜更新日 2026-12-17
-    selected_draft: null
+    selected_draft: a
 
   - id: pa-agent-limit
     role: content
@@ -389,7 +389,7 @@ pages:
       - 【公式】管理センターのリクエストのレポート（プレビュー）は、Copilot Studio からのリクエストを含まない
       - 【未確認】エージェントから動くクラウドフローを、どのユーザーのライセンスで数えるかは、公式ページに記載なし
       - 出典 Requests limits and allocations｜https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations｜更新日 2026-11-11
-    selected_draft: null
+    selected_draft: a
 
   - id: pa-convert
     role: content
@@ -404,7 +404,7 @@ pages:
       - 【公式】変換できるのはエージェントフローだけで、ワークフロー（新しい形式）には変換できない
       - 【未確認】変換したフローのトリガーを「When an agent calls the flow」に変えて、エージェントのツールにできるかは、公式ページに記載なし（使い分けガイドの「シナリオ 5 の設計（2）ツール化と課金」、31 ページ）
       - 出典 Agent flows overview｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview｜更新日 2026-11-12
-    selected_draft: null
+    selected_draft: a
 
   - id: pa-governance
     role: content
@@ -419,7 +419,7 @@ pages:
       - 【未確認】このデータポリシーが、エージェントフローとクラウドフローにどう適用されるかは、読んだ公式ページに記載なし
       - 出典 Power Automate licensing FAQ｜https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/faqs｜更新日 2026-12-17
       - 出典 Configure data policies for agents｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention｜更新日 2026-12-21
-    selected_draft: null
+    selected_draft: a
 
   - id: chapter5
     role: section
@@ -431,7 +431,7 @@ pages:
       - シナリオ 4 請求書と発注書の照合（ワークフロー）
       - シナリオ 5 既存フローの活用（Power Automate）
       - 作る前の確認リスト
-    selected_draft: null
+    selected_draft: a
 
   - id: scenario3
     role: content
@@ -451,20 +451,17 @@ pages:
       - page: af-tool
         type: details
         note: ツールの条件を、具体的な業務に当てはめる
-    selected_draft: null
+    selected_draft: a
 
   - id: scenario4
     role: content
-    title: シナリオ 4 照合のワークフロー
-    message: 記録と通知はワークフローに任せ、接続のアカウントと、尽きたときの止まり方を決めておきます。
-    summary: 使い分けガイドのシナリオ 4 を受け、Microsoft Copilot ハーネスのエージェントが呼ぶワークフローを設計する。接続、テスト、課金、未確認の承認を示す
+    title: シナリオ 4（1）照合のワークフロー
+    message: 記録と通知はワークフローに任せ、接続のアカウントとテストの順番を決めます。
+    summary: 使い分けガイドのシナリオ 4 を受け、Microsoft Copilot ハーネスのエージェントが呼ぶワークフローを設計する。接続、テストの順番、未確認の承認を示す。課金は次のページ
     key_points:
       - 【想定】請求書と発注書を突き合わせ、不一致を処理して承認につなげる（使い分けガイドの「シナリオ 4 請求書と発注書の照合」、26〜28 ページ）
       - 【提案】照合ファイルへの記録は共有のアカウント、利用者本人の受信箱を使う処理は本人のアカウントにする。接続ごとに選べることは公式
       - 【提案】ノード単位のテストで、記録と通知の接続先を 1 つずつ確かめてから、不一致のある請求書でフロー全体を試す
-      - 【公式】作り始めた時点から課金され、クレジットが尽きるとテストも止まる
-      - 【提案】尽きると照合の記録と通知が止まるため、一覧の「Credit usage (last 30 days)」を見る担当と、上限に近づいたら管理者に知らせる基準を、作る前に決める
-      - 【未確認】アクションごとの単価が公式ページにないため、費用は見積もれない。【提案】小さく試して、使用量を実測する
       - 【未確認】承認を求めるアクションは、公式ページに記載なし。代わりにある「人による情報の要求」で足りるかは確かめていない
       - 出典 Manage connections for a workflow (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/manage-connections-workflow｜更新日 2026-12-16
       - 出典 Edit and manage your workflow in the designer (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flow-designer｜更新日 2026-12-19
@@ -473,7 +470,26 @@ pages:
       - page: wf-connections
         type: details
         note: 接続の選び方を、具体的な業務に当てはめる
-    selected_draft: null
+    selected_draft: a
+
+  - id: scenario4-billing
+    role: content
+    title: シナリオ 4（2）課金とクレジットの見張り方
+    message: 単価が分からないので、小さく試して使用量を測り、見る担当を決めておきます。
+    summary: シナリオ 4 のワークフローの課金を示す。作り始めた時点から課金されること、尽きたときに止まるもの、見積もれない理由と、見張り方の提案
+    key_points:
+      - 【公式】Microsoft Copilot ハーネスは、作り始めた時点から課金される。自然言語での作成、テスト、評価の生成もクレジットを使う
+      - 【公式】クレジットが尽きると、テストを含む新しい実行が止まる。実行中のものは最後まで動く
+      - 【提案】尽きると照合の記録と通知が止まるため、一覧の「Credit usage (last 30 days)」を見る担当と、上限に近づいたら管理者に知らせる基準を、作る前に決める
+      - 【未確認】アクションごとの単価が公式ページにないため、費用は見積もれない
+      - 【提案】小さく試して、使用量を実測してから、扱う請求書の件数を広げる
+      - 出典 Workflows overview (Microsoft Copilot)｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview｜更新日 2026-12-07
+      - 出典 Overview of usage-based billing｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview｜更新日 2026-12-05
+    relations:
+      - page: wf-billing
+        type: details
+        note: ワークフローの課金を、具体的な業務に当てはめる
+    selected_draft: a
 
   - id: scenario5
     role: content
@@ -495,7 +511,7 @@ pages:
       - page: pa-convert
         type: details
         note: 変換の制約を、判断材料にする
-    selected_draft: null
+    selected_draft: a
 
   - id: checklist
     role: closing
@@ -509,7 +525,7 @@ pages:
       - 接続、本人のアカウントか共有のアカウントか（第 3 章）
       - データポリシー、エージェントが使うコネクターが止められていないか。フローへの適用は未確認なので、管理者に確かめる（第 4 章）
       - プレビューの機能（高速モード、コードノード、評価の基準）と、ワークフロー全体の提供状況は、本番に入れる前に最新の状態を確かめる
-    selected_draft: null
+    selected_draft: a
 
   - id: sources
     role: content
@@ -523,7 +539,7 @@ pages:
       - Add an agent flow as a tool to an agent｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-agent｜2026-11-04
       - Speed up agent flow execution with express mode (preview)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-flow-express-mode｜2026-11-30
       - Billing rates and management｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management｜2026-12-04
-    selected_draft: null
+    selected_draft: a
 
   - id: sources2
     role: content
@@ -536,7 +552,7 @@ pages:
       - Edit and manage your workflow in the designer (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flow-designer｜2026-12-19
       - Add a code node to a workflow (preview)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/code-node-workflow｜2026-12-05
       - Add a workflow as a tool to an agent (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flow-agent｜2026-12-11
-    selected_draft: null
+    selected_draft: a
 
   - id: sources3
     role: content
@@ -549,7 +565,7 @@ pages:
       - Enforcement policy for agents consuming Copilot Credits｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/enforcement-policy-credits｜2026-11-24
       - Overview of usage-based billing｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview｜2026-12-05
       - Overview of cloud flows｜Learn｜https://learn.microsoft.com/en-us/power-automate/overview-cloud｜2026-12-02
-    selected_draft: null
+    selected_draft: a
 
   - id: sources4
     role: content
@@ -562,4 +578,4 @@ pages:
       - Power Automate licensing FAQ｜Learn｜https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/faqs｜2026-12-17
       - Configure data policies for agents｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention｜2026-12-21
       - 見直し方、更新日が調査日（2026-12-28）より新しい出典を探し、読み直す。プレビューの機能（高速モード、コードノード）と、ワークフローの課金を先に見直す
-    selected_draft: null
+    selected_draft: a

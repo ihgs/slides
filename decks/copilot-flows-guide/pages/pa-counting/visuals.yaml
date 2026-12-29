@@ -1,0 +1,5 @@
+version: 1
+page: pa-counting
+status: approved
+decision: 起動のしかたごとに、どのライセンスで数えるかと、数え方の規則を示す内容で、表（table-src）か行（rows-src）で足りるため、図は使わない
+visuals: []

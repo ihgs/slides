@@ -1,0 +1,23 @@
+version: 1
+page: af-billing
+concept: 単価、課金されない実行と課金される実行、尽きたとき、見積もりの例を、印つきの行で並べる案。見積もりだけが【提案】であることを見出しで分ける。
+template: rows2-src
+slots:
+  rows:
+    - label: 【公式】単価
+      text: "**100 アクションで 13 Copilot クレジット**。トリガーの実行も 1 アクションとして数える。フローが始まらなかったポーリングの評価も数える"
+    - label: 【公式】課金されない
+      text: Microsoft 365 Copilot のライセンスを持つ利用者が認証済みで使い、「When an agent calls the flow」のトリガーで動いた実行。テストチャットとデザイナーでのテスト
+    - label: 【公式】課金される
+      text: イベントのトリガーや Power Automate のフローから自律的に動いたもの、ほかのトリガーで動いたもの
+    - label: 【公式】尽きたとき
+      text: 新しいフローの実行だけが止まり、エージェントは応答を続ける。従量課金を設定した環境は止まらない。管理センターでエージェントに設定した月の上限は、呼ぶフローを止めない
+    - label: 【提案】見積もりの例
+      text: 1 回 20 アクションのフローを月 1,000 回動かすと、2 万アクションで **2,600 クレジット**（回数とアクションの数は想定。単価は公式）
+  sources:
+    - name: Billing rates and management
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+      date: 更新日 2026-12-04
+    - name: Standard harness licensing
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
+      date: 更新日 2026-12-14

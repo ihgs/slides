@@ -1,0 +1,24 @@
+version: 1
+page: compare-cost
+concept: フローごとに見出しと 2 行の説明を並べ、単価、テストの扱い、ライセンスごとの上限を省かずに文章で読ませる案。
+template: rows2-src
+slots:
+  rows:
+    - label: エージェントフロー
+      text: 【公式】**100 アクションで 13 クレジット**。デザイナーとテストチャットでのテストは消費しない
+    - label: ワークフロー
+      text: 【公式】アクションごとにクレジットを使う。Microsoft Copilot ハーネスは**作り始めた時点から課金**。クレジットがないとテストの実行も止まる
+    - label: クラウドフロー
+      text: 【公式】Power Automate のライセンスごとの 1 日の上限で数える。Premium は 1 ユーザー 24 時間に 4 万、Process は 1 ライセンス 25 万
+    - label: 尽きたとき
+      text: 【公式】エージェントフローとワークフローは、新しい実行が止まる。実行中のものは最後まで動く
+  sources:
+    - name: Billing rates and management
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+      date: 更新日 2026-12-04
+    - name: Harnesses in Copilot Studio
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview
+      date: 更新日 2026-11-27
+    - name: Requests limits and allocations
+      url: https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations
+      date: 更新日 2026-11-11
