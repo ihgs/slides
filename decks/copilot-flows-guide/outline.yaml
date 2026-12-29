@@ -9,8 +9,7 @@ template_set: knowledge
 copyright: © 2026 ihgs
 status: approved
 open_questions:
-  - 出典の取得日は 2026-12-28。公式の 20 ページから整理した
-  - Power Automate のクラウドフローから Copilot Studio のエージェントを呼ぶアクションの名前と使い方は、読んだ公式ページに記載がない
+  - 出典の取得日は 2026-12-28（付録は 2026-12-29）。公式の 31 ページから整理した
   - Copilot Studio のエージェントが、エージェントフローに変換していない Power Automate のクラウドフローを、直接ツールとして呼べるかは、読んだ公式ページに記載がない。変換したフローのトリガーを「When an agent calls the flow」に変えられるかも、記載がない
   - エージェントから動くクラウドフローを、どのユーザーのライセンスで数えるかは、公式ページに記載がない。分かっているのは、テナント全体で 24 時間に 25 万リクエストの上限があることだけ
   - 標準ハーネスのエージェントがワークフロー（新しい形式）を、Microsoft Copilot ハーネスのエージェントがエージェントフローを、ツールとして呼べるかは、公式ページに記載がない
@@ -24,6 +23,14 @@ open_questions:
   - 第 5 章のシナリオは、使い分けガイドの第 2 章の想定例を引き継ぐ。業務の設定はこちらで作った想定で、実在の業務や公式の事例ではない
   - 更新日は Microsoft Learn のページのメタデータ（updated_at）の日付で、本文の変更日とは限らない
   - 日本語環境と日本のテナントでの提供状況は確認できていない
+  - 付録の前提「クレジットを使えない」は、ユーザーの指定「標準ハーネスの範囲」を、エージェントは標準ハーネスで使い、フローは Power Automate のクラウドフローで組む、と受け取ったもの
+  - 環境の Copilot クレジットが 0 のとき、Microsoft 365 Copilot のライセンスを持つ利用者の「課金なし」の利用（決まった応答、エージェントフロー）が止まらずに動くかは、公式ページに記載がない
+  - 承認者が Teams で承認に応答できるかは、読んだ公式ページ（Approvals コネクター、承認の作り方）に記載がない
+  - Excel Online (Business) の「Run script」は非推奨と表示されているが、置き換え先のアクションは記載がない
+  - クラウドフローから「Execute Agent and wait」で標準ハーネスのエージェントを呼んだとき、エージェント側の応答が課金されるかは、公式ページに記載がない
+  - Copilot クレジットのない環境で、標準ハーネスのエージェントを作って公開できるかは、公式ページに記載がない。分かっているのは、ユーザーライセンスに前払いのパックが要ること、試用では公開できないこと、「Copilot Studio for Microsoft Teams」のプランでクラシックのエージェントを Teams に公開できること（このプランがクレジットを使うかは記載なし）
+  - 生成型のオーケストレーションからフローを呼んだときの区分（本編の Autonomous action）が、料金表の Agent action に当たるかは、公式ページに記載がない
+  - エージェントから呼ぶ Power Automate のクラウドフローの時間の上限は、公式ページに記載がない
 
 pages:
   - id: cover
@@ -46,6 +53,7 @@ pages:
       - 扱うのは、Copilot Studio のエージェントフロー、ワークフロー（新しい形式、Microsoft Copilot ハーネス）、Power Automate のクラウドフローのうち Copilot Studio と組み合わせる部分
       - 扱わないのは、Microsoft 365 Copilot の Workflows、デスクトップフロー（RPA）、Customer Conversation ハーネス
       - 第 5 章のシナリオは、使い分けガイドの第 2 章の想定例を引き継ぐ。業務の設定はこちらで作った想定
+      - 付録（33〜40 ページ）で、Copilot クレジットを使えないときの代替を示す。付録の調査日は 2026-12-29
     selected_draft: a
 
   - id: map
@@ -159,7 +167,7 @@ pages:
     key_points:
       - 【公式】エージェントフローは、トリガー 1 つと、1 つ以上のアクションでできている
       - 【公式】トリガーは、手動で実行するもの、スケジュール、ほかのイベントで動くもの
-      - 【公式】アクションは 4 種類、AI（文章の生成、文書の処理、プロンプトの実行、エージェントを呼ぶ、呼んだエージェントへの返答）、人の関与（承認依頼、情報の入力）、組み込みのツール（ループ、分岐、データ操作、日付と時刻、子フロー）、コネクター（Microsoft 365、Microsoft 以外、カスタム）
+      - 【公式】アクションは 4 種類、AI（文章の生成、文書の処理、プロンプトの実行、エージェントを呼ぶ、呼んだエージェントへの返答）、人の関与（承認依頼、情報の提供など）、組み込みのツール（ループ、分岐、データ操作、日付と時刻、子フロー）、コネクター（Microsoft 365、Microsoft 以外、カスタム）
       - 【公式】ソリューションに入り、下書き、バージョン、エクスポート、インポートを扱える
       - 出典 Agent flows overview｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview｜更新日 2026-11-12
     selected_draft: a
@@ -210,7 +218,7 @@ pages:
   - id: af-billing
     role: content
     title: エージェントフローの課金
-    message: 100 アクションで 13 クレジットです。Microsoft 365 Copilot の利用者が呼ぶ実行は課金されません。
+    message: 100 アクションで 13 クレジット。M365 Copilot 利用者がエージェントから呼ぶ実行は課金されません。
     summary: 単価、トリガーの課金、課金されない実行、クレジットが尽きたときの動きを示す
     key_points:
       - 【公式】100 アクションで 13 Copilot クレジット。トリガーの実行も 1 アクションとして数える。フローが始まらなかったポーリングの評価も数える
@@ -283,7 +291,7 @@ pages:
   - id: wf-code
     role: content
     title: コードノード（プレビュー）
-    message: Python で表の集計や文書の処理ができますが、外部へは接続できません。
+    message: Python で表の集計やデータの変換ができますが、外部への接続とファイルの受け渡しはできません。
     summary: 実行環境、時間の上限、出力、使えないこと、入っているライブラリを示す。プレビューで本番向けではないことを明記する
     key_points:
       - 【公式】プレビュー。本番での利用は想定されていない
@@ -514,7 +522,7 @@ pages:
     selected_draft: a
 
   - id: checklist
-    role: closing
+    role: content
     title: 作る前の確認リスト
     message: 環境、課金、上限、接続、データポリシーの 5 点を、作る前に管理者と確かめましょう。
     summary: 各章の内容から、作り始める前に確かめることをまとめる。新しい事実は足さない
@@ -527,11 +535,167 @@ pages:
       - プレビューの機能（高速モード、コードノード、評価の基準）と、ワークフロー全体の提供状況は、本番に入れる前に最新の状態を確かめる
     selected_draft: a
 
+  - id: appendix
+    role: section
+    title: 付録 クレジットを使えないときの代替
+    message: Copilot クレジットを使えない前提で、シナリオ 3〜5 を Power Automate で組み直します。
+    summary: 付録の扉。エージェントは標準ハーネスで使い、フローはクレジットを使わない Power Automate のクラウドフローで組む、という前提を示す
+    key_points:
+      - 前提、エージェントは標準ハーネス、フローは Power Automate のクラウドフロー
+      - 使えるもの、使えないもの
+      - 標準ハーネスで課金されない条件
+      - Power Automate で代わりになるもの
+      - シナリオ 3〜5 の代替と、代替でできなくなること
+    selected_draft: a
+
+  - id: alt-scope
+    role: content
+    title: 使えるもの、使えないもの
+    message: ワークフローは使えず、エージェントフローは確かめるまで使わないので、フローは Power Automate で組みます。
+    summary: クレジットを使えない前提で、本編の機能のうち使えるものと使えないもの、付録全体を左右する未確認の点を整理する
+    key_points:
+      - 【想定】エージェントは標準ハーネスで使い、フローは Copilot クレジットを使わない Power Automate のクラウドフローで組む（この付録で置いた前提）
+      - 【公式】標準ハーネスで Copilot Studio のユーザーライセンスを得るには、前払いのクレジットのパックが要る。試用ライセンスでは作れるが公開できない。Microsoft 365 の一部に含まれる「Copilot Studio for Microsoft Teams」のプランは、クラシックのオーケストレーションのエージェントを作って Teams に公開できる
+      - 【公式】Power Automate のクラウドフローは、Power Automate のライセンスで数え、Copilot Studio の利用停止と課金の対象にならない
+      - 【公式】Microsoft Copilot ハーネスは作り始めた時点から課金され、Microsoft 365 Copilot の利用者でも「課金なし」の対象外（本編 20 ページ）。【提案】そのため、ワークフロー、エージェントノード、コードノードは使わない
+      - 【公式】エージェントフローは、Microsoft 365 Copilot の利用者が認証済みで「When an agent calls the flow」から呼ぶ実行だけ課金なし（次のページ）。【未確認】環境のクレジットが 0 のときに動くかは記載なし。【提案】確かめるまで使わず、確かめられれば本編の設計に戻す
+      - 【未確認】エージェントから、変換していないクラウドフローを直接呼べるかは記載なし。呼べないときは、フローの入口を Forms、Power Apps、または逆向きの「Execute Agent and wait」にする（シナリオ別の代替で示す）
+      - 【公式】クラウドフローで AI のプロンプトやモデル（AI Builder）を使うと、AI Builder クレジットを先に、次に Copilot クレジットを使う。付属の AI Builder クレジットは 2026-11-01 に削除と記載
+      - 出典 Standard harness licensing｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing｜更新日 2026-12-14
+      - 出典 Get access to Copilot Studio｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-licensing-subscriptions｜更新日 2026-10-27
+      - 出典 Billing rates and management｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management｜更新日 2026-12-04
+      - 出典 Licensing and AI Builder credits｜https://learn.microsoft.com/en-us/ai-builder/credit-management｜更新日 2026-10-09
+    notes: ページに載せきれなかった内容。【公式】試用のライセンスではエージェントを作れるが、公開できない。【公式】Microsoft 365 の一部に含まれる「Copilot Studio for Microsoft Teams」のプランは、クラシックのオーケストレーションのエージェントを作って Teams に公開できる。【公式】Power Automate のクラウドフローは Power Automate のライセンスで数える。【未確認】エージェントからクラウドフローを呼べないときは、入口を Forms、Power Apps、または逆向きの「Execute Agent and wait」にする。【提案】エージェントフローが課金なしで動くと確かめられれば、本編の設計に戻す。【公式】クラウドフローで AI のプロンプトやモデルを使うと、AI Builder クレジットを先に、次に Copilot クレジットを使う。付属の AI Builder クレジットは 2026-11-01 に削除と記載（Licensing and AI Builder credits）
+    selected_draft: a
+
+  - id: alt-licensed
+    role: content
+    title: 標準ハーネスで課金されない条件
+    message: ライセンスを持つ利用者なら、決まった応答とエージェントの操作は課金されません。
+    summary: Microsoft 365 Copilot のライセンスを持つ利用者の「課金なし」の範囲と、課金される場合、確認できていない点を示す
+    key_points:
+      - 【公式】Microsoft 365 Copilot のライセンスを持つ利用者が、そのユーザーの認証済みの ID でエージェントを使うと、Classic answer（通常 1 クレジット）と Agent action（通常 5 クレジット）は課金なし
+      - 【公式】Agent action は「トリガー、深い推論、トピックの移動など」と説明されている。【未確認】生成型のオーケストレーションからフローを呼んだとき（本編 11 ページの Autonomous action）が、この Agent action に当たるかは記載なし
+      - 【公式】Generative answer（通常 2 クレジット）は課金される。例外は、Microsoft 365 の Agent Builder で作り、テナントのグラフを使わない場合
+      - 【公式】エージェントフローは、ライセンスを持つ利用者が「When an agent calls the flow」で呼ぶ実行だけ課金なし。エージェントが自律的に動いて起動したフローは、通常どおり課金される
+      - 【公式】料金表の例では、ライセンスを持たない利用者の分を課金に数えている
+      - 【未確認】環境のクレジットが 0 のとき、課金なしの利用が止まらずに動くかは、公式ページに記載なし
+      - 【提案】クレジットなしで運用するなら、トピックの決まった応答で組み、フローはトピックから呼び、生成型の回答は使わず、利用者をライセンスを持つ人に限る
+      - 出典 Billing rates and management｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management｜更新日 2026-12-04
+    notes: ページに載せきれなかった内容。【公式】Agent action は「トリガー、深い推論、トピックの移動など」と説明されている
+    selected_draft: a
+
+  - id: alt-pa-parts
+    role: content
+    title: Power Automate で代わりになるもの
+    message: 承認は Approvals、決まった処理は Office Scripts で代えられます。AI の判断は代えられません。
+    summary: 本編の機能の代わりに、Power Automate で使えるものと、その条件と制限を示す
+    key_points:
+      - 【公式】付録で使うコネクター（Approvals、Excel Online (Business)、Office 365 Outlook、Microsoft Copilot Studio）は、Power Automate ではどれも標準コネクター
+      - 【公式】承認は Approvals コネクターの「Start and wait for an approval」。承認者はメール、承認センター、Power Automate のアプリで応答できる。ゲストはポータルで応答する
+      - 【未確認】承認者が Teams で応答できるかは、読んだ公式ページに記載なし
+      - 【公式】Office Scripts は、Excel Online (Business) の「Run script」で実行する。Microsoft 365 の法人向けライセンスが要る。10 秒に 3 回、1 日 1,600 回まで
+      - 【公式】「Run script」と「Run script from SharePoint library」は、コネクターのページで非推奨と表示されている。置き換え先は記載なし
+      - 【公式】新しい顧客は AI Builder の容量を買えず、Copilot クレジットを買う。【提案】そのため、クレジットなしでは AI の判断や文書からの値の取り出しは代えられない
+      - 【公式】逆向きに、クラウドフローから標準ハーネスのエージェントを呼ぶには、Copilot Studio コネクターの「Execute Agent and wait」を使う。【未確認】このときのエージェント側の課金は記載なし
+      - 出典 Standard approvals (connector)｜https://learn.microsoft.com/en-us/connectors/approvals/｜更新日 2026-11-12
+      - 出典 Create and test an approval workflow｜https://learn.microsoft.com/en-us/power-automate/modern-approvals｜更新日 2026-12-01
+      - 出典 Run Office Scripts with Power Automate｜https://learn.microsoft.com/en-us/office/dev/scripts/develop/power-automate-integration｜更新日 2024-02-09
+      - 出典 Excel Online (Business) (connector)｜https://learn.microsoft.com/en-us/connectors/excelonlinebusiness/｜更新日 2026-12-18
+      - 出典 Office 365 Outlook (connector)｜https://learn.microsoft.com/en-us/connectors/office365/｜更新日 2026-10-01
+      - 出典 Microsoft Copilot Studio (connector)｜https://learn.microsoft.com/en-us/connectors/microsoftcopilotstudio/｜更新日 2026-07-11
+      - 出典 Licensing and AI Builder credits｜https://learn.microsoft.com/en-us/ai-builder/credit-management｜更新日 2026-10-09
+      - 出典 Call Copilot Studio agents from Power Automate｜https://learn.microsoft.com/en-us/power-automate/call-copilot-studio-agent｜更新日 2026-11-12
+    selected_draft: a
+
+  - id: alt-scenario3
+    role: content
+    title: 代替（1）シナリオ 3 ヘルプデスク
+    message: 聞き取りはトピックの決まった応答で行い、申請と承認はクラウドフローで組みます。
+    summary: シナリオ 3 を、クレジットを使わない前提で組み直す。受付番号までと承認を分ける本編の考え方を引き継ぎ、エージェントから呼べないときの入口を示す
+    key_points:
+      - 【想定】シナリオ 3（全社ヘルプデスク）を、クレジットを使わない前提で組み直す（本編 28 ページ）
+      - 【提案】聞き取りと振り分けは、トピックの決まった応答で組み、生成型の回答は使わない。利用者は Microsoft 365 Copilot のライセンスを持つ人に限る
+      - 【提案】エージェントから呼ぶフローは、申請を作って受付番号を返すところまでにし、トピックから呼ぶ（本編 28 ページと同じ分け方）
+      - 【提案】承認は、申請の作成をきっかけに動く自動のクラウドフローで「Start and wait for an approval」を使い、エージェントの応答を待たせない
+      - 【公式】ツールとして追加できるのはエージェントフローと書かれ、Power Automate のクラウドフローには触れていない。【未確認】変換していないクラウドフローを直接呼べるかと、そのときの時間の上限は記載なし
+      - 【提案】呼べなければ、Forms や Power Apps から起動するインスタントのクラウドフローにし、エージェントは案内だけにする
+      - 【公式】エージェントから動くクラウドフローは、テナント全体で 24 時間に 25 万リクエストまで（本編 24 ページ）
+      - 【提案】クレジットが 0 の環境で、ライセンスを持つ利用者が呼ぶエージェントフローが動くと確かめられれば、本編 28 ページの設計をそのまま使える
+      - 出典 Use agent flows with your agent｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow｜更新日 2026-10-31
+      - 出典 Standard approvals (connector)｜https://learn.microsoft.com/en-us/connectors/approvals/｜更新日 2026-11-12
+      - 出典 Requests limits and allocations｜https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations｜更新日 2026-11-11
+    relations:
+      - page: scenario3
+        type: contrasts
+        note: 本編の設計と、クレジットを使わない設計を比べる
+    notes: ページに載せきれなかった内容。【提案】クレジットが 0 の環境で、ライセンスを持つ利用者が呼ぶエージェントフローが動くと確かめられれば、本編 28 ページの設計をそのまま使える
+    selected_draft: a
+  - id: alt-scenario4
+    role: content
+    title: 代替（2）シナリオ 4 請求書の照合
+    message: 記録と通知はクラウドフロー、照合は Office Scripts で組み、AI の判断は人の承認に代えます。
+    summary: シナリオ 4 を、クレジットを使わない前提で組み直す。元のワークフローの各部分を何で代えるか、代えられない部分を示す
+    key_points:
+      - 【想定】シナリオ 4（請求書と発注書の照合）。本編の設計は Microsoft Copilot ハーネスのワークフローで、この前提では使えない（本編 29〜30 ページ）
+      - 【提案】請求書の受信をきっかけに動く自動のクラウドフローにし、照合ファイルへの記録と通知は Excel Online (Business) と Outlook のコネクターで行う
+      - 【提案】突き合わせの計算は Office Scripts で書き、「Run script」で呼ぶ。Python のコードノードの代わり
+      - 【公式】Run script は 1 日 1,600 回までで、非推奨と表示されている。【提案】件数の多い業務や、長く使う仕組みには向かない
+      - 【提案】不一致の判断（本編ではエージェントノード）は、担当者への承認依頼に置き換える
+      - 【公式】AI のプロンプトやモデルは、AI Builder クレジットか Copilot クレジットを使う。【提案】請求書の PDF から値を取り出す処理は代えられないので、人が入力するか、値が入ったデータで受け取る前提にする
+      - 出典 Run Office Scripts with Power Automate｜https://learn.microsoft.com/en-us/office/dev/scripts/develop/power-automate-integration｜更新日 2024-02-09
+      - 出典 Excel Online (Business) (connector)｜https://learn.microsoft.com/en-us/connectors/excelonlinebusiness/｜更新日 2026-12-18
+      - 出典 Licensing and Copilot Credits (AI Builder)｜https://learn.microsoft.com/en-us/ai-builder/message-management｜更新日 2026-06-15
+    relations:
+      - page: scenario4
+        type: contrasts
+        note: 本編の設計と、クレジットを使わない設計を比べる
+    selected_draft: a
+
+
+  - id: alt-scenario5
+    role: content
+    title: 代替（3）シナリオ 5 既存フロー
+    message: Power Automate のまま使い、呼ばれる回数を自分で数えて、Process ライセンスの要否を決めます。
+    summary: シナリオ 5 を、クレジットを使わない前提で見直す。変換の道がなくなること、上限の見張り方、エージェントから呼べないときの逆向きの形を示す
+    key_points:
+      - 【想定】シナリオ 5（すでに動いている既存のクラウドフロー）（本編 31 ページ）
+      - 【公式】Power Automate のまま使えば、Power Automate のライセンスで数え、Copilot クレジットを使わない
+      - 【公式】変換には、環境に Copilot Studio の容量（前払いか従量課金）が要り、変換後はクレジットで数え、元に戻せない（本編 25 ページ）。【提案】この前提では変換を選ばない
+      - 【公式】エージェントから動くクラウドフローは、テナント全体で 24 時間に 25 万リクエストまで。Process ライセンスはフローに 24 時間 25 万リクエストを与え、別の容量の枠に移す
+      - 【公式】管理センターのリクエストのレポート（プレビュー）は、Copilot Studio からのリクエストを含まない（本編 24 ページ）
+      - 【提案】エージェントから呼ばれる回数をフロー側で数えて記録し、テナント全体の 25 万に近づく前に Process ライセンスを割り当てる。最初から割り当てるかは、見込みの回数で決める
+      - 【未確認】エージェントからそのまま呼べるかは、本編と同じく記載なし
+      - 【提案】エージェントから呼べないときは、逆向きに、クラウドフローから「Execute Agent and wait」で標準ハーネスのエージェントを呼ぶ形を検討する。【未確認】エージェント側の課金は記載なし
+      - 出典 Requests limits and allocations｜https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations｜更新日 2026-11-11
+      - 出典 Call Copilot Studio agents from Power Automate｜https://learn.microsoft.com/en-us/power-automate/call-copilot-studio-agent｜更新日 2026-11-12
+    relations:
+      - page: scenario5
+        type: contrasts
+        note: 本編の 2 つの道のうち、残る道を示す
+    notes: ページに載せきれなかった内容。【提案】最初から Process ライセンスを割り当てるかは、見込みの回数で決める
+    selected_draft: a
+
+  - id: alt-limits
+    role: content
+    title: 代替でできなくなること
+    message: 生成型の回答、AI の判断、Python が使えなくなります。呼び出し方は試して確かめましょう。
+    summary: 付録のまとめ。代替でできなくなることと、作る前に試すこと、クレジットを使えるようになったときの備えを示す。新しい事実は足さない
+    key_points:
+      - 生成型の回答、エージェントは決まった応答だけになる（付録の「標準ハーネスで課金されない条件」）
+      - AI の判断と、文書からの値の取り出し、人の承認か、値が入ったデータに置き換える
+      - Python のコードノード、Office Scripts に置き換えるが、1 日 1,600 回と非推奨の表示に注意
+      - ワークフローの機能（ノード単位のテスト、エージェントノード）。エージェントフローの高速モードは、課金なしで動くと確かめられるまで使わない
+      - 【提案】作る前に、標準ハーネスのエージェントのトピックから、変換していないクラウドフローを呼べるかを試す。呼べなければ、各シナリオの代わりの入口を使う
+      - 【提案】作る前に、クレジットが 0 の環境で、ライセンスを持つ利用者がトピックとエージェントフローを動かせるかを試す
+      - 【提案】クレジットを使えるようになったら本編の設計に戻せるよう、フローの入口と処理を分けておく
+    selected_draft: a
+
   - id: sources
     role: content
     title: 出典一覧（1）
-    message: 各ページの根拠は、次の公式ページです。20 件を 4 ページに分け、ここでは最初の 6 件を示します。
-    summary: 使った出典 20 件のうち、最初の 6 件の一覧（名前、種類、更新日、URL、使ったページ）
+    message: 各ページの根拠は、次の公式ページです。31 件を 6 ページに分け、ここでは最初の 6 件を示します。
+    summary: 使った出典 31 件のうち、最初の 6 件の一覧（名前、種類、更新日、URL、使ったページ）
     key_points:
       - Harnesses in Copilot Studio｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview｜2026-11-27
       - Agent flows overview｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview｜2026-11-12
@@ -545,7 +709,7 @@ pages:
     role: content
     title: 出典一覧（2）
     message: 次の 5 件です。課金とワークフローの出典が中心です。
-    summary: 使った出典 20 件のうち、2 ページ目の 5 件の一覧
+    summary: 使った出典 31 件のうち、2 ページ目の 5 件の一覧
     key_points:
       - Standard harness licensing｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing｜2026-12-14
       - Workflows overview (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview｜2026-12-07
@@ -558,7 +722,7 @@ pages:
     role: content
     title: 出典一覧（3）
     message: 次の 5 件です。ワークフローの続きと、クレジットの出典です。
-    summary: 使った出典 20 件のうち、3 ページ目の 5 件の一覧
+    summary: 使った出典 31 件のうち、3 ページ目の 5 件の一覧
     key_points:
       - Add an agent node to a workflow (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/agent-node-workflow｜2026-12-04
       - Manage connections for a workflow (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/manage-connections-workflow｜2026-12-16
@@ -569,13 +733,40 @@ pages:
 
   - id: sources4
     role: content
-    title: 出典一覧（4）と見直し方
-    message: 最後の 4 件です。更新日が調査日より新しい出典から見直してください。
-    summary: 使った出典 20 件のうち、最後の 4 件の一覧と、見直し方
+    title: 出典一覧（4）
+    message: 次の 6 件です。ライセンス、データポリシー、付録の承認の出典です。
+    summary: 使った出典 31 件のうち、4 ページ目の 6 件の一覧
     key_points:
       - Types of Power Automate licenses｜Learn｜https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types｜2026-09-22
       - Requests limits and allocations｜Learn｜https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations｜2026-11-11
       - Power Automate licensing FAQ｜Learn｜https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/faqs｜2026-12-17
       - Configure data policies for agents｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention｜2026-12-21
-      - 見直し方、更新日が調査日（2026-12-28）より新しい出典を探し、読み直す。プレビューの機能（高速モード、コードノード）と、ワークフローの課金を先に見直す
+      - Standard approvals (connector)｜Learn｜https://learn.microsoft.com/en-us/connectors/approvals/｜2026-11-12
+      - Create and test an approval workflow｜Learn｜https://learn.microsoft.com/en-us/power-automate/modern-approvals｜2026-12-01
+    selected_draft: a
+
+  - id: sources5
+    role: content
+    title: 出典一覧（5）
+    message: 次の 6 件です。Office Scripts、AI Builder、エージェントの呼び出しの出典です。
+    summary: 使った出典 31 件のうち、5 ページ目の 6 件の一覧
+    key_points:
+      - Run Office Scripts with Power Automate｜Learn｜https://learn.microsoft.com/en-us/office/dev/scripts/develop/power-automate-integration｜2024-02-09
+      - Excel Online (Business) (connector)｜Learn｜https://learn.microsoft.com/en-us/connectors/excelonlinebusiness/｜2026-12-18
+      - Licensing and Copilot Credits (AI Builder)｜Learn｜https://learn.microsoft.com/en-us/ai-builder/message-management｜2026-06-15
+      - Licensing and AI Builder credits｜Learn｜https://learn.microsoft.com/en-us/ai-builder/credit-management｜2026-10-09
+      - Call Copilot Studio agents from Power Automate｜Learn｜https://learn.microsoft.com/en-us/power-automate/call-copilot-studio-agent｜2026-11-12
+      - Use agent flows with your agent｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow｜2026-10-31
+    selected_draft: a
+
+  - id: sources6
+    role: content
+    title: 出典一覧（6）と見直し方
+    message: 最後の 3 件です。更新日が調査日より新しい出典から見直してください。
+    summary: 使った出典 31 件のうち、最後の 3 件の一覧と、見直し方
+    key_points:
+      - Get access to Copilot Studio｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-licensing-subscriptions｜2026-10-27
+      - Office 365 Outlook (connector)｜Learn｜https://learn.microsoft.com/en-us/connectors/office365/｜2026-10-01
+      - Microsoft Copilot Studio (connector)｜Learn｜https://learn.microsoft.com/en-us/connectors/microsoftcopilotstudio/｜2026-07-11
+      - 見直し方、更新日が調査日（本編 2026-12-28、付録 2026-12-29）より新しい出典を探し、読み直す。プレビューの機能（高速モード、コードノード）、ワークフローの課金、付録の Run script の非推奨とライセンスを先に見直す
     selected_draft: a

@@ -1,0 +1,5 @@
+version: 1
+page: alt-pa-parts
+status: approved
+decision: 本編の機能と、Power Automate で代わりになるもの、その条件と制限を並べるページで、事実の一覧になる。「本編の機能、代わり、条件と制限」の表（table-src）で対応が読み取れ、出典も添えられるため、図は使わない。置き換えの対応を構図で見せるのは、業務に当てはめた alt-scenario4 の図に任せる。逆向きの呼び出し（Execute Agent and wait）の向きは alt-scenario5 の図で見せる
+visuals: []

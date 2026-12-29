@@ -5,7 +5,7 @@ template: visual-caption-src
 slots:
   visual:
     ref: connection-accounts
-  caption: 【公式】ツールの条件はエージェントフローと同じ 4 つ。「Add a tool」で「Workflows」を選び、説明をはっきり書く。接続の管理は地域ごとに展開中。【未確認】トリガーの名前がページによって食い違う
+  caption: 【公式】ツールの条件はエージェントフローと同じ 4 つ。接続の管理は地域ごとに展開中。【未確認】トリガーの名前が「When an agent calls the flow」と「…the workflow」で食い違う
   sources:
     - name: Manage connections for a workflow (Microsoft Copilot)
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/manage-connections-workflow

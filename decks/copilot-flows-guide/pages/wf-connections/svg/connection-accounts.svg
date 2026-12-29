@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 348">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-muted)"/>
+    </marker>
+  </defs>
+
+  <!-- 線 -->
+  <path d="M128 148 L172 148" stroke="var(--c-muted)" stroke-width="2.5" marker-end="url(#head)"/>
+  <path d="M338 148 L530 148" stroke="var(--c-muted)" stroke-width="2.5" marker-end="url(#head)"/>
+  <path d="M888 115 L966 115" stroke="var(--c-muted)" stroke-width="2.5"/>
+  <path d="M966 50 L922 50 L922 180 L966 180" fill="none" stroke="var(--c-muted)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M888 239 L966 239" stroke="var(--c-muted)" stroke-width="2.5"/>
+
+  <!-- 利用者 -->
+  <rect x="10" y="93" width="110" height="110" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:users" x="41" y="107" width="48" height="48" color="var(--c-text)"/>
+  <text x="65" y="183" text-anchor="middle" font-size="22" font-weight="700" fill="var(--c-text)">利用者</text>
+
+  <!-- エージェント -->
+  <rect x="180" y="93" width="150" height="110" rx="14" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="2.5"/>
+  <use href="icon:bot" x="233" y="107" width="44" height="44" color="var(--c-primary)"/>
+  <text x="255" y="183" text-anchor="middle" font-size="20" font-weight="700" fill="var(--c-text)">エージェント</text>
+
+  <!-- ツールとして呼ぶ -->
+  <rect x="349" y="104" width="170" height="30" rx="15" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="434" y="125" text-anchor="middle" font-size="18" fill="var(--c-text)">ツールとして呼ぶ</text>
+
+  <!-- ワークフロー -->
+  <rect x="538" y="16" width="360" height="264" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="2"/>
+  <use href="icon:workflow" x="552" y="28" width="36" height="36" color="var(--c-accent)"/>
+  <text x="598" y="53" font-size="20" font-weight="700" fill="var(--c-text)">ワークフロー</text>
+
+  <!-- 接続の参照ごとに選ぶ（括弧） -->
+  <path d="M672 100 L664 100 L664 254 L672 254 M664 177 L656 177" fill="none" stroke="var(--c-primary)" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="600" y="171" text-anchor="middle" font-size="18" font-weight="700" fill="var(--c-primary)"><tspan x="600">接続の参照</tspan><tspan x="600" dy="1.4em">ごとに選ぶ</tspan></text>
+
+  <!-- 2 つの札 -->
+  <rect x="680" y="90" width="200" height="50" rx="8" fill="var(--c-bg)" stroke="var(--c-primary)" stroke-width="2.5"/>
+  <text x="780" y="122" text-anchor="middle" font-size="20" font-weight="700" fill="var(--c-text)">End user account</text>
+  <rect x="680" y="214" width="200" height="50" rx="8" fill="var(--c-bg)" stroke="var(--c-primary)" stroke-width="2.5"/>
+  <text x="780" y="246" text-anchor="middle" font-size="20" font-weight="700" fill="var(--c-text)">Shared account</text>
+
+  <!-- 公開すると反映 -->
+  <rect x="641" y="292" width="154" height="32" rx="16" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="718" y="314" text-anchor="middle" font-size="18" fill="var(--c-text)">公開すると反映</text>
+
+  <!-- それぞれ本人の接続 -->
+  <use href="icon:user-key" x="974" y="30" width="40" height="40" color="var(--c-text)"/>
+  <use href="icon:user-key" x="974" y="95" width="40" height="40" color="var(--c-text)"/>
+  <use href="icon:user-key" x="974" y="160" width="40" height="40" color="var(--c-text)"/>
+  <path d="M1020 34 L1026 34 L1026 196 L1020 196" fill="none" stroke="var(--c-border)" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="1034" y="85" width="120" height="60" rx="12" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="1094" y="109" text-anchor="middle" font-size="18" fill="var(--c-text)"><tspan x="1094">それぞれ</tspan><tspan x="1094" dy="1.4em">本人の接続</tspan></text>
+
+  <!-- 選んだ 1 つの接続 -->
+  <use href="icon:key" x="974" y="219" width="40" height="40" color="var(--c-text)"/>
+  <rect x="1034" y="209" width="120" height="60" rx="12" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="1094" y="233" text-anchor="middle" font-size="18" fill="var(--c-text)"><tspan x="1096">選んだ </tspan><tspan x="1094" dy="1.4em">1 つの接続</tspan></text>
+</svg>

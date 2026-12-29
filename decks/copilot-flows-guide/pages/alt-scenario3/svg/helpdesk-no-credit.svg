@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 348">
+  <defs>
+    <marker id="ah-muted" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-muted)"/>
+    </marker>
+  </defs>
+
+  <!-- こちらの設計案 -->
+  <rect x="12" y="12" width="158" height="32" rx="16" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="91" y="34.3" text-anchor="middle" font-size="18" fill="var(--c-muted)">こちらの設計案</text>
+
+  <!-- 全社からの問い合わせ -->
+  <rect x="12" y="56" width="128" height="120" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:users" x="58" y="68" width="36" height="36" color="var(--c-muted)"/>
+  <text x="76" y="134" text-anchor="middle" font-size="20" fill="var(--c-text)">全社からの<tspan x="76" dy="1.3em">問い合わせ</tspan></text>
+  <path d="M148 116 L178 116" stroke="var(--c-muted)" stroke-width="2.5" fill="none" marker-end="url(#ah-muted)"/>
+
+  <!-- 標準ハーネス（エージェントの形） -->
+  <rect x="186" y="20" width="194" height="172" rx="14" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="2.5"/>
+  <use href="icon:bot" x="263" y="30" width="40" height="40" color="var(--c-primary)"/>
+  <text x="283" y="100" text-anchor="middle" font-size="22" font-weight="700" fill="var(--c-text)">標準ハーネス</text>
+  <text x="283" y="126" text-anchor="middle" font-size="18" fill="var(--c-muted)">聞き取りと振り分け</text>
+  <!-- トピックの決まった応答（主役） -->
+  <rect x="198" y="138" width="170" height="46" rx="8" fill="var(--c-primary)"/>
+  <text x="283" y="156.3" text-anchor="middle" font-size="18" font-weight="700" fill="var(--c-on-primary)">トピックの<tspan x="283" dy="22">決まった応答</tspan></text>
+
+  <!-- 申請のクラウドフロー（塗りなし、実線の縁） -->
+  <rect x="548" y="20" width="224" height="172" fill="none" stroke="var(--c-muted)" stroke-width="2.5"/>
+  <use href="icon:workflow" x="640" y="52" width="40" height="40" color="var(--c-muted)"/>
+  <text x="660" y="126" text-anchor="middle" font-size="20" font-weight="700" fill="var(--c-text)">申請のクラウドフロー</text>
+  <text x="660" y="152" text-anchor="middle" font-size="18" fill="var(--c-muted)">申請の作成</text>
+
+  <!-- 呼び出しと返却（未確認の破線） -->
+  <text x="464" y="50" text-anchor="middle" font-size="18" fill="var(--c-text)">トピックから呼ぶ</text>
+  <path d="M388 60 L540 60" stroke="var(--c-muted)" stroke-width="2.5" stroke-dasharray="6 6" fill="none" marker-end="url(#ah-muted)"/>
+  <rect x="410" y="72" width="108" height="28" rx="14" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:circle-question-mark" x="421" y="76" width="20" height="20" color="var(--c-muted)"/>
+  <text x="447" y="92.3" font-size="18" fill="var(--c-text)">未確認</text>
+  <text x="464" y="122" text-anchor="middle" font-size="17" fill="var(--c-muted)">変換していない<tspan x="464" dy="22">フローを</tspan><tspan x="464" dy="22">直接呼べるか</tspan></text>
+  <path d="M540 178 L388 178" stroke="var(--c-muted)" stroke-width="2.5" stroke-dasharray="6 6" fill="none" marker-end="url(#ah-muted)"/>
+  <text x="464" y="202" text-anchor="middle" font-size="18" fill="var(--c-text)">受付番号を返す</text>
+
+  <!-- 利用者の札（問い合わせとエージェントの下） -->
+  <rect x="12" y="204" width="312" height="32" rx="16" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="168" y="226.3" text-anchor="middle" font-size="18" fill="var(--c-text)">利用者はライセンスを持つ人に限る</text>
+
+  <!-- 呼べないときの入口（エージェントは案内だけ） -->
+  <rect x="440" y="250" width="332" height="90" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <rect x="452" y="236" width="132" height="28" rx="14" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="518" y="256.3" text-anchor="middle" font-size="18" fill="var(--c-muted)">呼べないとき</text>
+  <use href="icon:app-window" x="458" y="272" width="28" height="28" color="var(--c-muted)"/>
+  <text x="494" y="292.3" font-size="18" fill="var(--c-text)">Forms・Power Apps から起動</text>
+  <text x="494" y="324.3" font-size="18" fill="var(--c-muted)">エージェントは案内だけ</text>
+  <path d="M752 248 L752 200" stroke="var(--c-muted)" stroke-width="2.5" fill="none" marker-end="url(#ah-muted)"/>
+
+  <!-- 承認依頼へ -->
+  <path d="M780 106 L962 106" stroke="var(--c-muted)" stroke-width="2.5" fill="none" marker-end="url(#ah-muted)"/>
+  <rect x="798" y="40" width="164" height="54" rx="12" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:zap" x="810" y="55" width="24" height="24" color="var(--c-muted)"/>
+  <text x="842" y="60" font-size="18" fill="var(--c-text)">申請の作成を<tspan x="842" dy="1.4em">きっかけに</tspan></text>
+
+  <!-- 承認依頼のフロー（クラウドフロー、塗りなし） -->
+  <rect x="970" y="58" width="186" height="96" fill="none" stroke="var(--c-muted)" stroke-width="2.5"/>
+  <use href="icon:workflow" x="1047" y="70" width="32" height="32" color="var(--c-muted)"/>
+  <text x="1063" y="134" text-anchor="middle" font-size="20" fill="var(--c-text)">承認依頼のフロー</text>
+  <text x="1063" y="182" text-anchor="middle" font-size="18" fill="var(--c-muted)">Start and wait<tspan x="1063" dy="1.4em">for an approval</tspan></text>
+</svg>

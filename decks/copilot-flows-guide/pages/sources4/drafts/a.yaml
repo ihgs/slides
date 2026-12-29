@@ -1,6 +1,6 @@
 version: 1
 page: sources4
-concept: 最後の出典 4 件（Power Automate のライセンスと上限、データポリシー）を並べ、下に見直し方と、先に見直すものを添える案。
+concept: 4 ページ目の出典 6 件（Power Automate のライセンスと上限、データポリシー、付録の承認）を、名前、種類、更新日、URL、使ったページの順に並べる案。
 template: sources-list
 slots:
   entries:
@@ -13,7 +13,7 @@ slots:
       kind: Learn
       date: 更新日 2026-11-11
       url: https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations
-      used_in: p.6・7・22・24・31
+      used_in: p.6・7・22・24・31・32・37・39
     - name: Power Automate licensing FAQ
       kind: Learn
       date: 更新日 2026-12-17
@@ -23,7 +23,14 @@ slots:
       kind: Learn
       date: 更新日 2026-12-21
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention
-      used_in: p.26
-  notes:
-    - text: 見直し方　更新日が調査日（2026-12-28）より新しい出典を探し、読み直す
-    - text: 先に見直す　プレビューの機能（高速モード、コードノード）と、ワークフローの課金
+      used_in: p.26・32
+    - name: Standard approvals (connector)
+      kind: Learn
+      date: 更新日 2026-11-12
+      url: https://learn.microsoft.com/en-us/connectors/approvals/
+      used_in: p.36・37
+    - name: Create and test an approval workflow
+      kind: Learn
+      date: 更新日 2026-12-01
+      url: https://learn.microsoft.com/en-us/power-automate/modern-approvals
+      used_in: p.36

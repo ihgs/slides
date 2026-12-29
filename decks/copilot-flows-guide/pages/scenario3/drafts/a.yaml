@@ -5,7 +5,7 @@ template: visual-caption-src
 slots:
   visual:
     ref: helpdesk-tool-split
-  caption: 【想定】使い分けガイドのシナリオ 3（23〜25 ページ）。【提案】承認の返事を待つと 100 秒に収まらないことがあるため切り分け、聞き取りの後だけで呼ぶのでトピック単位にする。【公式】テストは消費しない
+  caption: 【想定】使い分けガイドのシナリオ 3（23〜25 ページ）。【提案】承認待ちは 100 秒を超えうるので切り分ける。聞き取りの後だけで呼ぶなら、トピック単位にする。【公式】テストは消費しない
   sources:
     - name: Add an agent flow as a tool to an agent
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-agent

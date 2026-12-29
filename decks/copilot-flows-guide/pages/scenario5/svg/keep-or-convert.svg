@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 348">
+  <defs>
+    <marker id="ah-muted" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-muted)"/>
+    </marker>
+  </defs>
+
+  <!-- 設計案の札 -->
+  <rect x="14" y="12" width="143" height="28" rx="14" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="85.5" y="32" text-anchor="middle" font-size="17" fill="var(--c-muted)">こちらの設計案</text>
+
+  <!-- 線（箱と札より先に描く） -->
+  <path d="M246 142 L351 142" stroke="var(--c-muted)" stroke-width="2.5" fill="none"/>
+  <path d="M351 142 L351 36 L522 36" stroke="var(--c-muted)" stroke-width="2.5" fill="none" marker-end="url(#ah-muted)"/>
+  <path d="M351 142 L351 248 L522 248" stroke="var(--c-muted)" stroke-width="2.5" fill="none" marker-end="url(#ah-muted)"/>
+  <path d="M996 36 L828 36" stroke="var(--c-muted)" stroke-width="2.5" stroke-dasharray="8 6" fill="none" marker-end="url(#ah-muted)"/>
+  <path d="M996 248 L828 248" stroke="var(--c-muted)" stroke-width="2.5" stroke-dasharray="8 6" fill="none" marker-end="url(#ah-muted)"/>
+
+  <!-- 左: 既存のクラウドフロー（クラウドフローの形） -->
+  <rect x="14" y="90" width="224" height="104" fill="none" stroke="var(--c-muted)" stroke-width="3"/>
+  <use href="icon:workflow" x="110" y="100" width="32" height="32" color="var(--c-muted)"/>
+  <text x="126" y="158" text-anchor="middle" font-size="20" font-weight="700" fill="var(--c-text)">既存のクラウドフロー</text>
+  <text x="126" y="182" text-anchor="middle" font-size="17" fill="var(--c-muted)">台帳に登録して通知</text>
+
+  <!-- 分かれ目（主役。主役の色で塗るのはここだけ） -->
+  <rect x="258" y="110" width="186" height="64" rx="16" fill="var(--c-primary)"/>
+  <text x="351" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="var(--c-on-primary)">呼ばれる回数と<tspan x="351" dy="1.4em">ライセンスで比べる</tspan></text>
+
+  <!-- 上の道: そのまま -->
+  <text x="436" y="27" text-anchor="middle" font-size="20" font-weight="700" fill="var(--c-text)">そのまま</text>
+  <text x="442" y="62" text-anchor="middle" font-size="17" fill="var(--c-muted)">回数が少なく<tspan x="442" dy="1.35em">ライセンスで足りる</tspan></text>
+
+  <rect x="530" y="12" width="290" height="48" fill="none" stroke="var(--c-muted)" stroke-width="3"/>
+  <use href="icon:workflow" x="544" y="22" width="28" height="28" color="var(--c-muted)"/>
+  <text x="580" y="43" font-size="20" font-weight="700" fill="var(--c-text)">Power Automate のまま</text>
+
+  <rect x="530" y="66" width="290" height="26" rx="13" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="675" y="85" text-anchor="middle" font-size="17" fill="var(--c-text)">Power Automate のライセンス</text>
+  <rect x="530" y="98" width="290" height="46" rx="13" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="675" y="116" text-anchor="middle" font-size="17" fill="var(--c-text)">テナントで 24 時間に<tspan x="675" dy="1.35em">25 万リクエストの上限</tspan></text>
+  <rect x="530" y="150" width="290" height="46" rx="13" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="675" y="168" text-anchor="middle" font-size="17" fill="var(--c-text)">上限に近づいたら Process<tspan x="675" dy="1.35em">ライセンスを割り当てる</tspan></text>
+
+  <!-- 下の道: 変換 -->
+  <rect x="374" y="233" width="124" height="30" rx="15" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:lock" x="386" y="237" width="22" height="22" color="var(--c-muted)"/>
+  <text x="414" y="254.3" font-size="18" fill="var(--c-text)">戻せない</text>
+  <text x="436" y="294" text-anchor="middle" font-size="20" font-weight="700" fill="var(--c-text)">変換</text>
+
+  <rect x="530" y="224" width="290" height="48" fill="none" stroke="var(--c-accent)" stroke-width="3"/>
+  <use href="icon:workflow" x="567" y="234" width="28" height="28" color="var(--c-accent)"/>
+  <text x="603" y="255" font-size="20" font-weight="700" fill="var(--c-text)">エージェントフロー</text>
+
+  <rect x="530" y="278" width="290" height="26" rx="13" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="675" y="297" text-anchor="middle" font-size="17" fill="var(--c-text)">Copilot クレジット</text>
+  <rect x="530" y="310" width="290" height="26" rx="13" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="675" y="329" text-anchor="middle" font-size="17" fill="var(--c-text)">25 万リクエストの上限の対象外</text>
+
+  <!-- 上の破線の札（未確認） -->
+  <rect x="861" y="22" width="102" height="28" rx="14" fill="var(--c-bg)" stroke="var(--c-muted)" stroke-width="2"/>
+  <use href="icon:circle-question-mark" x="871" y="26" width="20" height="20" color="var(--c-muted)"/>
+  <text x="897" y="42.3" font-size="18" fill="var(--c-text)">未確認</text>
+  <text x="912" y="76" text-anchor="middle" font-size="18" fill="var(--c-text)">直接ツールとして<tspan x="912" dy="1.35em">呼べるか</tspan></text>
+
+  <!-- 下の破線の札（未確認） -->
+  <text x="912" y="200" text-anchor="middle" font-size="18" fill="var(--c-text)">トリガーを変えて<tspan x="912" dy="1.35em">ツールにできるか</tspan></text>
+  <rect x="861" y="234" width="102" height="28" rx="14" fill="var(--c-bg)" stroke="var(--c-muted)" stroke-width="2"/>
+  <use href="icon:circle-question-mark" x="871" y="238" width="20" height="20" color="var(--c-muted)"/>
+  <text x="897" y="254.3" font-size="18" fill="var(--c-text)">未確認</text>
+
+  <!-- 右: エージェント（エージェントの形。上下の道にまたがる縦長の箱） -->
+  <rect x="1004" y="14" width="150" height="256" rx="16" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="3"/>
+  <use href="icon:bot" x="1063" y="106" width="32" height="32" color="var(--c-primary)"/>
+  <text x="1079" y="166" text-anchor="middle" font-size="20" font-weight="700" fill="var(--c-text)">エージェント</text>
+  <rect x="943" y="282" width="211" height="28" rx="14" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="1048.5" y="302" text-anchor="middle" font-size="17" fill="var(--c-text)">作る前に試して確かめる</text>
+</svg>

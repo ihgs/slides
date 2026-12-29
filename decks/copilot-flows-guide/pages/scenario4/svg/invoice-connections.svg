@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 348">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-muted)"/>
+    </marker>
+  </defs>
+
+  <!-- こちらの設計案 -->
+  <rect x="10" y="10" width="144" height="28" rx="14" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="82" y="30" text-anchor="middle" font-size="17" fill="var(--c-text)">こちらの設計案</text>
+
+  <!-- 線 -->
+  <path d="M248 148 L530 148" stroke="var(--c-muted)" stroke-width="2.5" marker-end="url(#head)"/>
+  <path d="M880 93 L922 93" stroke="var(--c-primary)" stroke-width="3"/>
+  <path d="M880 159 L922 159" stroke="var(--c-primary)" stroke-width="3"/>
+
+  <!-- エージェント -->
+  <rect x="16" y="84" width="224" height="128" rx="14" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="2"/>
+  <use href="icon:bot" x="106" y="96" width="44" height="44" color="var(--c-primary)"/>
+  <text x="128" y="166" text-anchor="middle" font-size="20" font-weight="700" fill="var(--c-text)"><tspan x="128">Microsoft Copilot</tspan><tspan x="128" dy="1.4em">ハーネス</tspan></text>
+
+  <!-- ツールとして呼ぶ -->
+  <rect x="304" y="133" width="170" height="30" rx="15" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="389" y="154" text-anchor="middle" font-size="18" fill="var(--c-text)">ツールとして呼ぶ</text>
+
+  <!-- 照合のワークフロー -->
+  <rect x="538" y="16" width="360" height="264" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="2"/>
+  <use href="icon:workflow" x="552" y="28" width="36" height="36" color="var(--c-accent)"/>
+  <text x="598" y="53" font-size="20" font-weight="700" fill="var(--c-text)">照合のワークフロー</text>
+
+  <!-- 処理: 照合ファイルへの記録 -->
+  <rect x="556" y="70" width="316" height="46" rx="8" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:file-spreadsheet" x="570" y="79" width="28" height="28" color="var(--c-text)"/>
+  <text x="610" y="100" font-size="20" fill="var(--c-text)">照合ファイルへの記録</text>
+
+  <!-- 処理: 本人の受信箱から通知 -->
+  <rect x="556" y="136" width="316" height="46" rx="8" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:mail" x="570" y="145" width="28" height="28" color="var(--c-text)"/>
+  <text x="610" y="166" font-size="20" fill="var(--c-text)">本人の受信箱から通知</text>
+
+  <!-- 処理: 承認（未確認） -->
+  <rect x="556" y="202" width="316" height="66" rx="8" fill="var(--c-surface)" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="7 5"/>
+  <use href="icon:circle-question-mark" x="570" y="209" width="28" height="28" color="var(--c-muted)"/>
+  <text x="610" y="230" font-size="20" font-weight="700" fill="var(--c-muted)">承認</text>
+  <text x="662" y="230" font-size="18" font-weight="700" fill="var(--c-text)">未確認</text>
+  <text x="610" y="256" font-size="17" fill="var(--c-muted)">人による情報の要求で足りるか</text>
+
+  <!-- 接続: 共有のアカウント -->
+  <use href="icon:key" x="930" y="73" width="40" height="40" color="var(--c-primary)"/>
+  <rect x="976" y="65" width="182" height="56" rx="12" fill="var(--c-bg)" stroke="var(--c-primary)" stroke-width="2"/>
+  <text x="1067" y="89" text-anchor="middle" font-size="18" fill="var(--c-text)">Shared account</text>
+  <text x="1067" y="112" text-anchor="middle" font-size="17" fill="var(--c-muted)">共有のアカウント</text>
+
+  <!-- 接続: 本人のアカウント -->
+  <use href="icon:user-key" x="930" y="139" width="40" height="40" color="var(--c-primary)"/>
+  <rect x="976" y="131" width="182" height="56" rx="12" fill="var(--c-bg)" stroke="var(--c-primary)" stroke-width="2"/>
+  <text x="1067" y="155" text-anchor="middle" font-size="18" fill="var(--c-text)">End user account</text>
+  <text x="1067" y="178" text-anchor="middle" font-size="17" fill="var(--c-muted)">本人のアカウント</text>
+
+  <!-- テストの順番 -->
+  <path d="M379 316 L414 316" stroke="var(--c-muted)" stroke-width="2.5" marker-end="url(#head)"/>
+  <path d="M699 316 L734 316" stroke="var(--c-muted)" stroke-width="2.5" marker-end="url(#head)"/>
+  <rect x="103" y="298" width="268" height="36" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="237" y="322" text-anchor="middle" font-size="18" fill="var(--c-text)">① 記録のノードを単体でテスト</text>
+  <rect x="423" y="298" width="268" height="36" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="557" y="322" text-anchor="middle" font-size="18" fill="var(--c-text)">② 通知のノードを単体でテスト</text>
+  <rect x="743" y="298" width="322" height="36" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="904" y="322" text-anchor="middle" font-size="18" fill="var(--c-text)">③ 不一致のある請求書でフロー全体</text>
+</svg>

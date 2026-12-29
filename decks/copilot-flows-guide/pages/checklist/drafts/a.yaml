@@ -1,17 +1,26 @@
 version: 1
 page: checklist
-concept: 作る前に確かめる 4 点を左に、管理者と確かめるデータポリシーとプレビュー、高速モードの上限を次のアクションに分け、各章へ戻れるようにする案。
-template: closing
+concept: 作る前に管理者と確かめる 5 点を、章への戻り先つきの見出しと説明の行で並べる案。5 点が 5 行に見えるようにし、プレビューの状態は環境の行に、高速モードは上限の行に入れる。
+template: rows2-src
 slots:
-  points:
-    - text: 環境（第 4 章）：ソリューションに入れるか、Dataverse と Copilot Studio の容量
-    - text: 課金（第 2 章、第 3 章）：誰の実行が課金されるか、テストが課金されるか
-    - text: 上限（第 2 章、第 4 章）：100 秒の応答、テナント全体で 24 時間に 25 万リクエスト
-    - text: 接続（第 3 章）：本人のアカウントか、共有のアカウントか
-  next_actions:
-    - text: データポリシー：使うコネクターが止められていないか確かめる
-      detail: フローへの適用は未確認（第 4 章）
-    - text: 高速モードは、2 分と 100 アクションに収まるか確かめる
-      detail: 上限（第 2 章）
-    - text: プレビュー（高速モード、コードノード、評価の基準）の最新の状態を確かめる
-      detail: ワークフロー全体の提供状況も、本番前に
+  rows:
+    - label: ① 環境（第 4 章）
+      text: ソリューションに入れるか、Dataverse と Copilot Studio の容量。プレビューの機能（高速モード、コードノード、評価の基準）とワークフロー全体の提供状況
+    - label: ② 課金（第 2・3 章）
+      text: 誰の実行が課金されるか、テストが課金されるか
+    - label: ③ 上限（第 2・4 章）
+      text: 100 秒の応答、高速モードの 2 分と 100 アクション、テナント全体で 24 時間に 25 万リクエスト
+    - label: ④ 接続（第 3 章）
+      text: 本人のアカウントか、共有のアカウントか
+    - label: ⑤ データポリシー
+      text: 使うコネクターが止められていないか。フローへの適用は未確認（第 4 章）
+  sources:
+    - name: Billing rates and management
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+      date: 更新日 2026-12-04
+    - name: Requests limits and allocations
+      url: https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations
+      date: 更新日 2026-11-11
+    - name: Configure data policies for agents
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention
+      date: 更新日 2026-12-21

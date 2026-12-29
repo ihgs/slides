@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 348">
+  <defs>
+    <marker id="ah-muted" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-muted)"/>
+    </marker>
+  </defs>
+
+  <!-- ワークフローの枠（ワークフローの形: 角の立った長方形、副の色） -->
+  <rect x="10" y="10" width="840" height="114" fill="none" stroke="var(--c-accent)" stroke-width="3"/>
+  <use href="icon:workflow" x="26" y="18" width="28" height="28" color="var(--c-accent)"/>
+  <text x="62" y="39" font-size="20" font-weight="700" fill="var(--c-text)">ワークフロー</text>
+
+  <!-- 流れの 4 つの箱 -->
+  <rect x="51" y="56" width="120" height="56" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="111" y="91" text-anchor="middle" font-size="20" fill="var(--c-text)">トリガー</text>
+  <rect x="221" y="56" width="110" height="56" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="276" y="91" text-anchor="middle" font-size="20" fill="var(--c-text)">ノード</text>
+  <rect x="381" y="56" width="248" height="56" fill="var(--c-primary)"/>
+  <use href="icon:bot" x="395" y="68" width="32" height="32" color="var(--c-on-primary)"/>
+  <text x="435" y="91" font-size="20" font-weight="700" fill="var(--c-on-primary)">エージェントノード</text>
+  <rect x="699" y="56" width="110" height="56" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="754" y="91" text-anchor="middle" font-size="20" fill="var(--c-text)">ノード</text>
+
+  <path d="M179 84 L213 84" stroke="var(--c-muted)" stroke-width="3" fill="none" marker-end="url(#ah-muted)"/>
+  <path d="M339 84 L373 84" stroke="var(--c-muted)" stroke-width="3" fill="none" marker-end="url(#ah-muted)"/>
+  <path d="M637 84 L691 84" stroke="var(--c-muted)" stroke-width="3" fill="none" marker-end="url(#ah-muted)"/>
+
+  <!-- 迷ったら持ち主に確認（細い実線で右上の外へ） -->
+  <path d="M637 66 L662 66 L662 34 L862 34" stroke="var(--c-muted)" stroke-width="2" fill="none" marker-end="url(#ah-muted)"/>
+  <rect x="870" y="14" width="288" height="64" rx="16" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:mail" x="906" y="32" width="28" height="28" color="var(--c-muted)"/>
+  <text x="942" y="40.3" font-size="18" fill="var(--c-text)"><tspan x="942">迷ったら接続の持ち主に</tspan><tspan x="942" dy="1.3em">メールし、返事を待つ</tspan></text>
+
+  <!-- 分かれ目 -->
+  <path d="M505 120 L505 148" stroke="var(--c-muted)" stroke-width="3" fill="none"/>
+  <path d="M505 148 L248 148 L248 172" stroke="var(--c-muted)" stroke-width="3" fill="none" marker-end="url(#ah-muted)"/>
+  <path d="M505 148 L762 148 L762 172" stroke="var(--c-muted)" stroke-width="3" fill="none" marker-end="url(#ah-muted)"/>
+  <rect x="428" y="132" width="154" height="32" rx="16" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="505" y="154.3" text-anchor="middle" font-size="18" fill="var(--c-text)">どちらかを選ぶ</text>
+
+  <!-- 既存のエージェント（エージェントの形） -->
+  <rect x="26" y="180" width="444" height="158" rx="18" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="2"/>
+  <use href="icon:bot" x="123" y="239" width="40" height="40" color="var(--c-primary)"/>
+  <text x="175" y="256" font-size="22" font-weight="700" fill="var(--c-text)">既存のエージェント</text>
+  <text x="175" y="282" font-size="18" fill="var(--c-muted)">公開済みのものを呼ぶ</text>
+
+  <!-- 専用のエージェント（エージェントの形） -->
+  <rect x="540" y="180" width="444" height="158" rx="18" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="2"/>
+  <use href="icon:bot" x="556" y="192" width="40" height="40" color="var(--c-primary)"/>
+  <text x="608" y="209" font-size="22" font-weight="700" fill="var(--c-text)">専用のエージェント</text>
+  <text x="608" y="235" font-size="18" fill="var(--c-muted)">このワークフローだけで使う</text>
+
+  <rect x="556" y="248" width="206" height="34" rx="17" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="659" y="271.3" text-anchor="middle" font-size="16" fill="var(--c-text)">設定：指示・モデル</text>
+  <rect x="770" y="248" width="206" height="34" rx="17" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="873" y="271.3" text-anchor="middle" font-size="16" fill="var(--c-text)">Work IQ：本人のデータ</text>
+  <rect x="556" y="290" width="206" height="34" rx="17" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="659" y="313.3" text-anchor="middle" font-size="16" fill="var(--c-text)">ツール：MCP・コネクター</text>
+  <rect x="770" y="290" width="206" height="34" rx="17" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="873" y="313.3" text-anchor="middle" font-size="16" fill="var(--c-text)">知識：Web・SharePoint</text>
+
+  <!-- 評価は専用だけ（箱の右下の外） -->
+  <rect x="994" y="304" width="154" height="34" rx="17" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="1071" y="327.3" text-anchor="middle" font-size="18" fill="var(--c-text)">評価は専用だけ</text>
+</svg>

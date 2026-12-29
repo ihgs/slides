@@ -4,16 +4,16 @@ concept: シナリオ 4 のワークフローの課金を、公式の事実、�
 template: rows2-src
 slots:
   rows:
-    - label: いつから課金
-      text: 【公式】Microsoft Copilot ハーネスは、作り始めた時点から課金される。自然言語での作成、テスト、評価の生成もクレジットを使う
-    - label: 尽きたとき
-      text: 【公式】テストを含む新しい実行が止まる。実行中のものは最後まで動く
-    - label: 見る担当
-      text: 【提案】尽きると照合の記録と通知が止まる。一覧の「Credit usage (last 30 days)」を見る担当と、管理者に知らせる基準を作る前に決める
-    - label: 見積もり
-      text: 【未確認】アクションごとの単価が公式ページにないため、費用は見積もれない
-    - label: 測り方
-      text: 【提案】小さく試して使用量を実測してから、扱う請求書の件数を広げる
+    - label: 【未確認】見積もり
+      text: アクションごとの単価が公式ページにないため、費用は**見積もれない**
+    - label: 【提案】測り方
+      text: "**小さく試して使用量を実測**してから、扱う請求書の件数を広げる"
+    - label: 【提案】見る担当
+      text: 尽きると照合の記録と通知が止まる。「Credit usage (last 30 days)」を見る担当と、上限に近づいたら管理者に知らせる基準を決める
+    - label: 【公式】いつから課金
+      text: Microsoft Copilot ハーネスは、作り始めた時点から課金される。自然言語での作成、テスト、評価の生成もクレジットを使う
+    - label: 【公式】尽きたとき
+      text: テストを含む新しい実行が止まる。実行中のものは最後まで動く
   sources:
     - name: Workflows overview (Microsoft Copilot)
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview

@@ -1,0 +1,24 @@
+version: 1
+page: sources6
+concept: 最後の出典 3 件（付録のライセンスとコネクター）を並べ、下に見直し方と、先に見直すものを添える案。
+template: sources-list
+slots:
+  entries:
+    - name: Get access to Copilot Studio
+      kind: Learn
+      date: 更新日 2026-10-27
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-licensing-subscriptions
+      used_in: p.34
+    - name: Office 365 Outlook (connector)
+      kind: Learn
+      date: 更新日 2026-10-01
+      url: https://learn.microsoft.com/en-us/connectors/office365/
+      used_in: p.36
+    - name: Microsoft Copilot Studio (connector)
+      kind: Learn
+      date: 更新日 2026-07-11
+      url: https://learn.microsoft.com/en-us/connectors/microsoftcopilotstudio/
+      used_in: p.36
+  notes:
+    - text: 見直し方　更新日が調査日（本編 2026-12-28、付録 2026-12-29）より新しい出典を探し、読み直す
+    - text: 先に見直す　プレビューの機能（高速モード、コードノード）、ワークフローの課金、付録の Run script の非推奨とライセンス

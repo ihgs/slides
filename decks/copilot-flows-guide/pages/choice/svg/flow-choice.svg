@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 348">
+  <defs>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-muted)"/>
+    </marker>
+  </defs>
+
+  <!-- 「こちらの整理」の札（右上） -->
+  <rect x="1038" y="14" width="120" height="28" rx="14" fill="var(--c-bg)" stroke="var(--c-muted)" stroke-width="2"/>
+  <text x="1098" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="var(--c-text)">こちらの整理</text>
+  <text x="1158" y="68" text-anchor="end" font-size="17" fill="var(--c-muted)">公式の判断手順ではない</text>
+
+  <!-- 判断の線（すべて同じ太さと色） -->
+  <g stroke="var(--c-muted)" stroke-width="2.5" fill="none">
+    <path d="M242 52 L292 52" marker-end="url(#m)"/>
+    <path d="M122 96 L122 211" marker-end="url(#m)"/>
+    <path d="M428 102 L428 118" marker-end="url(#m)"/>
+    <path d="M526 139 L546 139" marker-end="url(#m)"/>
+    <path d="M758 139 L778 139" marker-end="url(#m)"/>
+    <path d="M242 255 L262 255 L262 207 L890 207" marker-end="url(#m)"/>
+    <path d="M262 255 L262 303 L890 303" marker-end="url(#m)"/>
+  </g>
+
+  <!-- 未確認の破線 -->
+  <g stroke="var(--c-muted)" stroke-width="2.5" stroke-dasharray="6 4" fill="none">
+    <path d="M564 52 L594 52" marker-end="url(#m)"/>
+    <path d="M358 228 L358 255 L664 255"/>
+    <path d="M880 255 L1028 255 L1028 267"/>
+  </g>
+
+  <!-- 答えの言葉 -->
+  <g font-size="18" fill="var(--c-text)">
+    <text x="267" y="42" text-anchor="middle">ある</text>
+    <text x="134" y="160">ない</text>
+  </g>
+
+  <!-- 問い 1（起点、左上）: 角の立った箱 -->
+  <rect x="10" y="16" width="224" height="72" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <circle cx="36" cy="52" r="15" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="36" y="58" text-anchor="middle" font-size="18" font-weight="700" fill="var(--c-text)">1</text>
+  <text x="62" y="47" font-size="20" font-weight="700" fill="var(--c-text)">既存のクラウド<tspan x="62" dy="24">フローがある？</tspan></text>
+
+  <!-- 問い 2（主役の分かれ目）: 角の立った箱 -->
+  <rect x="10" y="219" width="224" height="72" fill="var(--c-primary)" stroke="var(--c-primary)" stroke-width="2"/>
+  <circle cx="36" cy="255" r="15" fill="var(--c-on-primary)"/>
+  <text x="36" y="261" text-anchor="middle" font-size="18" font-weight="700" fill="var(--c-primary)">2</text>
+  <text x="62" y="250" font-size="20" font-weight="700" fill="var(--c-on-primary)">呼ぶエージェント<tspan x="62" dy="24">のハーネスは？</tspan></text>
+
+  <!-- Power Automate のクラウドフロー: 角の立った長方形、塗りのない実線の縁 -->
+  <rect x="300" y="10" width="256" height="84" fill="none" stroke="var(--c-muted)" stroke-width="2"/>
+  <use href="icon:workflow" x="312" y="18" width="36" height="36" color="var(--c-muted)"/>
+  <text x="358" y="38" font-size="20" font-weight="700" fill="var(--c-text)">Power Automate<tspan x="358" dy="24">のまま</tspan></text>
+  <text x="312" y="84" font-size="17" fill="var(--c-muted)">ライセンスで足りているとき</text>
+
+  <!-- 呼ばれる回数が多いときの札 -->
+  <g fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2">
+    <rect x="338" y="124" width="180" height="30" rx="15"/>
+    <rect x="554" y="124" width="196" height="30" rx="15"/>
+    <rect x="786" y="124" width="220" height="30" rx="15"/>
+  </g>
+  <g font-size="17" fill="var(--c-text)" text-anchor="middle">
+    <text x="428" y="145">呼ばれる回数が多い</text>
+    <text x="652" y="145">テナントの上限に注意</text>
+    <text x="896" y="145">Process ライセンスか変換</text>
+  </g>
+
+  <!-- 問い 2 の答えの札 -->
+  <g fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2">
+    <rect x="290" y="192" width="136" height="30" rx="15"/>
+    <rect x="290" y="273" width="350" height="60" rx="18"/>
+  </g>
+  <g font-size="18" fill="var(--c-text)" text-anchor="middle">
+    <text x="358" y="213">標準ハーネス</text>
+    <text x="465" y="295">Microsoft Copilot ハーネス、または<tspan x="465" dy="25">AI の判断や Python の処理を入れる</tspan></text>
+  </g>
+
+  <!-- 未確認の札 -->
+  <g fill="var(--c-bg)" stroke="var(--c-muted)" stroke-width="1.5" stroke-dasharray="6 4">
+    <rect x="602" y="14" width="210" height="76" rx="10"/>
+    <rect x="664" y="220" width="216" height="70" rx="10"/>
+  </g>
+  <g color="var(--c-muted)">
+    <use href="icon:circle-question-mark" x="614" y="34" width="36" height="36"/>
+    <use href="icon:circle-question-mark" x="676" y="237" width="36" height="36"/>
+  </g>
+  <g font-size="17" fill="var(--c-muted)">
+    <text x="660" y="38" font-weight="700">未確認</text>
+    <text x="660" y="59">エージェントから<tspan x="660" dy="21">直接呼べるか</tspan></text>
+    <text x="722" y="239" font-weight="700">未確認</text>
+    <text x="722" y="260">ハーネスをまたぐ<tspan x="722" dy="21">呼び出し</tspan></text>
+  </g>
+
+  <!-- エージェントフローとワークフロー: 角の立った長方形、--c-accent の縁、workflow -->
+  <g fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="2">
+    <rect x="898" y="177" width="260" height="60"/>
+    <rect x="898" y="273" width="260" height="60"/>
+  </g>
+  <g color="var(--c-accent)">
+    <use href="icon:workflow" x="914" y="189" width="36" height="36"/>
+    <use href="icon:workflow" x="914" y="285" width="36" height="36"/>
+  </g>
+  <g font-size="20" font-weight="700" fill="var(--c-text)">
+    <text x="962" y="214">エージェントフロー</text>
+    <text x="962" y="310">ワークフロー</text>
+  </g>
+</svg>

@@ -4,16 +4,16 @@ concept: プレビューであることと 2 分の制限を最初の行に置�
 template: rows2-src
 slots:
   rows:
-    - label: プレビューと 2 分
-      text: 【公式】**プレビュー**で、本番向けではない。エージェントやアプリから呼ぶフローは、既定では 2 分を超えると失敗する。【未確認】ツールの条件の「100 秒」との関係は記載なし
-    - label: 前提
-      text: 【公式】「エージェント（またはアプリ）が呼ぶ」トリガーと、それに応答するアクション、Copilot Studio のプラン、新しい基盤に移行済みの環境
-    - label: 課金と使えないもの
-      text: 【公式】追加料金はなく、課金は通常どおりアクションの数。Delay と Webhook のアクションは使えない
-    - label: 実行と繰り返し
-      text: 【公式】**2 分以内**に完了、1 回の実行で **100 アクション**まで（ループは繰り返しごとに数える）。Apply to each は 100 件、Do until は 100 回まで
-    - label: データの上限
-      text: 【公式】変数は 1,024 文字まで、コネクターの応答は 64 KB まで
+    - label: 【公式】既定の 2 分
+      text: 高速モードでなくても、エージェントやアプリから呼ぶフローは **2 分**を超えると失敗する。高速モードは、この 2 分以内に収まりやすくする機能
+    - label: 【未確認】100 秒
+      text: ツールの条件の「100 秒以内に応答」と、この 2 分の関係は記載なし
+    - label: 【公式】プレビュー
+      text: "**プレビュー**で、本番向けではない。追加料金はなく、課金は通常どおりアクションの数"
+    - label: 【公式】前提と制限
+      text: 「エージェント（またはアプリ）が呼ぶ」トリガーと応答のアクション、Copilot Studio のプラン、移行済みの環境が要る。Delay と Webhook は使えない
+    - label: 【公式】実行の上限
+      text: 1 回の実行で **100 アクション**まで（ループは繰り返しごと）。Apply to each は 100 件、Do until は 100 回。変数 1,024 文字、応答 64 KB
   sources:
     - name: Speed up agent flow execution with express mode (preview)
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-flow-express-mode

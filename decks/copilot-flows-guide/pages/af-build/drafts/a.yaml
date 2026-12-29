@@ -11,7 +11,7 @@ slots:
     - text: 【公式】バージョン履歴は Dataverse に保存される
       detail: 1 回以上の保存が要る
     - text: 【公式】テストは「Test」のパネルから、手動か自動で行う
-      detail: デザイナーでのテストは**容量を消費しない**
+      detail: デザイナーでのテストは**クレジットを消費しない**
   sources:
     - name: Edit and manage your agent flow in the designer
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-designer

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 348">
+  <defs>
+    <marker id="ah-primary" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-primary)"/>
+    </marker>
+    <marker id="ah-muted" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-muted)"/>
+    </marker>
+    <marker id="ah-dim" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-border)"/>
+    </marker>
+  </defs>
+
+  <!-- ===== 上の段: ノードのテスト ===== -->
+  <use href="icon:flask-conical" x="14" y="16" width="36" height="36" color="var(--c-primary)"/>
+  <text x="60" y="42" font-size="22" font-weight="700" fill="var(--c-text)">ノードのテスト</text>
+
+  <rect x="421" y="18" width="118" height="32" rx="16" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="480" y="40.3" text-anchor="middle" font-size="18" fill="var(--c-muted)">動かさない</text>
+
+  <!-- 接続先の API（上） -->
+  <rect x="928" y="10" width="220" height="48" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:server" x="942" y="16" width="36" height="36" color="var(--c-text)"/>
+  <text x="988" y="41" font-size="20" fill="var(--c-text)">接続先の API</text>
+
+  <!-- ワークフローの枠（上） -->
+  <rect x="10" y="70" width="1148" height="64" fill="none" stroke="var(--c-accent)" stroke-width="3"/>
+  <use href="icon:workflow" x="26" y="88" width="28" height="28" color="var(--c-accent)"/>
+  <text x="62" y="109" font-size="20" font-weight="700" fill="var(--c-text)">ワークフロー</text>
+
+  <!-- 動かさないノード（薄い色） -->
+  <rect x="200" y="78" width="196" height="48" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="298" y="109" text-anchor="middle" font-size="20" fill="var(--c-muted)">トリガー</text>
+  <rect x="448" y="78" width="196" height="48" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="546" y="109" text-anchor="middle" font-size="20" fill="var(--c-muted)">ノード</text>
+  <rect x="944" y="78" width="196" height="48" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="1042" y="109" text-anchor="middle" font-size="20" fill="var(--c-muted)">ノード</text>
+  <path d="M404 102 L440 102" stroke="var(--c-border)" stroke-width="2" fill="none" marker-end="url(#ah-dim)"/>
+  <path d="M652 102 L688 102" stroke="var(--c-border)" stroke-width="2" fill="none" marker-end="url(#ah-dim)"/>
+  <path d="M900 102 L936 102" stroke="var(--c-border)" stroke-width="2" fill="none" marker-end="url(#ah-dim)"/>
+
+  <!-- テストするノード（目立たせる） -->
+  <rect x="696" y="78" width="196" height="48" fill="var(--c-primary)"/>
+  <text x="794" y="109" text-anchor="middle" font-size="20" font-weight="700" fill="var(--c-on-primary)">テストするノード</text>
+  <path d="M794 72 L794 34 L920 34" stroke="var(--c-primary)" stroke-width="3" fill="none" marker-end="url(#ah-primary)"/>
+  <rect x="679" y="142" width="230" height="32" rx="16" fill="var(--c-bg)" stroke="var(--c-primary)" stroke-width="2"/>
+  <text x="794" y="164.3" text-anchor="middle" font-size="18" fill="var(--c-text)">直近 10 回の値を読める</text>
+
+  <!-- 段の区切り -->
+  <path d="M10 188 L1158 188" stroke="var(--c-border)" stroke-width="2" fill="none"/>
+
+  <!-- ===== 下の段: フロー全体のテスト ===== -->
+  <use href="icon:play" x="14" y="208" width="36" height="36" color="var(--c-primary)"/>
+  <text x="60" y="234" font-size="22" font-weight="700" fill="var(--c-text)">フロー全体のテスト</text>
+  <rect x="276" y="210" width="172" height="32" rx="16" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="362" y="232.3" text-anchor="middle" font-size="18" fill="var(--c-text)">先に保存して公開</text>
+  <rect x="460" y="210" width="172" height="32" rx="16" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="546" y="232.3" text-anchor="middle" font-size="18" fill="var(--c-text)">初回は接続を設定</text>
+
+  <!-- 接続先の API（下） -->
+  <rect x="928" y="202" width="220" height="48" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:server" x="942" y="208" width="36" height="36" color="var(--c-text)"/>
+  <text x="988" y="233" font-size="20" fill="var(--c-text)">接続先の API</text>
+
+  <!-- ワークフローの枠（下） -->
+  <rect x="10" y="262" width="1148" height="64" fill="none" stroke="var(--c-accent)" stroke-width="3"/>
+  <use href="icon:workflow" x="26" y="280" width="28" height="28" color="var(--c-accent)"/>
+  <text x="62" y="301" font-size="20" font-weight="700" fill="var(--c-text)">ワークフロー</text>
+
+  <!-- すべて動くノード -->
+  <rect x="200" y="270" width="196" height="48" fill="var(--c-surface)" stroke="var(--c-muted)" stroke-width="2"/>
+  <text x="298" y="301" text-anchor="middle" font-size="20" fill="var(--c-text)">トリガー</text>
+  <rect x="448" y="270" width="196" height="48" fill="var(--c-surface)" stroke="var(--c-muted)" stroke-width="2"/>
+  <text x="546" y="301" text-anchor="middle" font-size="20" fill="var(--c-text)">ノード</text>
+  <rect x="696" y="270" width="196" height="48" fill="var(--c-surface)" stroke="var(--c-muted)" stroke-width="2"/>
+  <text x="794" y="301" text-anchor="middle" font-size="20" fill="var(--c-text)">ノード</text>
+  <rect x="944" y="270" width="196" height="48" fill="var(--c-surface)" stroke="var(--c-muted)" stroke-width="2"/>
+  <text x="1042" y="301" text-anchor="middle" font-size="20" fill="var(--c-text)">ノード</text>
+  <path d="M404 294 L440 294" stroke="var(--c-muted)" stroke-width="2" fill="none" marker-end="url(#ah-muted)"/>
+  <path d="M652 294 L688 294" stroke="var(--c-muted)" stroke-width="2" fill="none" marker-end="url(#ah-muted)"/>
+  <path d="M900 294 L936 294" stroke="var(--c-muted)" stroke-width="2" fill="none" marker-end="url(#ah-muted)"/>
+  <path d="M794 264 L794 226 L920 226" stroke="var(--c-muted)" stroke-width="2" fill="none" marker-end="url(#ah-muted)"/>
+</svg>

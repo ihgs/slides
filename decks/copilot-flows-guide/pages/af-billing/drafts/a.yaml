@@ -7,13 +7,13 @@ slots:
     - label: 【公式】単価
       text: "**100 アクションで 13 Copilot クレジット**。トリガーの実行も 1 アクションとして数える。フローが始まらなかったポーリングの評価も数える"
     - label: 【公式】課金されない
-      text: Microsoft 365 Copilot のライセンスを持つ利用者が認証済みで使い、「When an agent calls the flow」のトリガーで動いた実行。テストチャットとデザイナーでのテスト
+      text: Microsoft 365 Copilot のライセンスを持つ利用者が**認証済み**で使い、**「When an agent calls the flow」**のトリガーで動いた実行。テストチャットとデザイナーでのテスト
     - label: 【公式】課金される
       text: イベントのトリガーや Power Automate のフローから自律的に動いたもの、ほかのトリガーで動いたもの
     - label: 【公式】尽きたとき
       text: 新しいフローの実行だけが止まり、エージェントは応答を続ける。従量課金を設定した環境は止まらない。管理センターでエージェントに設定した月の上限は、呼ぶフローを止めない
     - label: 【提案】見積もりの例
-      text: 1 回 20 アクションのフローを月 1,000 回動かすと、2 万アクションで **2,600 クレジット**（回数とアクションの数は想定。単価は公式）
+      text: トリガーを含めて 1 回 20 アクションのフローを月 1,000 回動かすと、2 万アクションで **2,600 クレジット**（回数と数は想定。単価は公式）
   sources:
     - name: Billing rates and management
       url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management

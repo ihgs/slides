@@ -1,0 +1,15 @@
+version: 1
+page: alt-scenario5
+concept: 本編と同じ構図の図で、変換の道が閉じて Power Automate のままの道だけが残ることと、2 つの呼び出しの向きを見せ、図に入れない想定の出どころ、Process ライセンスの枠、レポートの対象外を注意書きに添える案。
+template: visual-caption-src
+slots:
+  visual:
+    ref: keep-no-credit
+  caption: 【想定】シナリオ 5（本編 31 ページ）。【公式】Process はフローに 24 時間 25 万リクエストを与え、テナント全体の 25 万とは別の枠で数える。管理センターのレポート（プレビュー）は Copilot Studio からの分を含まない
+  sources:
+    - name: Requests limits and allocations
+      url: https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations
+      date: 更新日 2026-11-11
+    - name: Call Copilot Studio agents from Power Automate
+      url: https://learn.microsoft.com/en-us/power-automate/call-copilot-studio-agent
+      date: 更新日 2026-11-12
