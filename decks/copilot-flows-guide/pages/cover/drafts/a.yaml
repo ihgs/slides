@@ -4,4 +4,4 @@ concept: 表題と調査日、扱う 3 つのフローと観点だけを示す�
 template: cover
 slots:
   subtitle: エージェントフロー、ワークフロー、Power Automate の作り方、上限、課金
-  meta: 調査日 2026-12-28（Microsoft Learn の公式ページ）
+  meta: 調査日 2026-12-28〜29（Microsoft Learn の公式ページ）
