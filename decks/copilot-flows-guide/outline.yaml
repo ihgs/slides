@@ -9,7 +9,7 @@ template_set: knowledge
 copyright: © 2026 ihgs
 status: approved
 open_questions:
-  - 出典の取得日は 2026-12-28（付録は 2026-12-29）。公式の 31 ページから整理した
+  - 出典の取得日は 2026-12-28（付録と「アクションを調べる先」は 2026-12-29）。公式の 34 ページから整理した
   - Copilot Studio のエージェントが、エージェントフローに変換していない Power Automate のクラウドフローを、直接ツールとして呼べるかは、読んだ公式ページに記載がない。変換したフローのトリガーを「When an agent calls the flow」に変えられるかも、記載がない
   - エージェントから動くクラウドフローを、どのユーザーのライセンスで数えるかは、公式ページに記載がない。分かっているのは、テナント全体で 24 時間に 25 万リクエストの上限があることだけ
   - 標準ハーネスのエージェントがワークフロー（新しい形式）を、Microsoft Copilot ハーネスのエージェントがエージェントフローを、ツールとして呼べるかは、公式ページに記載がない
@@ -691,11 +691,27 @@ pages:
       - 【提案】クレジットを使えるようになったら本編の設計に戻せるよう、フローの入口と処理を分けておく
     selected_draft: a
 
+  - id: action-refs
+    role: content
+    title: アクションを調べる先
+    message: コネクターのアクションはリファレンスで、組み込みのアクションは機能ごとのページで調べます。
+    summary: フローを作るときに、使えるアクションとその上限を調べる公式ページの案内。本編と付録のどちらの設計でも使う
+    key_points:
+      - 【公式】Connector reference overview は、Power Automate、Power Apps、Azure Logic Apps のコネクターをまとめた一覧。コネクターを選ぶと、機能と提供地域の詳細ページを見られる。Premium のコネクターには印がある。一覧の対象に Copilot Studio は書かれていない
+      - 【公式】組み込みのアクションは、デザイナーの「Built-in tools」にまとまっている（変数に値を入れる、ループを入れる、など）。全部の一覧のページへのリンクはなく、条件分岐、Apply to each、変数などは機能ごとのページで説明されている
+      - 【公式】組み込みのアクションの上限。変数は 1 フローに 250 個まで。Apply to each で扱える項目は、性能プロファイルが Low なら 5,000 件、それ以外は 10 万件まで。同時実行は既定で 1、1〜50 に変えられる
+      - 【未確認】ワークフロー（新しい形式）とエージェントフローで使えるアクションの全一覧は、読んだ公式ページに記載がない
+      - 【提案】使いたいアクションが決まったら、そのコネクターのページで、Premium かどうかと上限を先に確かめる
+      - 出典 Connector reference overview｜https://learn.microsoft.com/en-us/connectors/connector-reference/｜更新日 2026-12-18
+      - 出典 Explore the cloud flows designer｜https://learn.microsoft.com/en-us/power-automate/flows-designer｜更新日 2026-12-16
+      - 出典 Limits of automated, scheduled, and instant flows｜https://learn.microsoft.com/en-us/power-automate/limits-and-config｜更新日 2026-12-16
+    selected_draft: a
+
   - id: sources
     role: content
     title: 出典一覧（1）
-    message: 各ページの根拠は、次の公式ページです。31 件を 6 ページに分け、ここでは最初の 6 件を示します。
-    summary: 使った出典 31 件のうち、最初の 6 件の一覧（名前、種類、更新日、URL、使ったページ）
+    message: 各ページの根拠は、次の公式ページです。34 件を 6 ページに分け、ここでは最初の 6 件を示します。
+    summary: 使った出典 34 件のうち、最初の 6 件の一覧（名前、種類、更新日、URL、使ったページ）
     key_points:
       - Harnesses in Copilot Studio｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview｜2026-11-27
       - Agent flows overview｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview｜2026-11-12
@@ -709,7 +725,7 @@ pages:
     role: content
     title: 出典一覧（2）
     message: 次の 5 件です。課金とワークフローの出典が中心です。
-    summary: 使った出典 31 件のうち、2 ページ目の 5 件の一覧
+    summary: 使った出典 34 件のうち、2 ページ目の 5 件の一覧
     key_points:
       - Standard harness licensing｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing｜2026-12-14
       - Workflows overview (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview｜2026-12-07
@@ -722,7 +738,7 @@ pages:
     role: content
     title: 出典一覧（3）
     message: 次の 5 件です。ワークフローの続きと、クレジットの出典です。
-    summary: 使った出典 31 件のうち、3 ページ目の 5 件の一覧
+    summary: 使った出典 34 件のうち、3 ページ目の 5 件の一覧
     key_points:
       - Add an agent node to a workflow (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/agent-node-workflow｜2026-12-04
       - Manage connections for a workflow (Microsoft Copilot)｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/manage-connections-workflow｜2026-12-16
@@ -735,7 +751,7 @@ pages:
     role: content
     title: 出典一覧（4）
     message: 次の 6 件です。ライセンス、データポリシー、付録の承認の出典です。
-    summary: 使った出典 31 件のうち、4 ページ目の 6 件の一覧
+    summary: 使った出典 34 件のうち、4 ページ目の 6 件の一覧
     key_points:
       - Types of Power Automate licenses｜Learn｜https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types｜2026-09-22
       - Requests limits and allocations｜Learn｜https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations｜2026-11-11
@@ -749,7 +765,7 @@ pages:
     role: content
     title: 出典一覧（5）
     message: 次の 6 件です。Office Scripts、AI Builder、エージェントの呼び出しの出典です。
-    summary: 使った出典 31 件のうち、5 ページ目の 6 件の一覧
+    summary: 使った出典 34 件のうち、5 ページ目の 6 件の一覧
     key_points:
       - Run Office Scripts with Power Automate｜Learn｜https://learn.microsoft.com/en-us/office/dev/scripts/develop/power-automate-integration｜2024-02-09
       - Excel Online (Business) (connector)｜Learn｜https://learn.microsoft.com/en-us/connectors/excelonlinebusiness/｜2026-12-18
@@ -762,11 +778,14 @@ pages:
   - id: sources6
     role: content
     title: 出典一覧（6）と見直し方
-    message: 最後の 3 件です。更新日が調査日より新しい出典から見直してください。
-    summary: 使った出典 31 件のうち、最後の 3 件の一覧と、見直し方
+    message: 最後の 6 件です。更新日が調査日より新しい出典から見直してください。
+    summary: 使った出典 34 件のうち、最後の 6 件の一覧と、見直し方
     key_points:
       - Get access to Copilot Studio｜Learn｜https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-licensing-subscriptions｜2026-10-27
       - Office 365 Outlook (connector)｜Learn｜https://learn.microsoft.com/en-us/connectors/office365/｜2026-10-01
       - Microsoft Copilot Studio (connector)｜Learn｜https://learn.microsoft.com/en-us/connectors/microsoftcopilotstudio/｜2026-07-11
+      - Connector reference overview｜Learn｜https://learn.microsoft.com/en-us/connectors/connector-reference/｜2026-12-18
+      - Explore the cloud flows designer｜Learn｜https://learn.microsoft.com/en-us/power-automate/flows-designer｜2026-12-16
+      - Limits of automated, scheduled, and instant flows｜Learn｜https://learn.microsoft.com/en-us/power-automate/limits-and-config｜2026-12-16
       - 見直し方、更新日が調査日（本編 2026-12-28、付録 2026-12-29）より新しい出典を探し、読み直す。プレビューの機能（高速モード、コードノード）、ワークフローの課金、付録の Run script の非推奨とライセンスを先に見直す
     selected_draft: a

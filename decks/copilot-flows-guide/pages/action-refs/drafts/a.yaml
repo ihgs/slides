@@ -1,0 +1,26 @@
+version: 1
+page: action-refs
+concept: 調べる先ごとに札つきの行で並べ、コネクター、組み込み、上限、未確認、調べ方の順に読ませる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 【公式】コネクター
+      text: "Connector reference overview は Power Automate、Power Apps、Logic Apps の\nコネクター一覧。選ぶと詳細へ。Premium には印。Copilot Studio は対象に記載なし"
+    - label: 【公式】組み込み
+      text: "デザイナーの「Built-in tools」（変数、ループなど）。全部の一覧のページはなく、\n条件分岐、Apply to each、変数などは機能ごとのページで説明されている"
+    - label: 【公式】上限
+      text: "変数は 1 フローに **250 個**。Apply to each は Low なら **5,000 件**、それ以外は **10 万件**。\n同時実行は既定で 1、1〜50 に変えられる"
+    - label: 【未確認】
+      text: ワークフロー（新しい形式）とエージェントフローで使えるアクションの全一覧は、読んだ公式ページに記載がない
+    - label: 【提案】調べ方
+      text: 使いたいアクションが決まったら、そのコネクターのページで、Premium かどうかと上限を先に確かめる
+  sources:
+    - name: Connector reference overview
+      url: https://learn.microsoft.com/en-us/connectors/connector-reference/
+      date: 更新日 2026-12-18
+    - name: Explore the cloud flows designer
+      url: https://learn.microsoft.com/en-us/power-automate/flows-designer
+      date: 更新日 2026-12-16
+    - name: Limits of automated, scheduled, and instant flows
+      url: https://learn.microsoft.com/en-us/power-automate/limits-and-config
+      date: 更新日 2026-12-16

@@ -19,6 +19,21 @@ slots:
       date: 更新日 2026-07-11
       url: https://learn.microsoft.com/en-us/connectors/microsoftcopilotstudio/
       used_in: p.36
+    - name: Connector reference overview
+      kind: Learn
+      date: 更新日 2026-12-18
+      url: https://learn.microsoft.com/en-us/connectors/connector-reference/
+      used_in: p.41
+    - name: Explore the cloud flows designer
+      kind: Learn
+      date: 更新日 2026-12-16
+      url: https://learn.microsoft.com/en-us/power-automate/flows-designer
+      used_in: p.41
+    - name: Limits of automated, scheduled, and instant flows
+      kind: Learn
+      date: 更新日 2026-12-16
+      url: https://learn.microsoft.com/en-us/power-automate/limits-and-config
+      used_in: p.41
   notes:
     - text: 見直し方　更新日が調査日（本編 2026-12-28、付録 2026-12-29）より新しい出典を探し、読み直す
     - text: 先に見直す　プレビューの機能（高速モード、コードノード）、ワークフローの課金、付録の Run script の非推奨とライセンス
