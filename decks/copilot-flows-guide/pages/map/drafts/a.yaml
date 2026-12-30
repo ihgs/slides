@@ -1,0 +1,15 @@
+version: 1
+page: map
+concept: 基盤と課金の通貨の違いを見取り図 1 枚で見せ、図に入らない作り始める場所を注意書きに添える案。
+template: visual-caption-src
+slots:
+  visual:
+    ref: flow-map
+  caption: 【公式】作り始める場所は、エージェントフローが「Workflows」→「More create options」→「Build with standard orchestration」→「Agent flows」。ワークフローは「Workflows」→「New workflow」
+  sources:
+    - name: Harnesses in Copilot Studio
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview
+      date: 更新日 2026-11-27
+    - name: Agent flows overview
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview
+      date: 更新日 2026-11-12

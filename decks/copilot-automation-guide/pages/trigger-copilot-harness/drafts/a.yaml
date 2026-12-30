@@ -1,0 +1,22 @@
+version: 1
+page: trigger-copilot-harness
+concept: 観点ごとに、標準ハーネスの仕組みが Microsoft Copilot ハーネスで何に替わるかを、2 列の表で並べる案。
+template: table-src
+slots:
+  table:
+    columns: [観点, 標準ハーネス, Microsoft Copilot]
+    rows:
+      - [会話の入口, トピックとトリガーフレーズ, 指示を読んでエージェントが判断]
+      - [決まった流れ, 定義したトピック, ワークフロー]
+      - [毎回の処理, システムトリガー（受信など）, フック（p.57）]
+      - [公開先, チャネル, 「Chat with the agent」トリガー]
+  sources:
+    - name: About agents powered by the Microsoft Copilot harness
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview
+      date: 更新日 2026-12-22
+    - name: Compare Copilot Studio agent harnesses
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness
+      date: 更新日 2026-12-21
+    - name: Add triggers to an agent (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger
+      date: 更新日 2026-12-22

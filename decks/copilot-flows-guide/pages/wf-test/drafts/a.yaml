@@ -1,0 +1,12 @@
+version: 1
+page: wf-test
+concept: ノードのテストとフロー全体のテストで動く範囲の違いを図で見せ、図に入れない実行履歴とコピーの扱いを注意書きに添える案。
+template: visual-caption-src
+slots:
+  visual:
+    ref: node-test-scope
+  caption: 【公式】入力は「Load values from previous run」で読める。実行履歴は「Activity」パネルで、状態は Running、Waiting、Succeeded、Failed、Canceled。コピーは無効の下書きになり、ソリューションの外のワークフローなどでは使えない
+  sources:
+    - name: Edit and manage your workflow in the designer (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flow-designer
+      date: 更新日 2026-12-19

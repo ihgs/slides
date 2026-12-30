@@ -1,0 +1,27 @@
+version: 1
+template: visual-full-src
+examples:
+  - id: max
+    name: 最大
+    slots:
+      title: チャットとメールの、届く範囲と残り方の違い
+      lead: チャットはチャンネルの参加者全員に届き、メールは宛先の人にだけ届く
+      visual: チャットはチャンネルの参加者全員に届いて流れていき、メールは宛先の人にだけ届いて件名で探せる、という違いを左右に並べた図
+      sources:
+        - name: 社内コミュニケーション規程（第 3 版）
+          url: https://example.com/rules/communication-policy
+          date: 更新日 2026-11-04
+        - name: チャットツールの管理者向けガイド
+          url: https://example.com/guide/chat-admin
+          date: 更新日 2026-10-21
+        - name: 社内アンケート：連絡手段の使い方
+          url: https://example.com/survey/2026-communication
+          date: 公開日 2026-09-30
+  - id: min
+    name: 最小
+    slots:
+      title: 届く範囲の違い
+      sources:
+        - name: 社内コミュニケーション規程
+          url: https://example.com/rules/communication-policy
+          date: 更新日 2026-11-04

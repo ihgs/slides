@@ -1,0 +1,21 @@
+version: 1
+template: text-visual
+examples:
+  - id: max
+    name: 最大（図を左）
+    options: { visual_side: left }
+    slots:
+      title: 資料が 3 か所に分かれて置かれている
+      lead: 同じ資料が共有フォルダー、チャット、個人のドライブに散らばっている
+      points:
+        - text: 共有フォルダーには、部署ごとに違う分け方で置かれている
+        - text: チャットに添付した資料は、流れてしまうと探し出せない
+        - text: 個人のドライブの資料は、作った本人にしか見つけられない
+        - text: 結局、どこにあるかを詳しい人に聞いて教えてもらっている
+      visual: 共有フォルダー、チャット、個人のドライブの 3 か所に、同じ資料が分かれて置かれている図
+  - id: min
+    name: 最小
+    slots:
+      title: 置き場所が 3 か所
+      points:
+        - text: 置き場所がばらばら

@@ -1,0 +1,5 @@
+version: 1
+page: appendix-limits
+status: approved
+decision: 動作モード（生成型、クラシック）と種類の掛け合わせの上限は、table で見せられる。共通の制約と生成型の絞り込みは、表の下の短い補足で足りる。数値のグラフは作らず、図は使わない
+visuals: []

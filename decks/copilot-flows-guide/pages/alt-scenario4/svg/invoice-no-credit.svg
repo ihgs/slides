@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 348">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-muted)"/>
+    </marker>
+  </defs>
+
+  <!-- こちらの設計案 -->
+  <rect x="10" y="10" width="144" height="28" rx="14" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="82" y="30" text-anchor="middle" font-size="17" fill="var(--c-text)">こちらの設計案</text>
+
+  <!-- 線 -->
+  <path d="M248 148 L530 148" stroke="var(--c-muted)" stroke-width="2.5" marker-end="url(#head)"/>
+  <path d="M880 88 L904 88" stroke="var(--c-muted)" stroke-width="2.5"/>
+  <path d="M880 152 L904 152" stroke="var(--c-muted)" stroke-width="2.5"/>
+  <path d="M880 250 L904 250" stroke="var(--c-primary)" stroke-width="3"/>
+
+  <!-- 請求書の受信 -->
+  <rect x="16" y="84" width="224" height="128" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:mail" x="106" y="104" width="44" height="44" color="var(--c-text)"/>
+  <text x="128" y="182" text-anchor="middle" font-size="20" font-weight="700" fill="var(--c-text)">請求書の受信</text>
+
+  <!-- 代えられない部分 -->
+  <rect x="16" y="226" width="372" height="36" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="202" y="250" text-anchor="middle" font-size="18" fill="var(--c-text)">PDF からの値の取り出しは代えられない</text>
+  <rect x="16" y="272" width="372" height="36" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="202" y="296" text-anchor="middle" font-size="18" fill="var(--c-text)">人が入力か、値が入ったデータで受け取る</text>
+
+  <!-- きっかけに -->
+  <rect x="312" y="130" width="154" height="36" rx="18" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:zap" x="326" y="135" width="26" height="26" color="var(--c-text)"/>
+  <text x="360" y="154" font-size="18" fill="var(--c-text)">きっかけに</text>
+
+  <!-- 照合のクラウドフロー -->
+  <rect x="538" y="16" width="360" height="264" fill="var(--c-bg)" stroke="var(--c-muted)" stroke-width="2"/>
+  <use href="icon:workflow" x="552" y="28" width="36" height="36" color="var(--c-muted)"/>
+  <text x="598" y="53" font-size="20" font-weight="700" fill="var(--c-text)">照合のクラウドフロー</text>
+
+  <!-- 処理: 記録と通知 -->
+  <rect x="556" y="70" width="316" height="60" rx="8" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:file-spreadsheet" x="570" y="79" width="28" height="28" color="var(--c-text)"/>
+  <text x="610" y="96" font-size="20" fill="var(--c-text)">記録と通知</text>
+  <text x="570" y="123" font-size="17" fill="var(--c-muted)">本編はワークフロー</text>
+
+  <!-- 処理: 突き合わせの計算 -->
+  <rect x="556" y="140" width="316" height="60" rx="8" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:file-code" x="570" y="149" width="28" height="28" color="var(--c-text)"/>
+  <text x="610" y="166" font-size="20" fill="var(--c-text)">突き合わせの計算</text>
+  <text x="570" y="193" font-size="17" fill="var(--c-muted)">ワークフローならコードノード</text>
+
+  <!-- 処理: 不一致の判断 -->
+  <rect x="556" y="210" width="316" height="60" rx="8" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:scale" x="570" y="219" width="28" height="28" color="var(--c-text)"/>
+  <text x="610" y="236" font-size="20" font-weight="700" fill="var(--c-text)">不一致の判断</text>
+  <text x="570" y="263" font-size="17" fill="var(--c-muted)">ワークフローならエージェントノード</text>
+
+  <!-- 置き換え先: Excel Online (Business)・Outlook -->
+  <rect x="912" y="62" width="246" height="52" rx="12" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="1035" y="83" text-anchor="middle" font-size="18" fill="var(--c-text)"><tspan x="1035">Excel Online</tspan><tspan x="1035" dy="1.25em">(Business)・Outlook</tspan></text>
+
+  <!-- 置き換え先: Office Scripts の Run script -->
+  <rect x="912" y="126" width="246" height="52" rx="12" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="1035" y="147" text-anchor="middle" font-size="18" fill="var(--c-text)"><tspan x="1035">Office Scripts の</tspan><tspan x="1035" dy="1.25em">Run script</tspan></text>
+  <rect x="912" y="184" width="246" height="28" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="1035" y="204" text-anchor="middle" font-size="16" fill="var(--c-text)">1 日 1,600 回・非推奨の表示</text>
+
+  <!-- 置き換え先: 担当者への承認依頼 -->
+  <rect x="912" y="226" width="246" height="48" rx="12" fill="var(--c-primary)" stroke="var(--c-primary)" stroke-width="2"/>
+  <use href="icon:user-check" x="927" y="235" width="30" height="30" color="var(--c-on-primary)"/>
+  <text x="965" y="257" font-size="20" font-weight="700" fill="var(--c-on-primary)">担当者への承認依頼</text>
+</svg>

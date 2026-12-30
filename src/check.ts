@@ -80,8 +80,51 @@ function findOverflows(): Finding[] {
     }
 
     for (const svg of slide.querySelectorAll<SVGSVGElement>(".visual > svg")) checkOverlaps(svg, add);
+    // 枠からのはみ出しが原因なら、同じ原因を重ねて報告しない
+    if (!areaOverflowed) checkFooter(slide, add);
   }
   return findings;
+
+  /** ページ番号と©表記に、本文の文字、図、塗りや枠のある要素が重なっていないかを調べる */
+  function checkFooter(slide: HTMLElement, add: (problem: string, text?: string) => void): void {
+    const footer = slide.querySelector<HTMLElement>(":scope > .slide-footer");
+    if (!footer) return;
+    const items = [...footer.children].map((el) => ({
+      name: el.classList.contains("copyright") ? "©表記" : "ページ番号",
+      box: el.getBoundingClientRect(),
+    }));
+    const hits = (a: DOMRect, b: DOMRect) =>
+      Math.min(a.right, b.right) - Math.max(a.left, b.left) > TOLERANCE &&
+      Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > TOLERANCE;
+    const reported = new Set<string>();
+    const report = (box: DOMRect, label: string) => {
+      for (const item of items) {
+        if (reported.has(item.name) || !hits(item.box, box)) continue;
+        reported.add(item.name);
+        add(
+          `本文がフッター（${item.name}）に重なっています。下端の余白に要素を置かないよう style.css を直すか、` +
+            `template.yaml の footer で位置を変えてください。`,
+          label,
+        );
+      }
+    };
+
+    const texts = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      const node = texts.currentNode;
+      if (!node.textContent?.trim() || footer.contains(node) || node.parentElement?.closest("svg")) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      for (const box of range.getClientRects()) report(box, short(node.textContent));
+    }
+    for (const el of slide.querySelectorAll<HTMLElement>("*")) {
+      if (footer.contains(el) || (el.closest("svg") && !el.matches(".visual > svg"))) continue;
+      const style = getComputedStyle(el);
+      // 枠線だけの要素は、箱全体ではなく中の文字で判定する
+      const painted = el.matches(".visual, .visual > svg, img") || style.backgroundColor !== "rgba(0, 0, 0, 0)";
+      if (painted) report(el.getBoundingClientRect(), short(el.textContent));
+    }
+  }
 
   /** 図の中で、線や別の文字が文字に重なっている箇所を探す */
   function checkOverlaps(svg: SVGSVGElement, add: (problem: string, text: string, level: "warning") => void): void {

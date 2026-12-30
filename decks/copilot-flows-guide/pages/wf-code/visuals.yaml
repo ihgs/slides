@@ -1,0 +1,5 @@
+version: 1
+page: wf-code
+status: approved
+decision: 実行環境、時間の上限、使えないこと、ライブラリという事実の並びで、行（rows-src）か表（table-src）で正確に示せる。「外部へは接続できない」も、使えないことの一覧で伝わるため、図は使わない
+visuals: []

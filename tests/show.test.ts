@@ -112,3 +112,26 @@ test("show: エラーのあるデッキは、直し方つきのエラーを表�
   expect(result.status).toBe(500);
   expect(result.body).toContain("selected_draft");
 });
+
+test("show: どの画面にも、右下にほかの画面へのリンクを出す", async () => {
+  const deck = copyDeck();
+  server = serveShow(deck.dir, 0);
+  await new Promise((resolve) => server!.once("listening", resolve));
+  const port = (server.address() as AddressInfo).port;
+  for (const [path, others] of [
+    ["/", ["/drafts", "/slides"]],
+    ["/drafts", ["/", "/slides"]],
+    ["/slides", ["/", "/drafts"]],
+  ] as const) {
+    const bar = (await fetchText(port, path)).body.match(/<div class="view-bar"[^>]*>(.*?)<\/div>/)?.[1];
+    expect(bar, path).toBeDefined();
+    for (const other of others) expect(bar).toContain(`href="${other}"`);
+    expect(bar).not.toContain(`href="${path}"`);
+  }
+});
+
+test("show: 左のメニューには画面の切り替えを出さない", () => {
+  const nav = renderShow(load(copyDeck().dir)).match(/<nav>(.*?)<\/nav>/s)?.[1] ?? "";
+  expect(nav).not.toContain('href="/drafts"');
+  expect(nav).not.toContain('href="/slides"');
+});

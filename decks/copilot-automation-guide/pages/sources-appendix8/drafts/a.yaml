@@ -1,0 +1,34 @@
+version: 1
+page: sources-appendix8
+concept: 最後の出典 5 件（付録 A の Microsoft Copilot ハーネスの添付、Work IQ、記憶）を並べ、下に見直し方を 2 点添える案。
+template: sources-list
+slots:
+  entries:
+    - name: Attach files to a conversation (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-16
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/attachments-overview
+      used_in: p.44
+    - name: Work IQ in Microsoft Copilot Studio (Microsoft Copilot) (preview)
+      kind: Learn
+      date: 更新日 2026-12-16
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-work-iq
+      used_in: p.44
+    - name: Memory (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-22
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-overview
+      used_in: p.45
+    - name: Memory management and privacy (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-22
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-manage-privacy
+      used_in: p.45
+    - name: How agents determine what to remember (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-22
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-what-agents-remember
+      used_in: p.45
+  notes:
+    - text: 見直し方　更新日が調査日（1 章 12-22、2 章 12-24、付録 A、B 12-25、付録 C 12-26、各付録の末尾 12-28）より新しい出典を探し、読み直す
+    - text: 先に見直す　取得の直前に更新されたページ（設定、ツールの指針、ファイルの作成、Dataverse）、誤りが疑われる Set topic triggers、プレビューの機能

@@ -1,0 +1,5 @@
+version: 1
+page: comparison-agents
+status: approved
+decision: エージェント 3 つを複数の観点で比べる内容で、table がそのまま見せられる。図は使わない
+visuals: []

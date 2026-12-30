@@ -1,0 +1,13 @@
+version: 1
+template: section
+examples:
+  - id: max
+    name: 最大
+    slots:
+      number: "02"
+      title: 原因：探す時間が長くなるのは、置き場所と名前がそろっていないから
+      lead: 検索機能の性能ではなく、資料の残し方が人と部署によってばらばらなことが、探す時間の大半を生んでいる。この章では 3 つの原因を順に見る
+  - id: min
+    name: 最小
+    slots:
+      title: 原因

@@ -1,0 +1,18 @@
+version: 1
+page: workflows
+status: approved
+decision: 名前が似た 3 つのワークフローが、どのハーネス側か、Copilot Studio の中か外かは、地図の形にすると混同を防げる。全体マップと同じ構図で、ワークフローの 3 つを強調して使うため、図を使う
+visuals:
+  - id: workflow-sides
+    kind: diagram
+    purpose: エージェントフローは標準ハーネス側、新ワークフローは Microsoft Copilot ハーネス側で、Workflows は枠の外の別の機能であることを示す
+    description: |
+      【形の約束（全ページ共通）】エージェントは角を丸くした長方形に bot のアイコンを添え、主役の色にするが、ここでは控えめにする。ワークフローは角の立った長方形に workflow のアイコンを添え、副の色にし、ここでは目立たせる。別枠は塗りのない破線の枠で囲む。
+      全体マップの図と同じ構図にする。左 3 分の 2 に実線の枠「Copilot Studio」を置き、内側を 2 列 2 行にする。上の行に左から「標準ハーネス」「Microsoft Copilot ハーネス」（エージェントの形、控えめ）。下の行に同じ列で「エージェントフロー」「新ワークフロー」（ワークフローの形）。同じ列の上下は短い実線でつなぐ。
+      各ワークフローの箱の下に、小さな札を 1 つずつ添える。「エージェントフロー」の下に「標準ハーネスの機能」、「新ワークフロー」の下に「Microsoft Copilot ハーネスの機能」。
+      右 3 分の 1 に破線の枠「別枠」を置き、内側に「Workflows」（ワークフローの形）を 1 つだけ置く。下に札「Frontier 先行提供」と、「共有できない」を添える。
+      枠の外と中の区別をはっきりさせるため、「Workflows」と Copilot Studio の枠の間に「別の機能」と書いた札を置く。目立たせるのは、3 つのワークフローの箱（太い枠線）。
+    labels: [Copilot Studio, 別枠, 標準ハーネス, Microsoft Copilot ハーネス, エージェントフロー, 新ワークフロー, Workflows, 標準ハーネスの機能, Microsoft Copilot ハーネスの機能, Frontier 先行提供, 共有できない, 別の機能]
+    icons: [bot, workflow]
+    aspect: landscape
+    alt: Copilot Studio の枠の中で、エージェントフローが標準ハーネス側、新ワークフローが Microsoft Copilot ハーネス側にあり、枠の外の別枠に Workflows がある図

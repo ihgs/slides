@@ -1,0 +1,23 @@
+version: 1
+page: alt-scope
+concept: 本編の 4 つの部品を行に、扱いと理由と未確認の点を列にした表で、使うもの、使わないもの、確かめるまで使わないものを一目で見分けさせる案。
+template: table-src
+slots:
+  lead: フローは Power Automate で組み、ワークフローは使わず、エージェントフローは確かめてから
+  table:
+    columns: [本編の部品, 扱い, 理由, 補足と未確認]
+    rows:
+      - [エージェント（標準ハーネス）, 【想定】**使う**, "【公式】公開はパックか\nTeams プラン", "【未確認】クレジット\nなしで公開可能か"]
+      - [ワークフロー（ノード含む）, 【提案】使わない, "【公式】作り始めた\n時点から課金", "【公式】常に課金\n（本編 20 ページ）"]
+      - [エージェントフロー, "【提案】確かめる\nまで使わない", "【公式】一部無料\n（付録 35 ページ）", "【未確認】クレジットが\n0 のとき動くか"]
+      - [Power Automate のクラウドフロー, 【想定】**使う**, "【公式】Copilot の\n停止と課金の対象外", "【未確認】エージェント\nから呼べるか"]
+  sources:
+    - name: Standard harness licensing
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
+      date: 更新日 2026-12-14
+    - name: Get access to Copilot Studio
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-licensing-subscriptions
+      date: 更新日 2026-10-27
+    - name: Billing rates and management
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+      date: 更新日 2026-12-04

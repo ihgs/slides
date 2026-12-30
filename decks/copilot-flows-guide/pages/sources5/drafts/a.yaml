@@ -1,0 +1,36 @@
+version: 1
+page: sources5
+concept: 5 ページ目の出典 6 件（Office Scripts、AI Builder、エージェントの呼び出し）を、名前、種類、更新日、URL、使ったページの順に並べる案。
+template: sources-list
+slots:
+  entries:
+    - name: Run Office Scripts with Power Automate
+      kind: Learn
+      date: 更新日 2024-02-09
+      url: https://learn.microsoft.com/en-us/office/dev/scripts/develop/power-automate-integration
+      used_in: p.36・38・40
+    - name: Excel Online (Business) (connector)
+      kind: Learn
+      date: 更新日 2026-12-18
+      url: https://learn.microsoft.com/en-us/connectors/excelonlinebusiness/
+      used_in: p.36・38・40
+    - name: Licensing and Copilot Credits (AI Builder)
+      kind: Learn
+      date: 更新日 2026-06-15
+      url: https://learn.microsoft.com/en-us/ai-builder/message-management
+      used_in: p.38
+    - name: Licensing and AI Builder credits
+      kind: Learn
+      date: 更新日 2026-10-09
+      url: https://learn.microsoft.com/en-us/ai-builder/credit-management
+      used_in: p.36
+    - name: Call Copilot Studio agents from Power Automate
+      kind: Learn
+      date: 更新日 2026-11-12
+      url: https://learn.microsoft.com/en-us/power-automate/call-copilot-studio-agent
+      used_in: p.36・39
+    - name: Use agent flows with your agent
+      kind: Learn
+      date: 更新日 2026-10-31
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow
+      used_in: p.37

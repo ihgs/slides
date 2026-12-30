@@ -1,0 +1,33 @@
+version: 1
+page: appendix-copilot-harness
+concept: 標準ハーネスのナレッジが Microsoft Copilot ハーネスでどうなるかを 1 行ずつ並べる案。同じもの、ないもの、違うもの、こちらだけのものの順。
+template: rows-src
+slots:
+  rows:
+    - label: 5 種類
+      text: 【公式】Web、ファイル、SharePoint、コネクター、Dataverse は同じ
+    - label: Azure AI Search
+      text: 【公式】標準は対応、Microsoft Copilot は未対応
+    - label: 一般知識
+      text: 【公式】オン・オフの設定はない。Web 検索の設定で決める（p.42）
+    - label: 追加できるソース
+      text: 【公式】OneDrive、Salesforce、ServiceNow、Azure SQL も選べる
+    - label: ソースと添付
+      text: 【公式】ソースは全員共通。会話ごとのファイルは添付で渡す（p.44）
+    - label: Work IQ
+      text: 【公式】最初から入り、Microsoft 365 の情報を横断する（p.44）
+    - label: 記憶
+      text: 【公式】標準は未対応、Microsoft Copilot は対応（p.45）
+  sources:
+    - name: About agents powered by the Microsoft Copilot harness
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview
+      date: 更新日 2026-12-22
+    - name: Add knowledge sources to an agent (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-existing-copilot
+      date: 更新日 2026-11-12
+    - name: Available knowledge sources for agents (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-sources-overview
+      date: 更新日 2026-12-21
+    - name: Knowledge sources summary
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio
+      date: 更新日 2026-12-04

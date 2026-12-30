@@ -1,0 +1,15 @@
+version: 1
+page: wf-billing
+concept: 課金が始まる位置の違いを同じ軸の図で見せ、図に入れない尽きた後の動き、使用量の見方、単価の未確認を注意書きに添える案。
+template: visual-caption-src
+slots:
+  visual:
+    ref: billing-start
+  caption: 【公式】尽きても実行中のものは最後まで動き、ある程度の超過も認められる（期間は記載なし）。使用量は「Credit usage (last 30 days)」で見る（従来の「N/A」は消費なしではない）。【未確認】アクションごとの単価は記載なし
+  sources:
+    - name: Workflows overview (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview
+      date: 更新日 2026-12-07
+    - name: Overview of usage-based billing
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview
+      date: 更新日 2026-12-05

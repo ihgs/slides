@@ -1,0 +1,5 @@
+version: 1
+page: scenario4-limits
+status: approved
+decision: 承認の未確認、向かない点、代わりの機能は、項目ごとの文章で足りる。図にして伝わる関係がないため、図は使わない。役割分担の図は、シナリオ 4 の 1 ページ目にある
+visuals: []

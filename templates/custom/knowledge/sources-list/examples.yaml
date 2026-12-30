@@ -1,0 +1,62 @@
+version: 1
+template: sources-list
+examples:
+  - id: max
+    name: 最大
+    slots:
+      title: 出典一覧
+      lead: 各ページの根拠です。p. はこの資料のページ番号で、日付は確かめた時点のもの
+      entries:
+        - name: 社内コミュニケーション規程（第 3 版）
+          kind: 社内規程
+          date: 2026-11-04
+          url: https://example.com/rules/communication-policy
+          used_in: p.3・5・8〜10・14
+        - name: チャットツールの管理者向けガイド
+          kind: ガイド
+          date: 2026-10-21
+          url: https://example.com/guide/chat-admin
+          used_in: p.6・11〜12
+        - name: メールの運用ルール
+          kind: ガイド
+          date: 2026-08-12
+          url: https://example.com/guide/mail-operation
+          used_in: p.7・13
+        - name: 社内アンケート：連絡手段の使い方
+          kind: 調査
+          date: 2026-09-30
+          url: https://example.com/survey/2026-communication
+          used_in: p.2・4
+        - name: 情報の機密区分と取り扱いの基準
+          kind: 社内規程
+          date: 2026-06-01
+          url: https://example.com/rules/information-classification
+          used_in: p.10
+        - name: 社外の人を招くときの手順
+          kind: 手順書
+          date: 2026-07-15
+          url: https://example.com/guide/external-guest
+          used_in: p.12
+      notes:
+        - text: 各ページの足元に載せきれなかった出典も、この一覧にある。規程は改定されることがあるので、使う前に最新の版を確かめる
+        - text: アンケートは 2026 年 9 月に全社員を対象に行い、回答率は 62%。部署ごとの結果は人事部に問い合わせる
+  - id: min
+    name: 最小
+    slots:
+      title: 出典
+      entries:
+        - name: 社内コミュニケーション規程
+          kind: 社内規程
+          date: 2026-11-04
+          url: https://example.com/rules/communication-policy
+          used_in: p.3
+        - name: 管理者向けガイド
+          kind: ガイド
+          date: 2026-10-21
+          url: https://example.com/guide/chat-admin
+          used_in: p.6
+        - name: 社内アンケート
+          kind: 調査
+          date: 2026-09-30
+          url: https://example.com/survey/2026-communication
+          used_in: p.2

@@ -1,0 +1,27 @@
+version: 1
+page: alt-limits
+concept: できなくなる 4 つと置き換え先を上に、作る前に試す 2 つと備えを【提案】の札で下に並べ、付録を 1 ページで振り返らせる案。
+template: rows-src
+slots:
+  rows:
+    - label: 生成型の回答
+      text: エージェントは決まった応答だけになる（付録 35 ページ）
+    - label: AI の判断・値の取り出し
+      text: 人の承認か、値が入ったデータに置き換える
+    - label: Python のコードノード
+      text: Office Scripts で代える。1 日 1,600 回と非推奨の表示に注意
+    - label: ワークフローと高速モード
+      text: ノード単位のテスト、エージェントノード。高速モードも課金なしと確かめるまで使わない
+    - label: 【提案】試す ①
+      text: トピックから、変換していないクラウドフローを**呼べるか**。呼べなければ代わりの入口
+    - label: 【提案】試す ②
+      text: クレジット 0 で、ライセンスを持つ利用者がトピックとエージェントフローを**動かせるか**
+    - label: 【提案】備え
+      text: 入口と処理を分け、クレジットを使えるようになったら本編の設計に戻せるようにする
+  sources:
+    - name: Run Office Scripts with Power Automate
+      url: https://learn.microsoft.com/en-us/office/dev/scripts/develop/power-automate-integration
+      date: 更新日 2024-02-09
+    - name: Excel Online (Business) (connector)
+      url: https://learn.microsoft.com/en-us/connectors/excelonlinebusiness/
+      date: 更新日 2026-12-18

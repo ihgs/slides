@@ -1,0 +1,20 @@
+{% include "common/header.html" %}
+<div class="body" data-fit>
+  <table class="align-{{ options.value_align }}">
+    <thead><tr>{% for cell in slots.table.columns %}<th>{{ cell }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for row in slots.table.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+<footer class="sources" data-fit>
+  <p class="sources-label">出典</p>
+  <ul>
+    {% for source in slots.sources %}
+    <li>
+      <p class="source-head"><span class="source-name">{{ source.name }}</span><span class="source-date">{{ source.date }}</span></p>
+      <p class="source-url">{{ source.url }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</footer>

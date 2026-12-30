@@ -1,0 +1,5 @@
+version: 1
+page: good-fit
+status: approved
+decision: 7 機能の行を並べる内容で、表のほうが比べやすい。table で見せ、図は使わない
+visuals: []

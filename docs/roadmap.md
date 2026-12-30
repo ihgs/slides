@@ -46,6 +46,7 @@
 
 - [x] 残り 10 種のテンプレートと、その見本デッキ（`examples/decks/template-gallery`）
 - [x] `template-check` と、`custom/` からの読み込み
+- [x] `gallery`（M7 の後に追加。ベースとカスタムの全テンプレートを 1 枚の HTML に並べる）
 - [x] `build --drafts` による比較表示と、図の仮枠
 - [x] 各テンプレートの文字数上限を実測で決める
 
@@ -94,6 +95,42 @@
 - [ ] ユーザーによる `slide-template` の試用
 
 完了条件: ベースを変更せずに、会話だけで追加したテンプレートとテーマが使える。
+
+## M7 の後の追加: フッター
+
+- [x] 仕様（`outline.yaml` の `copyright`、`template.yaml` の `footer`）
+- [x] スキーマ、`src/types.ts`、テスト
+- [x] ビルド（フッターの差し込み、表紙の番号をテンプレートの設定に移す）
+- [x] 検査（フッターと本文の重なり、`template-check` の例への©表記）
+- [x] `examples/` の更新と目視確認（`template-gallery` に©表記を入れた）
+- [x] `slide-template` スキルに `footer` の説明を追加
+- [x] 出典つきのカスタムテンプレート（`*-src` `sources-list`）の出典欄を©表記の上に移した。下端の余白は `--footer-space` まで詰め、文字数と項目数の上限は変えていない。`copilot-automation-guide` に©表記を入れた複製で `check` が通ることを確認した
+
+## M7 の後の追加: テンプレートセット
+
+- [x] 仕様（`set.yaml`、`outline.yaml` の `template_set`）
+- [x] スキーマ（`set.schema.json`、`outline` の `template_set`）、`src/types.ts`、テスト
+- [x] 読み込み（`templates/custom/<set-id>/`）と `validate`（使えるテンプレート、テーマの固定）
+- [x] `build` `check` `gallery --set` のテーマの解決、`templates <deck>` コマンド
+- [x] 今のカスタムテンプレート 11 個を `knowledge` セットに移し、`copilot-automation-guide` に `template_set: knowledge` を書く
+- [x] スキルとエージェント（`slide-outline` でセットを選ぶ、`layout-designer` と `svg-illustrator` は `templates <deck>` で読む先を決める、`slide-template` でセットを作る）
+- [ ] スキルとエージェントの動作確認（新しいセットを `slide-template` で作り、デッキに適用して `slide-layout` の案を出す）
+
+## M7 の後の追加: テンプレートの例（examples.yaml）
+
+- [x] 仕様
+- [x] スキーマ、`src/types.ts`、読み込みと検査（`template-check`）、`gallery` での表示、テスト
+- [x] ベーステンプレート 13 個の `examples.yaml`（最小と最大）
+- [x] `slide-template` スキルで、カスタムのテンプレートにも例を書く
+- [x] `knowledge` セットの 11 個の `examples.yaml`（最小と最大）
+- [x] 見本デッキ `examples/decks/template-gallery` を廃止し、見本を `examples.yaml` と `gallery` に一本化した（全ベーステンプレートに `examples.yaml` があることをテストで確かめる）。PDF 化の試作 `examples/spike/` は `tests/fixtures/spike/` に移した
+
+## M7 の後の追加: セットのテーマでの検査とセット専用のテーマ
+
+- [x] 仕様（`template-check` はセットのテンプレートをセットのテーマで描画する。セットが指定したカスタムのテーマはセット専用にし、`theme-check` はそのセットで使うテンプレートだけを描画する。セットを使わないデッキでは専用のテーマを `validate` のエラーにする）
+- [x] テスト、`src/library.ts`（`dedicatedSets` `freeThemes` `themeTemplates`）、`template-check` `theme-check` `validate`
+- [x] `slide-template` スキル、README の説明
+- [x] 動作確認: `slide-template` でテンプレートセット `report`（調査報告書、9 テンプレート）とセット専用のテーマ `report` を作り、`template-check` と `theme-check` が通ることを確かめた（試作のため、確かめた後にセットは削除した）。ベースのテーマは 13 個すべてで検査を続ける
 
 ## 決定事項
 

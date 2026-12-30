@@ -1,0 +1,33 @@
+version: 1
+page: cautions
+concept: 確認する 7 つの観点を、観点名つきの 1 行ずつで縦に並べる案。
+template: rows-src
+slots:
+  rows:
+    - label: 課金（エージェント）
+      text: 標準ハーネスは従来＋クレジット。請求との関係は未確認（p.72）
+    - label: 課金（フロー）
+      text: エージェントフローと新ワークフローはクレジット、クラウドフローはライセンス
+    - label: クレジット切れ
+      text: 新しいフローの実行がブロックされる。実行中は完了。従量課金を検討する
+    - label: 管理
+      text: Agent Builder は Microsoft 365 管理センター、Copilot Studio は Power Platform
+    - label: DLP の条件
+      text: Workflows は DLP に SharePoint、Approvals、Teams、Planner などを含める
+    - label: 状態
+      text: Workflows は先行提供。Agent Builder のスキル、新ワークフローのコードはプレビュー
+    - label: 提供地域
+      text: どの機能も日本のテナントでの提供は未確認。Workflows は米国と英語から
+  sources:
+    - name: Agent flows overview
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview
+      date: 更新日 2026-11-12
+    - name: Choose between Agent Builder and Copilot Studio
+      url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience
+      date: 更新日 2026-11-16
+    - name: Get started with Workflows in Microsoft Copilot
+      url: https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-workflows-in-microsoft-365-copilot
+      date: 更新表示 2026 年 4 月
+    - name: Billing rates and management
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+      date: 更新日 2026-12-04

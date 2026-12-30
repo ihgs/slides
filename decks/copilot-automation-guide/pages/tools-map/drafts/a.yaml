@@ -1,0 +1,15 @@
+version: 1
+page: tools-map
+concept: エージェントから 2 本の道を通って 7 種類のツールに届く見取り図を主役にし、生成型の条件を下に添える案。
+template: visual-caption-src
+slots:
+  visual:
+    ref: tools-overview
+  caption: 【公式】MCP と Computer use は生成型が必須。MCP はトピックから直接は呼べない（p.68）。Computer use は、トピックから呼べるかの記載なし。クラシックでは、トピックだけが応答する
+  sources:
+    - name: Add tools to custom agents
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent
+      date: 更新日 2026-12-22
+    - name: Use agent tools to extend, automate, and enhance your agents
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agent-tools
+      date: 更新日 2026-12-25

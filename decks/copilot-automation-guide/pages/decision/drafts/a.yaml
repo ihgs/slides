@@ -1,0 +1,17 @@
+version: 1
+page: decision
+concept: 4 つの質問で候補を絞る道筋を、図 1 枚で見せる案。
+template: visual-full-src
+slots:
+  visual:
+    ref: choice-flow
+  sources:
+    - name: Choose between Agent Builder and Copilot Studio
+      url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience
+      date: 更新日 2026-11-16
+    - name: Compare Copilot Studio agent harnesses
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness
+      date: 更新日 2026-12-21
+    - name: Get started with Workflows in Microsoft Copilot
+      url: https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-workflows-in-microsoft-365-copilot
+      date: 更新表示 2026 年 4 月

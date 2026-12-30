@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 360">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-muted)"/>
+    </marker>
+    <marker id="head-strong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-primary)"/>
+    </marker>
+  </defs>
+
+  <!-- 段階の見出し -->
+  <text x="10" y="34" font-size="22" font-weight="700" fill="var(--c-text)">試作</text>
+  <path d="M10 46 L326 46" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="336" y="34" font-size="22" font-weight="700" fill="var(--c-text)">本番</text>
+  <path d="M336 46 L1158 46" stroke="var(--c-border)" stroke-width="2"/>
+
+  <!-- 枠 -->
+  <rect x="336" y="60" width="690" height="276" rx="14" fill="none" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="352" y="92" font-size="22" font-weight="700" fill="var(--c-text)">Copilot Studio</text>
+
+  <!-- 線 -->
+  <path d="M234 205 L328 205" stroke="var(--c-primary)" stroke-width="3.5" stroke-dasharray="3 7" stroke-linecap="round" marker-end="url(#head-strong)"/>
+  <path d="M602 205 L764 205" stroke="var(--c-muted)" stroke-width="2.5" marker-end="url(#head)"/>
+  <path d="M1030 120 L472 120 L472 162" fill="none" stroke="var(--c-muted)" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#head)"/>
+
+  <!-- 箱 -->
+  <rect x="10" y="170" width="216" height="70" rx="14" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="2" stroke-dasharray="7 5"/>
+  <use href="icon:bot" x="20" y="187" width="36" height="36" color="var(--c-primary)"/>
+  <text x="64" y="212" font-size="20" font-weight="700" fill="var(--c-text)">Agent Builder</text>
+  <text x="118" y="272" text-anchor="middle" font-size="18" fill="var(--c-muted)">Q&amp;A を試作</text>
+
+  <rect x="350" y="170" width="244" height="70" rx="14" fill="var(--c-primary)"/>
+  <use href="icon:bot" x="362" y="187" width="36" height="36" color="var(--c-on-primary)"/>
+  <text x="406" y="212" font-size="20" font-weight="700" fill="var(--c-on-primary)">標準ハーネス</text>
+  <text x="472" y="272" text-anchor="middle" font-size="18" fill="var(--c-muted)">聞き取りと振り分け</text>
+
+  <rect x="772" y="170" width="244" height="70" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="2"/>
+  <use href="icon:workflow" x="782" y="187" width="36" height="36" color="var(--c-accent)"/>
+  <text x="826" y="212" font-size="20" font-weight="700" fill="var(--c-text)">エージェントフロー</text>
+  <text x="894" y="272" text-anchor="middle" font-size="18" fill="var(--c-muted)">申請の作成・承認依頼</text>
+
+  <rect x="1038" y="68" width="120" height="104" rx="10" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:users" x="1080" y="74" width="36" height="36" color="var(--c-muted)"/>
+  <text x="1098" y="134" text-anchor="middle" font-size="20" font-weight="700" fill="var(--c-text)">全社からの<tspan x="1098" dy="1.2em">問い合わせ</tspan></text>
+
+  <!-- 札 -->
+  <rect x="236" y="158" width="90" height="32" rx="16" fill="var(--c-bg)" stroke="var(--c-primary)" stroke-width="2"/>
+  <text x="281" y="180" text-anchor="middle" font-size="18" font-weight="700" fill="var(--c-text)">コピー</text>
+  <text x="280" y="236" text-anchor="middle" font-size="17" fill="var(--c-muted)">同期されない</text>
+  <text x="683" y="190" text-anchor="middle" font-size="18" fill="var(--c-text)">ツールとして呼ぶ</text>
+</svg>

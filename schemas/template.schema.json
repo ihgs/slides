@@ -25,9 +25,19 @@
         }
       }
     },
-    "slots": { "$ref": "#/$defs/slots" }
+    "slots": { "$ref": "#/$defs/slots" },
+    "footer": {
+      "description": "スライド下端に出すものの位置。省略すると page_number は right、copyright は left",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "page_number": { "$ref": "#/$defs/footer_position" },
+        "copyright": { "$ref": "#/$defs/footer_position" }
+      }
+    }
   },
   "$defs": {
+    "footer_position": { "enum": ["left", "center", "right", "none"] },
     "key": { "description": "snake_case の名前", "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
     "count": { "type": "integer", "minimum": 1 },
     "slots": {

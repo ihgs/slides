@@ -1,0 +1,15 @@
+version: 1
+page: scenario5
+concept: 残す道と変換する道を同じ重みの図で並べ、図に入れない想定の出どころと、比べ方の目安を注意書きに添える案。
+template: visual-caption-src
+slots:
+  visual:
+    ref: keep-or-convert
+  caption: 【想定】既存のクラウドフローは、使い分けガイドのシナリオ 5（29〜31 ページ）を引き継ぐ。【提案】呼ばれる回数が少なく今のライセンスで足りるならそのまま。テナントの上限に近づくなら、Process ライセンスか変換を比べる
+  sources:
+    - name: Requests limits and allocations
+      url: https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations
+      date: 更新日 2026-11-11
+    - name: Agent flows overview
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview
+      date: 更新日 2026-11-12

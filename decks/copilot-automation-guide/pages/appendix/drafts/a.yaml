@@ -1,0 +1,13 @@
+version: 1
+page: appendix
+concept: 取得日をリードに置き、3 つの印の意味を 1 行ずつ並べる案。
+template: section-notes
+slots:
+  lead: 標準ハーネスのナレッジソースを整理します。取得日は 2026-12-25。
+  notes:
+    - mark: 【公式】
+      text: 公式ページで確認した事実
+    - mark: 【提案】
+      text: こちらの整理。公式の判断手順ではない
+    - mark: 【未確認】
+      text: 公式ページで確認できていないこと

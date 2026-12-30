@@ -1,0 +1,5 @@
+version: 1
+page: af-billing
+status: approved
+decision: 単価、課金される実行と課金されない実行、尽きたときの動き、見積もりの例という事実の並びで、表（table-src）か行（rows-src）で足りる。課金されない実行と課金される実行は 2 列の対比でも見せられるため、図は使わない
+visuals: []

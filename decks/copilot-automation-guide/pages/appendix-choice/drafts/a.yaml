@@ -1,0 +1,17 @@
+version: 1
+page: appendix-choice
+concept: 3 つの質問で候補を絞る分岐を、図 1 枚で見せる案。こちらの整理であることは図の札で示す。
+template: visual-full-src
+slots:
+  visual:
+    ref: knowledge-choice-flow
+  sources:
+    - name: Unstructured data as a knowledge source
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data
+      date: 更新日 2026-11-05
+    - name: Add SharePoint as a knowledge source
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-sharepoint
+      date: 更新日 2026-12-04
+    - name: Knowledge sources summary
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio
+      date: 更新日 2026-12-04

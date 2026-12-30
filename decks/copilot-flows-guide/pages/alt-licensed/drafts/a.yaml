@@ -1,0 +1,20 @@
+version: 1
+page: alt-licensed
+concept: 課金なしになるもの、課金されるもの、エージェントフローの条件、未確認の 2 点、クレジットなしの組み方を札つきの行で並べ、提案を最後の行で分ける案。
+template: rows2-src
+slots:
+  rows:
+    - label: 【公式】課金なし
+      text: "M365 Copilot のライセンスを持つ利用者が本人の ID で使う **Classic answer**（通常 1）と\n**Agent action**（通常 5。トリガー、トピックの移動など）。ライセンスのない利用者は課金"
+    - label: 【公式】課金される
+      text: "Generative answer（通常 2 クレジット）。例外は Microsoft 365 の Agent Builder で作り、テナントのグラフを使わない場合"
+    - label: 【公式】エージェントフロー
+      text: ライセンスを持つ利用者が「When an agent calls the flow」で呼ぶ実行だけ課金なし。エージェントが自律的に動いて起動したものは課金
+    - label: 【未確認】
+      text: "生成型から呼ぶフロー（本編 11 ページの Autonomous action）が Agent action に当たるか。\nクレジットが 0 のとき、課金なしの利用が止まらずに動くか"
+    - label: 【提案】クレジットなし
+      text: トピックの**決まった応答**で組み、フローはトピックから呼び、生成型の回答は使わず、利用者をライセンスを持つ人に限る
+  sources:
+    - name: Billing rates and management
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+      date: 更新日 2026-12-04

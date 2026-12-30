@@ -1,0 +1,26 @@
+version: 1
+page: tools-copilot-harness2
+concept: プロンプトとの違いを先頭に置き、作り方、アップロードの形式、組み込みと共有、未確認を、見出しと 2 行の説明で並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: プロンプトとの違い
+      text: 【公式】標準のプロンプトに代わる。名前、説明、Markdown の指示のまとまりで、エージェントは必要なときだけ読み込む。ツールは外部につなぐもの、スキルは手順
+    - label: 作り方
+      text: 【公式】「Build」タブで追加する。白紙から書く、AI で生成する、ファイルをアップロードする、の 3 通り
+    - label: アップロード
+      text: 【公式】先頭に名前と説明を書いた Markdown か、SKILL.md を含む ZIP。ZIP には、スクリプト、テンプレート、参考資料も入れられる。UTF-8（BOM なし）で保存する
+    - label: 組み込みと共有
+      text: 【公式】CSV、Word、HTML、Markdown、PDF、PowerPoint、Excel を扱うスキルが組み込み。作ったスキルは書き出せ、組織の人と共有できる（共有はプレビュー）
+    - label: 公式に記載なし
+      text: 【未確認】指示や説明の長さの上限、アップロードの大きさの上限、管理者による制御。対応表のスキルの注記「GH agents only」の意味
+  sources:
+    - name: Skills overview for agents (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-overview
+      date: 更新日 2026-12-21
+    - name: Add and manage an uploaded skill (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-add-existing
+      date: 更新日 2026-12-21
+    - name: About agents powered by the Microsoft Copilot harness
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview
+      date: 更新日 2026-12-22

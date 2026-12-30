@@ -1,0 +1,22 @@
+.t-visual-full-src { padding-bottom: var(--footer-space); row-gap: var(--sp-2); grid-template-rows: auto minmax(0, 1fr) auto; }
+/* 見出しと図の間は広く、図と出典の間は狭くする */
+.t-visual-full-src .body { margin-top: var(--sp-2); }
+.t-visual-full-src .figure { height: 360px; }
+
+.t-visual-full-src .sources {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--sp-3);
+  align-items: start;
+  padding-top: var(--sp-2);
+  padding-right: var(--sp-6);
+  border-top: 1px solid var(--c-border);
+  font-size: var(--fs-caption);
+  line-height: 1.35;
+  color: var(--c-muted);
+}
+.t-visual-full-src .sources-label { font-weight: 700; color: var(--c-text); }
+.t-visual-full-src .sources ul { display: grid; gap: var(--sp-1); }
+.t-visual-full-src .source-name { font-weight: 700; color: var(--c-text); }
+.t-visual-full-src .source-date { margin-left: var(--sp-2); }
+.t-visual-full-src .source-url { overflow-wrap: anywhere; word-break: break-all; }

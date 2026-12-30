@@ -1,0 +1,34 @@
+version: 1
+page: sources
+concept: 出典 59 件のうち最初の 5 件を、名前、種類、更新日、URL、使ったページの順に縦に並べる案。
+template: sources-list
+slots:
+  lead: 各ページの根拠です。59 件を 11 ページに分けます。p. はこの資料のページ番号
+  entries:
+    - name: Choose between Agent Builder and Copilot Studio
+      kind: Learn
+      date: 更新日 2026-11-16
+      url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience
+      used_in: p.5・10・14〜16・19〜20
+    - name: Agent Builder overview
+      kind: Learn
+      date: 更新日 2026-11-16
+      url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/agent-builder
+      used_in: p.5・19〜20
+    - name: Copy an agent from Agent Builder to Copilot Studio
+      kind: Learn
+      date: 更新日 2026-11-16
+      url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copy-agent-to-copilot-studio
+      used_in: p.23〜24
+    - name: Harnesses in Copilot Studio
+      kind: Learn
+      date: 更新日 2026-11-27
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview
+      used_in: p.4・6
+    - name: Compare Copilot Studio agent harnesses
+      kind: Learn
+      date: 更新日 2026-12-21
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness
+      used_in: p.6,10,12-13,15,23,25-28,32,55,71,75
+  notes:
+    - text: 各ページの足元に載せきれなかった出典も、この一覧にある

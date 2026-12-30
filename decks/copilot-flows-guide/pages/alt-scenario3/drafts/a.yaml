@@ -1,0 +1,15 @@
+version: 1
+page: alt-scenario3
+concept: 本編と同じ構図の図で、受付番号までと承認を分ける考え方はそのままに、フローがクラウドフローに替わり呼び出しが未確認になることを見せ、図に入れない想定の出どころ、公式の記載、上限を注意書きに添える案。
+template: visual-caption-src
+slots:
+  visual:
+    ref: helpdesk-no-credit
+  caption: "【想定】シナリオ 3（本編 28 ページ）。【公式】追加できるツールはエージェントフローと記載。エージェントから\n動く分はテナントで 24 時間 25 万リクエストまで。【未確認】直接呼べるときの時間の上限（本編の 100 秒か）"
+  sources:
+    - name: Use agent flows with your agent
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow
+      date: 更新日 2026-10-31
+    - name: Requests limits and allocations
+      url: https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations
+      date: 更新日 2026-11-11

@@ -1,0 +1,12 @@
+version: 1
+page: pa-agent-limit
+concept: テナントで 1 つの上限に集まる様子と、上限から抜ける 2 つの方法を図で見せ、図に入れない上限の前提とレポートの注意を注意書きに添える案。
+template: visual-caption-src
+slots:
+  visual:
+    ref: tenant-request-pool
+  caption: 【公式】この上限は、Copilot Studio のパックがあるテナントのもの。管理センターのリクエストのレポート（プレビュー）は、Copilot Studio からのリクエストを含まない
+  sources:
+    - name: Requests limits and allocations
+      url: https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations
+      date: 更新日 2026-11-11

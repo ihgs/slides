@@ -1,0 +1,5 @@
+version: 1
+page: scenario2-design
+status: approved
+decision: トリガー、作る順番、保存先、向かない点は、並べて読めば足りる文字中心の内容で、図にして早く伝わる関係がないため、図は使わない。作る順番の 4 段階は steps で見せられる
+visuals: []

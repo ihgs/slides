@@ -1,0 +1,15 @@
+version: 1
+page: scenario1-fit
+concept: 質問から回答までが Agent Builder の中で完結する流れを図で見せ、想定と選ぶ理由をリードに込める案。
+template: visual-full-src
+slots:
+  lead: 【想定】同じ質問が繰り返し届く。資料が決まり操作が要らないので、Agent Builder だけで足ります。
+  visual:
+    ref: qa-flow
+  sources:
+    - name: Agent Builder overview
+      url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/agent-builder
+      date: 更新日 2026-11-16
+    - name: Choose between Agent Builder and Copilot Studio
+      url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience
+      date: 更新日 2026-11-16

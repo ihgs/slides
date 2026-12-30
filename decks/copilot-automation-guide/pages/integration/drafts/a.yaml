@@ -1,0 +1,17 @@
+version: 1
+page: integration
+concept: コピー、呼び出し、変換の向きと、戻せない変換を図で見せる案。
+template: visual-full-src
+slots:
+  visual:
+    ref: feature-links
+  sources:
+    - name: Agent flows overview
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview
+      date: 更新日 2026-11-12
+    - name: Choose between Agent Builder and Copilot Studio
+      url: https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/copilot-studio-experience
+      date: 更新日 2026-11-16
+    - name: Workflows agent privacy and data subject request (DSR) FAQ
+      url: https://learn.microsoft.com/en-us/copilot/manage/flow-builder-privacy-data-subject-request-faq
+      date: 更新日 2026-11-03

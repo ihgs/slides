@@ -1,0 +1,22 @@
+version: 1
+page: comparison-flows
+concept: フロー 4 つを、基盤と課金、コネクター、共有と変換で横断して比べる表の案。
+template: table-src
+slots:
+  table:
+    columns: [フロー, 基盤と課金, コネクター, 共有と変換]
+    rows:
+      - [エージェントフロー, 標準ハーネス／クレジット消費, "M365、Microsoft 以外、カスタム", クラウドフローから変換可（一方向）]
+      - [新ワークフロー, "Copilot ハーネス／クレジット消費", "M365、Microsoft 以外、カスタム", "Power Automate からは変換不可"]
+      - [Microsoft 365 Copilot の Workflows, Power Platform に保存／課金記載なし, Microsoft 以外とカスタムは非対応, 共有不可／Frontier 先行提供]
+      - [Power Automate, "Power Automate のライセンス", ライセンスで異なる, エージェントフローへ変換可（一方向）]
+  sources:
+    - name: Agent flows overview
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview
+      date: 更新日 2026-11-12
+    - name: Workflows overview (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview
+      date: 更新日 2026-12-07
+    - name: Get started with Workflows in Microsoft Copilot
+      url: https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-workflows-in-microsoft-365-copilot
+      date: 更新表示 2026 年 4 月

@@ -1,8 +1,0 @@
-version: 1
-page: new-flow
-concept: 流れを横長の図で見せる案
-template: visual-full
-slots:
-  visual:
-    ref: flow
-  caption: 分類と更新日の管理は自動で行い、書く人は内容に集中する

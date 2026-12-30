@@ -1,0 +1,15 @@
+version: 1
+page: choice
+concept: 2 つの問いで候補が決まる道筋と未確認の呼び出しを図を主役に見せ、図に入れない上限の数値とハーネスの向きを注意書きに添える案。
+template: visual-caption-src
+slots:
+  visual:
+    ref: flow-choice
+  caption: 【提案】多く呼ばれるクラウドフローは、テナント全体の上限（24 時間に 25 万リクエスト）に注意。【公式】標準ハーネスは規則にもとづくエージェントと決まった手順、Microsoft Copilot ハーネスは推論と手順が多い作業に向く
+  sources:
+    - name: Harnesses in Copilot Studio
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview
+      date: 更新日 2026-11-27
+    - name: Requests limits and allocations
+      url: https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations
+      date: 更新日 2026-11-11

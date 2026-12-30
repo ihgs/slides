@@ -1,0 +1,31 @@
+version: 1
+page: sources2
+concept: 2 ページ目の出典 5 件（課金とワークフロー）を、名前、種類、更新日、URL、使ったページの順に並べる案。
+template: sources-list
+slots:
+  entries:
+    - name: Standard harness licensing
+      kind: Learn
+      date: 更新日 2026-12-14
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
+      used_in: p.13・34
+    - name: Workflows overview (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-07
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview
+      used_in: p.15・19・20・29・30
+    - name: Edit and manage your workflow in the designer (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-19
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flow-designer
+      used_in: p.5・16・29
+    - name: Add a code node to a workflow (preview)
+      kind: Learn
+      date: 更新日 2026-12-05
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/code-node-workflow
+      used_in: p.18
+    - name: Add a workflow as a tool to an agent (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-11
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flow-agent
+      used_in: p.5・19

@@ -1,0 +1,20 @@
+version: 1
+page: trigger-order
+concept: 順序、同じ種類の扱い、条件、記載のない種類を 4 行で見せる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 1、2 番目
+      text: 【公式】1 番目「あらゆるアクティビティ」。2 番目「メッセージの受信」「カスタムのクライアントイベント」「会話の変化」「呼び出し」
+    - label: 3 番目
+      text: 【公式】「エージェントが選ぶ」「ユーザーがフレーズを言う」（それぞれの既定）
+    - label: 同じ種類
+      text: 【公式】複数が合うときは、作成順（古いものが先）。Priority の項目で、順序を指定できる
+    - label: 条件
+      text: 【公式】発火する条件を付けられる（例、Teams のチャネルのときだけ）。複雑な条件は Power Fx の式で書く
+    - label: 表にない種類
+      text: 【未確認】プランの完了、AI の回答を送る直前、ユーザーの無操作、他のトピックから呼ばれたときの扱いは、公式ページに記載なし
+  sources:
+    - name: Set topic triggers
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers
+      date: 更新日 2026-11-18

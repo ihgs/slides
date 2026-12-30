@@ -1,0 +1,5 @@
+version: 1
+page: action-refs
+status: approved
+decision: 調べる先の公式ページと、そこで分かる上限を並べる案内のページ。関係や流れはなく、どこで何を調べるかを行で読ませれば足りるため、行の一覧（rows2-src）で見せる。図は使わない
+visuals: []

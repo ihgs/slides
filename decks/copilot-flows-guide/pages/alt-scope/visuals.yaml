@@ -1,0 +1,5 @@
+version: 1
+page: alt-scope
+status: approved
+decision: 本編の機能ごとに「使う、使わない、確かめるまで使わない」とその理由を並べるページで、位置関係や流れはない。機能、扱い、理由の列を持つ表（table-src）で見せられ、出典も添えられるため、図は使わない。エージェントから直接呼べるかの未確認の点は、シナリオ別の代替の図（alt-scenario3、alt-scenario5）で、呼び出しの線として見せる
+visuals: []

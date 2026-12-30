@@ -1,0 +1,33 @@
+version: 1
+page: poor-fit
+concept: 7 機能の制約を、代わりの機能つきで 1 行ずつ縦に並べる案。
+template: rows-src
+slots:
+  rows:
+    - label: Agent Builder
+      text: 外部サービスの操作。配信先は組織内のみ。代わりに Copilot Studio
+    - label: 標準ハーネス
+      text: 長時間で複数システムをまたぐ作業、想定外の対応。代わりに Microsoft Copilot ハーネス
+    - label: Microsoft Copilot ハーネス
+      text: 軽い応答や単純な作業。遅延とクレジット消費が増える
+    - label: エージェントフロー
+      text: 公式ページに記載なし。容量がないと新しい実行がブロックされる
+    - label: 新ワークフロー
+      text: 公式ページに記載なし。Power Automate のフローからは変換できない
+    - label: Workflows
+      text: Microsoft 以外のサービス、カスタムコネクター、共有。代わりに Power Automate
+    - label: Power Automate
+      text: Free ライセンスはプレミアムコネクター不可（詳しくは 9 ページ目）
+  sources:
+    - name: Compare Copilot Studio agent harnesses
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness
+      date: 更新日 2026-12-21
+    - name: Agent flows overview
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview
+      date: 更新日 2026-11-12
+    - name: Workflows overview (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview
+      date: 更新日 2026-12-07
+    - name: Types of Power Automate licenses
+      url: https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types
+      date: 更新日 2026-09-22

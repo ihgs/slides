@@ -1,0 +1,15 @@
+version: 1
+page: wf-connections
+concept: 本人の接続と共有の接続の分かれ方を図で見せ、図に入れないツールの条件、追加の手順、展開状況、トリガー名の食い違いを注意書きに添える案。
+template: visual-caption-src
+slots:
+  visual:
+    ref: connection-accounts
+  caption: 【公式】ツールの条件はエージェントフローと同じ 4 つ。接続の管理は地域ごとに展開中。【未確認】トリガーの名前が「When an agent calls the flow」と「…the workflow」で食い違う
+  sources:
+    - name: Manage connections for a workflow (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/manage-connections-workflow
+      date: 更新日 2026-12-16
+    - name: Add a workflow as a tool to an agent (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flow-agent
+      date: 更新日 2026-12-11

@@ -1,0 +1,23 @@
+version: 1
+page: trigger-copilot-harness3
+concept: ツールとの違いを先頭に置き、きっかけ、返せること、失敗の扱い、設定と公開を、見出しと 2 行の説明で並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: ツールとの違い
+      text: 【公式】ツールは、エージェントが必要と判断したときだけ動く。フックは、きっかけのたびに必ず動き、返した内容で次の動きが変わる。トピックに代わる仕組み
+    - label: 6 つのきっかけ
+      text: 【公式】会話の開始、メッセージの送信、エラー（ツールの外）、ツールの実行前、実行後、失敗のとき。ツールの 3 つは、対象のツールを絞れる
+    - label: 返せること
+      text: 【公式】文脈の追加、入力の書き換え、エラーの再試行や中止、ツールの引数や結果の書き換え。ツールの呼び出しを止められるのは、実行前のフックだけ
+    - label: 失敗の扱い
+      text: 【公式】フック自体が失敗したとき、「Continue」（既定）は何も返さなかったものとして続け、「Stop」はその回を終える。終わった処理は元に戻らない
+    - label: 設定と公開
+      text: 【公式】上のメニューの「…」の「Hooks」で作る。動くのは公開済みのワークフローだけ。保存して公開するまで、利用者には動かない。時間切れの長さは記載なし
+  sources:
+    - name: Hooks (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/hooks-overview
+      date: 更新日 2026-12-21
+    - name: About agents powered by the Microsoft Copilot harness
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview
+      date: 更新日 2026-12-22

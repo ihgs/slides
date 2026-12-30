@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 440">
+  <rect x="274" y="10" width="118" height="118" rx="16" fill="var(--c-surface)" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="8 5"/>
+  <use href="icon:bot" x="317" y="18" width="32" height="32" color="var(--c-primary)"/>
+  <text x="333" y="72" text-anchor="middle" font-size="17" fill="var(--c-text)"><tspan x="333" dy="0">Agent</tspan><tspan x="333" dy="1.3em">Builder</tspan></text>
+  <rect x="400" y="10" width="118" height="118" rx="16" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:bot" x="443" y="18" width="32" height="32" color="var(--c-primary)"/>
+  <text x="459" y="72" text-anchor="middle" font-size="17" fill="var(--c-text)"><tspan x="459" dy="0">標準ハーネス</tspan></text>
+  <rect x="526" y="10" width="118" height="118" rx="16" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:bot" x="569" y="18" width="32" height="32" color="var(--c-primary)"/>
+  <text x="585" y="72" text-anchor="middle" font-size="17" fill="var(--c-text)"><tspan x="585" dy="0">Microsoft</tspan><tspan x="585" dy="1.3em">Copilot</tspan><tspan x="585" dy="1.3em">ハーネス</tspan></text>
+  <rect x="652" y="10" width="118" height="118" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="3"/>
+  <use href="icon:workflow" x="695" y="18" width="32" height="32" color="var(--c-accent)"/>
+  <text x="711" y="72" text-anchor="middle" font-size="17" fill="var(--c-text)"><tspan x="711" dy="0">エージェント</tspan><tspan x="711" dy="1.3em">フロー</tspan></text>
+  <rect x="778" y="10" width="118" height="118" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="3"/>
+  <use href="icon:workflow" x="821" y="18" width="32" height="32" color="var(--c-accent)"/>
+  <text x="837" y="72" text-anchor="middle" font-size="17" fill="var(--c-text)"><tspan x="837" dy="0">新ワーク</tspan><tspan x="837" dy="1.3em">フロー</tspan></text>
+  <rect x="904" y="10" width="118" height="118" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="3" stroke-dasharray="8 5"/>
+  <use href="icon:workflow" x="947" y="18" width="32" height="32" color="var(--c-accent)"/>
+  <text x="963" y="72" text-anchor="middle" font-size="17" fill="var(--c-text)"><tspan x="963" dy="0">Workflows</tspan></text>
+  <rect x="1030" y="10" width="118" height="118" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="3" stroke-dasharray="8 5"/>
+  <use href="icon:workflow" x="1073" y="18" width="32" height="32" color="var(--c-accent)"/>
+  <text x="1089" y="72" text-anchor="middle" font-size="17" fill="var(--c-text)"><tspan x="1089" dy="0">Power</tspan><tspan x="1089" dy="1.3em">Automate</tspan></text>
+  <text x="56" y="169.3" font-size="18" fill="var(--c-text)">1 部署内の問い合わせ</text>
+  <circle cx="333" cy="163" r="15" fill="var(--c-primary)"/>
+  <path d="M56 188 L1152 188" stroke="var(--c-border)" stroke-width="1"/>
+  <text x="56" y="219.3" font-size="18" fill="var(--c-text)">2 毎朝のメール整理</text>
+  <circle cx="963" cy="213" r="15" fill="var(--c-primary)"/>
+  <path d="M56 238 L1152 238" stroke="var(--c-border)" stroke-width="1"/>
+  <text x="56" y="269.3" font-size="18" fill="var(--c-text)">3 全社ヘルプデスク</text>
+  <circle cx="459" cy="263" r="15" fill="var(--c-primary)"/>
+  <circle cx="711" cy="263" r="15" fill="var(--c-primary)"/>
+  <circle cx="333" cy="263" r="12" fill="none" stroke="var(--c-muted)" stroke-width="3"/>
+  <path d="M56 288 L1152 288" stroke="var(--c-border)" stroke-width="1"/>
+  <text x="56" y="319.3" font-size="18" fill="var(--c-text)">4 請求書と発注書の照合</text>
+  <circle cx="585" cy="313" r="15" fill="var(--c-primary)"/>
+  <circle cx="837" cy="313" r="15" fill="var(--c-primary)"/>
+  <path d="M56 338 L1152 338" stroke="var(--c-border)" stroke-width="1"/>
+  <text x="56" y="369.3" font-size="18" fill="var(--c-text)">5 既存フローの活用</text>
+  <circle cx="711" cy="363" r="15" fill="var(--c-primary)"/>
+  <circle cx="459" cy="363" r="15" fill="var(--c-primary)"/>
+  <circle cx="1089" cy="363" r="12" fill="none" stroke="var(--c-muted)" stroke-width="3"/>
+  <path d="M46 144 L38 144 L38 232 L46 232" fill="none" stroke="var(--c-muted)" stroke-width="2"/>
+  <text transform="translate(24 188.0) rotate(-90)" text-anchor="middle" font-size="18" fill="var(--c-muted)">単独</text>
+  <path d="M46 244 L38 244 L38 382 L46 382" fill="none" stroke="var(--c-muted)" stroke-width="2"/>
+  <text transform="translate(24 313.0) rotate(-90)" text-anchor="middle" font-size="18" fill="var(--c-muted)">組み合わせ</text>
+  <rect x="56" y="400" width="40" height="28" rx="6" fill="none" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="108" y="421" font-size="18" fill="var(--c-muted)">破線＝Copilot Studio の外の別枠</text>
+  <circle cx="900" cy="414" r="15" fill="var(--c-primary)"/>
+  <text x="926" y="421" font-size="20" fill="var(--c-text)">中心</text>
+  <circle cx="1030" cy="414" r="12" fill="none" stroke="var(--c-muted)" stroke-width="3"/>
+  <text x="1052" y="421" font-size="20" fill="var(--c-text)">補助</text>
+</svg>

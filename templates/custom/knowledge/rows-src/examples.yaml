@@ -1,0 +1,51 @@
+version: 1
+template: rows-src
+examples:
+  - id: max
+    name: 最大
+    slots:
+      title: 連絡の種類ごとの、使う手段の目安
+      lead: 迷ったら、後から読み返すかどうかで決める。読み返すならメールにする
+      rows:
+        - label: 会議の日程調整
+          text: チャット。候補を並べて、反応の印で都合を集めると早く決まる
+        - label: 作業の完了報告
+          text: チャット。部署のチャンネルに書き、関係する人の名前を入れる
+        - label: 社外への見積もり
+          text: メール。規程で記録を残すことが決まっているため、必ずメールで送る
+        - label: 決定事項の通知
+          text: メール。後から読み返すので、件名で探せるメールのほうが向いている
+        - label: 障害の第一報
+          text: チャット。すぐに気づいてもらうことを優先し、詳細は後でまとめる
+        - label: 人事に関わる連絡
+          text: メール。宛先を限ったうえで送り、チャンネルには書かない
+        - label: 資料の受け渡し
+          text: どちらでもよい。添付せず、共有サイトのリンクを貼って渡す
+      sources:
+        - name: 社内コミュニケーション規程（第 3 版）
+          url: https://example.com/rules/communication-policy
+          date: 更新日 2026-11-04
+        - name: チャットツールの管理者向けガイド
+          url: https://example.com/guide/chat-admin
+          date: 更新日 2026-10-21
+        - name: メールの運用ルール
+          url: https://example.com/guide/mail-operation
+          date: 更新日 2026-08-12
+        - name: 社内アンケート：連絡手段の使い方
+          url: https://example.com/survey/2026-communication
+          date: 公開日 2026-09-30
+  - id: min
+    name: 最小
+    slots:
+      title: 使う手段の目安
+      rows:
+        - label: 日程調整
+          text: チャット
+        - label: 見積もり
+          text: メール
+        - label: 資料
+          text: リンクで渡す
+      sources:
+        - name: 社内コミュニケーション規程
+          url: https://example.com/rules/communication-policy
+          date: 更新日 2026-11-04

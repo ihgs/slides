@@ -1,0 +1,22 @@
+version: 1
+page: tools-billing
+concept: 課金モデルの関係を先に示し、クレジットの料金表を、3 行で並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 課金モデル
+      text: 【公式】標準ハーネスは従来のライセンスのままで、使用量は Copilot クレジットで計測。Microsoft Copilot ハーネスは使用量課金で、別
+    - label: 料金（クレジット）
+      text: 【公式】エージェントの動作は 1 回 5 クレジット。Computer use は 1 ステップ 5（上位のモデルは 15）。フローは 100 アクションで 13（トリガーの実行も 1 アクション）
+    - label: AI ツール（クレジット）
+      text: 【公式】テキストと生成 AI は、基本が 10 応答で 1、標準が 10 応答で 15、上位が 1,000 トークンで 10。コンテンツ処理は 1 ページで 8
+  sources:
+    - name: Compare Copilot Studio agent harnesses
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/choose-harness
+      date: 更新日 2026-12-21
+    - name: Billing rates and management
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+      date: 更新日 2026-12-04
+    - name: Automate web and desktop apps with computer use
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use
+      date: 更新日 2026-12-05

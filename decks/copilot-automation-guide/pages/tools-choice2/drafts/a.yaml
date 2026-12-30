@@ -1,0 +1,21 @@
+version: 1
+page: tools-choice2
+concept: RPA と CUA の違いと使い分けを、3 行で並べる案。動かす場所と CUA の動きは、次のページに移す。
+template: rows2-src
+slots:
+  rows:
+    - label: RPA と CUA
+      text: 【公式】RPA は、ルールベースで UI ツリーを使い、スクリプトで作る。CUA は、LLM 主導で視覚で操作し、自然言語で指示し、自己修正する
+    - label: RPA を使うとき
+      text: 【公式】UI が安定している。ルールが明確。速さが重要で大量。RPA のチームが担当する
+    - label: RPA と一般提供
+      text: 【公式】「一般提供（GA）の機能だけが許される」ときも RPA。【未確認】誰が許すのかは、原文に記載なし
+    - label: CUA を使うとき
+      text: 【公式】UI が変わりやすい。多くのアプリがある。早く用意したい（RPA チームの待ちが長い）。見た目が重要。判断があいまいで、エージェントが次の手を選ぶ
+  sources:
+    - name: Use agent tools to extend, automate, and enhance your agents
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agent-tools
+      date: 更新日 2026-12-25
+    - name: Automate web and desktop apps with computer use
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use
+      date: 更新日 2026-12-05

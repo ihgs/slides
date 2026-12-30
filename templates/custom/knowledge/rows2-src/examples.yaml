@@ -1,0 +1,44 @@
+version: 1
+template: rows2-src
+examples:
+  - id: max
+    name: 最大
+    slots:
+      title: チャットを使うときの注意と、その理由
+      lead: どれも、規程か管理者向けガイドに理由が書かれている
+      rows:
+        - label: 業務の内容は消さない
+          text: チャットの投稿も業務の記録として 5 年間保存の対象になる。間違えた投稿は消さずに、訂正の投稿を続けて書く
+        - label: 機密の資料は貼らない
+          text: 社外秘以上の資料は、チャットに添付せず共有サイトのリンクで渡す。チャットの添付は、参加者なら誰でも開けるため
+        - label: 社外の人を招く前に
+          text: 社外の人を招いたチャンネルでは、過去の投稿も読めるようになる。招く前に、社内向けの投稿が残っていないかを確かめる
+        - label: 夜間と休日の連絡
+          text: 急ぎでない連絡は、予約投稿で翌営業日の朝に届くようにする。通知で相手の時間を奪わないため
+        - label: 決まったことは別に残す
+          text: チャットで決まったことは、議事録か共有サイトのページにまとめる。チャットの流れの中では、後から探しにくいため
+      sources:
+        - name: 社内コミュニケーション規程（第 3 版）
+          url: https://example.com/rules/communication-policy
+          date: 更新日 2026-11-04
+        - name: チャットツールの管理者向けガイド
+          url: https://example.com/guide/chat-admin
+          date: 更新日 2026-10-21
+        - name: 社内アンケート：連絡手段の使い方
+          url: https://example.com/survey/2026-communication
+          date: 公開日 2026-09-30
+  - id: min
+    name: 最小
+    slots:
+      title: チャットの注意
+      rows:
+        - label: 消さない
+          text: 業務の記録になる
+        - label: 貼らない
+          text: 機密はリンクで渡す
+        - label: 残す
+          text: 決定は別にまとめる
+      sources:
+        - name: 社内コミュニケーション規程
+          url: https://example.com/rules/communication-policy
+          date: 更新日 2026-11-04

@@ -1,0 +1,35 @@
+version: 1
+id: visual-caption-src
+name: 図と注意書き 2 行（出典つき）
+use_when: 構造、仕組み、流れを図で説明し、図の下に、見落とすと判断を誤る但し書きや注意を 1〜2 文（110 字まで）添えたい。ページの下に出典の名前、URL、更新日を 1〜2 件載せる
+avoid_when: 出典が要らない（ベースの visual-full を使う）、出典が 3 件以上ある、注意書きが 110 字を超える、図が要らない、または図とは別に言葉で説明したい要点が複数ある（図と文章の左右の組はベースの visual-text を使う）
+roles: [content]
+slots:
+  title:
+    type: text
+    required: true
+    max_chars: 34
+    default_from: title
+  lead:
+    type: text
+    required: false
+    max_chars: 52
+    default_from: message
+  visual:
+    type: visual
+    required: true
+    width: 1168
+    height: 348
+  caption:
+    type: text
+    required: true
+    max_chars: 110
+  sources:
+    type: items
+    required: true
+    min_items: 1
+    max_items: 2
+    fields:
+      name: { type: text, required: true, max_chars: 36 }
+      url: { type: text, required: true, max_chars: 64 }
+      date: { type: text, required: true, max_chars: 16 }

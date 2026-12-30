@@ -1,0 +1,5 @@
+version: 1
+page: trigger-copilot-harness
+status: approved
+decision: 観点ごとに、標準ハーネスと Microsoft Copilot ハーネスで何に替わるかを表で並べる。表のまま違いが読めるので、図は足さない
+visuals: []

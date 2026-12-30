@@ -1,0 +1,26 @@
+version: 1
+page: appendix-settings
+concept: 回答の出方に効く設定と、権限、課金を、印つきの 5 行で並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 【公式】生成型で不可
+      text: 「公式ソース」（信頼できるソースの回答に目印）は生成型で不可。カスタムデータと Bing Custom Search も非対応。使うならトピックの生成型回答ノードへ
+    - label: 【公式】無根拠な回答
+      text: 「無根拠な回答を許可」をオフにすると、ナレッジやツール未使用のターンの回答はブロック。引用なしの回答も保留されうるので、指示に「必ず引用を付ける」と書く
+    - label: 【公式】Web 検索
+      text: 設定をオンにすると、Bing の公開 Web 全体も検索する。追加した公開 Web サイトの検索と並行して動く
+    - label: 【公式】権限と同期
+      text: 取り込む方式では、元で削除したファイルは同期後に回答から消え、手動の同期はできない。権限は問い合わせのたびに元で確かめ、なければ「結果なし」
+    - label: 【公式】課金
+      text: 公式の原文は、全要求を「Microsoft Copilot の生成型回答のメッセージ料金」で課金。意味検索は追加費用。【未確認】標準のライセンスと容量（16 ページ目）との関係は記載なし
+  sources:
+    - name: Configure knowledge source settings
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-source-settings
+      date: 更新日 2026-12-25
+    - name: Unstructured data as a knowledge source
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data
+      date: 更新日 2026-11-05
+    - name: Knowledge sources summary
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio
+      date: 更新日 2026-12-04

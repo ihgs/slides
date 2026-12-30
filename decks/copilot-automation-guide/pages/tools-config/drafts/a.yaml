@@ -1,0 +1,20 @@
+version: 1
+page: tools-config
+concept: 詳細、入力、完了の設定を、既定値つきで 5 行に並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 詳細：説明と許可
+      text: 【公式】説明は、生成型が使う場面を決めるのに使う。「自分で使うことを許可」は生成型が有効なら既定でオン。「実行前に利用者に確認」は既定でいいえ
+    - label: 詳細：認証
+      text: 【公式】利用者の資格情報（既定）か、作成者の資格情報
+    - label: 入力
+      text: 【公式】既定は、AI が会話から値を埋め、なければ利用者に聞く。「Customize」で表示名、解釈、再質問、検証を決める。「Custom value」は値、変数、Power Fx の式
+    - label: 完了：選択肢
+      text: 【公式】「応答しない」（既定。出力をエージェントが応答に含める）、「生成 AI で応答を書く」、「決まった応答を送る」、「アダプティブカードを送る」
+    - label: 完了：注意
+      text: 【公式】リンクやカードを正確に再現したいときは、「決まった応答」かカードを使う。生成 AI の応答は、言い換えることがある
+  sources:
+    - name: Add tools to custom agents
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent
+      date: 更新日 2026-12-22

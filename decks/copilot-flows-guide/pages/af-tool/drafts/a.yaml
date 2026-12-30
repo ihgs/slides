@@ -1,0 +1,15 @@
+version: 1
+page: af-tool
+concept: 4 条件と 2 本の呼び道を図で見せ、図に入れない正式なトリガー名と、呼び方ごとの消費を注意書きに添える案。
+template: visual-caption-src
+slots:
+  visual:
+    ref: af-tool-paths
+  caption: 【公式】トリガーは「When an agent calls the flow」。消費は、トピックから呼ぶと「Classic answer」1 回分、生成型のオーケストレーションから呼ぶと「Autonomous action」1 回分と、フローのアクション
+  sources:
+    - name: Add an agent flow as a tool to an agent
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-agent
+      date: 更新日 2026-11-04
+    - name: Agent flows overview
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview
+      date: 更新日 2026-11-12

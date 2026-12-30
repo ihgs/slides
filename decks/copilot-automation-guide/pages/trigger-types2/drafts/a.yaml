@@ -1,0 +1,18 @@
+version: 1
+page: trigger-types2
+concept: どちらでも使える 7 種類のうち、受信するものを動かす 4 種類を、1 行ずつ説明する案。
+template: rows2-src
+slots:
+  rows:
+    - label: メッセージの受信
+      text: 【公式】メッセージのアクティビティ（最も多い種類）を受け取ったときに発火。ユーザーが入力や発話をしたとき
+    - label: カスタムイベント
+      text: 【公式】正式名は「カスタムのクライアントイベント」。イベントのアクティビティを受け取ると発火。既定ではすべてに反応し、Event name で絞れる
+    - label: あらゆるアクティビティ
+      text: 【公式】どの種類のアクティビティを受け取っても発火。Activity type で特定の種類に絞れる。発火の順序は最初
+    - label: 会話の変化
+      text: 【公式】会話の更新のアクティビティを受け取ったときに発火。例、Teams で利用者が会話に参加したとき
+  sources:
+    - name: Set topic triggers
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers
+      date: 更新日 2026-11-18

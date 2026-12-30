@@ -1,0 +1,24 @@
+version: 1
+page: tools-limits2
+concept: REST API の注意、プロンプトの地域と容量、スキルの個数と SDK の版を、4 行で参照用に並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: REST API
+      text: 【公式】プレビューで、本番向けではない。作成者の資格情報と Copilot Studio のライセンスが要る。説明は、同義語も含めて詳しく書く
+    - label: プロンプト
+      text: 【公式】モデルは Azure OpenAI Service と Foundry で動く。地域が限られ、使用量や容量の制限がかかることがある。匿名のエージェントは、Dataverse のテーブルを知識にできない
+    - label: スキルの個数
+      text: 【公式】Azure Bot Service のスキルは、1 つのスキルのアクションが 100 個、1 つのエージェントのスキルが 100 個まで。マニフェストは 500 KB まで
+    - label: スキルの作成
+      text: 【公式】Bot Framework SDK 4.12.0 以降か、Microsoft 365 Agents SDK 1.0.0 以降
+  sources:
+    - name: Extend your agent with tools from a REST API (preview)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-rest-api
+      date: 更新日 2026-12-21
+    - name: Use prompts to make your agent or agent flow perform specific tasks
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-prompt-node
+      date: 更新日 2026-09-13
+    - name: Configure Azure Bot Service skills
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-add-skills
+      date: 更新日 2026-11-17

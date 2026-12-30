@@ -1,0 +1,36 @@
+version: 1
+page: sources4
+concept: 4 ページ目の出典 6 件（Power Automate のライセンスと上限、データポリシー、付録の承認）を、名前、種類、更新日、URL、使ったページの順に並べる案。
+template: sources-list
+slots:
+  entries:
+    - name: Types of Power Automate licenses
+      kind: Learn
+      date: 更新日 2026-09-22
+      url: https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types
+      used_in: p.22
+    - name: Requests limits and allocations
+      kind: Learn
+      date: 更新日 2026-11-11
+      url: https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations
+      used_in: p.6・7・22・24・31・32・37・39
+    - name: Power Automate licensing FAQ
+      kind: Learn
+      date: 更新日 2026-12-17
+      url: https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/faqs
+      used_in: p.23・26
+    - name: Configure data policies for agents
+      kind: Learn
+      date: 更新日 2026-12-21
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention
+      used_in: p.26・32
+    - name: Standard approvals (connector)
+      kind: Learn
+      date: 更新日 2026-11-12
+      url: https://learn.microsoft.com/en-us/connectors/approvals/
+      used_in: p.36・37
+    - name: Create and test an approval workflow
+      kind: Learn
+      date: 更新日 2026-12-01
+      url: https://learn.microsoft.com/en-us/power-automate/modern-approvals
+      used_in: p.36

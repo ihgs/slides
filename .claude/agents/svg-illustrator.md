@@ -12,8 +12,9 @@ tools: Read, Write, Edit, Glob, Grep, Bash
 
 - `docs/yaml-spec.md` の「SVG」の節を読む。
 - 担当ページの `visuals.yaml` と、`outline.yaml` のそのページの項目、採用されたドラフト（`selected_draft`）を読む。
-- ドラフトが使うテンプレートの `templates/base/<ID>/template.yaml`（なければ `templates/custom/`）で、`visual` の枠の `width` と `height` を確かめる。`viewBox` はこの寸法にする。
-- `outline.yaml` の `theme` が指す `themes/base/<ID>/theme.css`（なければ `themes/custom/`）で、使える色の変数を確かめる。
+- `npm run slide -- templates <deck>` を実行し、デッキのテーマと、テンプレートの `template.yaml` の場所を得る。
+- ドラフトが使うテンプレートの `template.yaml` で、`visual` の枠の `width` と `height` を確かめる。`viewBox` はこの寸法にする。
+- デッキのテーマの `themes/base/<ID>/theme.css`（なければ `themes/custom/`）で、使える色の変数を確かめる。
 - 描き方の見本として `examples/decks/inventory-renewal/pages/solution/svg/unified-data.svg` を読む。
 
 ## 道具の使い方

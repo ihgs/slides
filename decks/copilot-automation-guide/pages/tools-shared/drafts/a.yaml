@@ -1,0 +1,21 @@
+version: 1
+page: tools-shared
+concept: 共有ページの仕組み、使い回し、既知の制限、管理、プラグインとの違いを、1 行ずつ並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 共有 Tools ページ
+      text: 【公式】以前の Library の後継。作れるのは、プロンプト、フロー、Computer use、MCP、カスタムコネクター、REST API。既製のコネクターはエージェント内から追加
+    - label: 使い回し
+      text: 【公式】複数のエージェントに追加しても、元の部品は同じ。入力、出力、設定は、ラッパーでエージェントごとに決められる
+    - label: 既知の制限
+      text: 【公式】Tools ページからは削除できない（エージェント側で削除）。Computer use と、Power Apps、Power Automate、トピックで作ったプロンプトは出ない
+    - label: 管理
+      text: 【公式】データポリシーで、使えるツールとコネクターを制限できる。ブロックされたツールは選べず、情報アイコンで、どのポリシーか見られる
+  sources:
+    - name: Use shared tools from the Tools page
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/library-add-actions
+      date: 更新日 2026-10-22
+    - name: Add tools to custom agents
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent
+      date: 更新日 2026-12-22

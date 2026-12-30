@@ -1,0 +1,6 @@
+version: 1
+page: chapter1
+concept: 第 1 章で扱う 2 つの比較と選び方を、リードの 1 文で予告する扉の案。
+template: section
+slots:
+  lead: 作り方とテスト、エージェントから呼ぶ条件、課金と上限を比べ、業務の性質からの選び方を示します。

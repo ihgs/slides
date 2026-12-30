@@ -1,0 +1,20 @@
+version: 1
+page: wf-code
+concept: プレビューであることを最初の行に置き、実行環境、使えないこと、ライブラリ、入力の型を印つきの行で並べる案。外部へ接続できないことを強調する。
+template: rows2-src
+slots:
+  rows:
+    - label: 【公式】位置づけ
+      text: "**プレビュー**。本番での利用は想定されていない"
+    - label: 【公式】実行環境
+      text: Python 3.12。`main(inputs)` に書き、1 回の実行で 1 つの JSON を返す。時間の上限は 1〜300 秒（既定 60 秒）で、超えると失敗する
+    - label: 【公式】使えないこと
+      text: "**ネットワーク（ソケットと DNS）**、pip での追加、シェルとサブプロセス、実行をまたいだファイルと状態の保存、ファイルの受け渡し"
+    - label: 【公式】ライブラリの例
+      text: pandas、numpy、matplotlib、openpyxl、python-docx、python-pptx、pdfplumber、pypdf、Pillow
+    - label: 【公式】入力の型
+      text: 直接入力した値は文字列で届く。変換しないと失敗することがある
+  sources:
+    - name: Add a code node to a workflow (preview)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/code-node-workflow
+      date: 更新日 2026-12-05

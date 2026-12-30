@@ -1,0 +1,15 @@
+version: 1
+page: standard-orchestration
+concept: クラシックと生成型の動き方の違いを図で見せ、切り替えの手段と注意を図の下に添える案。
+template: visual-caption-src
+slots:
+  visual:
+    ref: classic-vs-generative
+  caption: 【公式】標準の生成型は先に計画して実行し、Microsoft Copilot ハーネスは結果を見て次を決める。生成型は応答が遅くなることがある。切り替えは設定の「生成 AI」で、管理者が無効にできる
+  sources:
+    - name: Understand orchestration patterns
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/understand-harnesses
+      date: 更新日 2026-11-24
+    - name: Orchestrate agent behavior with generative AI
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions
+      date: 更新日 2026-11-10

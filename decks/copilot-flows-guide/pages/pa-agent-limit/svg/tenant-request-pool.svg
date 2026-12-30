@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 348">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-muted)"/>
+    </marker>
+  </defs>
+
+  <!-- テナントの枠 -->
+  <rect x="12" y="18" width="1144" height="320" fill="none" stroke="var(--c-muted)" stroke-width="2"/>
+  <rect x="22" y="0" width="150" height="36" fill="var(--c-bg)"/>
+  <use href="icon:building" x="28" y="0" width="36" height="36" color="var(--c-muted)"/>
+  <text x="72" y="27" font-size="22" font-weight="700" fill="var(--c-text)">テナント</text>
+
+  <!-- 線 -->
+  <path d="M180 118 L344 118" stroke="var(--c-muted)" stroke-width="2.5" marker-end="url(#head)"/>
+  <path d="M180 238 L344 238" stroke="var(--c-muted)" stroke-width="2.5" marker-end="url(#head)"/>
+  <path d="M524 118 L556 118" stroke="var(--c-muted)" stroke-width="2.5" marker-end="url(#head)"/>
+  <path d="M524 238 L556 238" stroke="var(--c-muted)" stroke-width="2.5" marker-end="url(#head)"/>
+  <path d="M768 136 L800 136" stroke="var(--c-muted)" stroke-width="2.5" marker-end="url(#head)"/>
+
+  <!-- 左: エージェント -->
+  <rect x="28" y="76" width="144" height="84" rx="14" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="2.5"/>
+  <use href="icon:bot" x="82" y="84" width="36" height="36" color="var(--c-primary)"/>
+  <text x="100" y="147" text-anchor="middle" font-size="20" fill="var(--c-text)">エージェント</text>
+  <rect x="28" y="196" width="144" height="84" rx="14" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="2.5"/>
+  <use href="icon:bot" x="82" y="204" width="36" height="36" color="var(--c-primary)"/>
+  <text x="100" y="267" text-anchor="middle" font-size="20" fill="var(--c-text)">エージェント</text>
+
+  <!-- 中央: クラウドフロー -->
+  <rect x="352" y="76" width="164" height="84" fill="none" stroke="var(--c-muted)" stroke-width="2.5"/>
+  <use href="icon:workflow" x="416" y="84" width="36" height="36" color="var(--c-muted)"/>
+  <text x="434" y="147" text-anchor="middle" font-size="20" fill="var(--c-text)">クラウドフロー</text>
+  <rect x="352" y="196" width="164" height="84" fill="none" stroke="var(--c-muted)" stroke-width="2.5"/>
+  <use href="icon:workflow" x="416" y="204" width="36" height="36" color="var(--c-muted)"/>
+  <text x="434" y="267" text-anchor="middle" font-size="20" fill="var(--c-text)">クラウドフロー</text>
+
+  <!-- 矢印の札 -->
+  <rect x="230" y="103" width="64" height="30" rx="15" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="262" y="124" text-anchor="middle" font-size="18" fill="var(--c-text)">起動</text>
+
+  <rect x="178" y="163" width="168" height="30" rx="15" fill="var(--c-bg)" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="6 4"/>
+  <use href="icon:circle-question-mark" x="188" y="169" width="18" height="18" color="var(--c-muted)"/>
+  <text x="212" y="184" font-size="18" fill="var(--c-text)">呼び方は未確認</text>
+
+  <!-- 器: 24 時間に 25 万リクエスト -->
+  <rect x="591" y="28" width="132" height="28" rx="14" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="657" y="48" text-anchor="middle" font-size="18" fill="var(--c-text)">テナント全体</text>
+
+  <rect x="554" y="64" width="206" height="10" rx="4" fill="var(--c-primary)"/>
+  <path d="M564 70 L750 70 L750 242 Q750 254 738 254 L576 254 Q564 254 564 242 Z" fill="var(--c-primary)"/>
+  <text x="657" y="152" text-anchor="middle" font-size="22" font-weight="700" fill="var(--c-on-primary)">24 時間に<tspan x="657" dy="1.4em">25 万リクエスト</tspan></text>
+
+  <rect x="537" y="262" width="240" height="28" rx="14" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="657" y="282" text-anchor="middle" font-size="18" fill="var(--c-text)">パックを足しても増えない</text>
+
+  <rect x="495" y="298" width="324" height="30" rx="15" fill="var(--c-bg)" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="6 4"/>
+  <use href="icon:circle-question-mark" x="505" y="304" width="18" height="18" color="var(--c-muted)"/>
+  <text x="529" y="319" font-size="18" fill="var(--c-text)">どのライセンスで数えるか 未確認</text>
+
+  <!-- 右: 容量を増やす方法 -->
+  <rect x="808" y="40" width="338" height="236" fill="none" stroke="var(--c-border)" stroke-width="2"/>
+  <rect x="818" y="28" width="256" height="24" fill="var(--c-bg)"/>
+  <text x="826" y="47" font-size="20" fill="var(--c-muted)">フローの容量を増やす方法</text>
+
+  <rect x="882" y="60" width="252" height="56" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:key" x="894" y="70" width="36" height="36" color="var(--c-muted)"/>
+  <text x="938" y="95" font-size="20" fill="var(--c-text)">Process ライセンス</text>
+  <text x="1008" y="140" text-anchor="middle" font-size="18" fill="var(--c-muted)">別の容量の枠に移す</text>
+
+  <rect x="818" y="169" width="56" height="30" rx="15" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="846" y="190" text-anchor="middle" font-size="18" fill="var(--c-text)">変換</text>
+
+  <rect x="882" y="156" width="252" height="56" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="2.5"/>
+  <use href="icon:workflow" x="894" y="166" width="36" height="36" color="var(--c-accent)"/>
+  <text x="938" y="191" font-size="20" fill="var(--c-text)">エージェントフロー</text>
+  <text x="1008" y="236" text-anchor="middle" font-size="18" fill="var(--c-muted)">クレジットで数える</text>
+  <text x="1008" y="260" text-anchor="middle" font-size="18" fill="var(--c-muted)">上限の対象外</text>
+</svg>

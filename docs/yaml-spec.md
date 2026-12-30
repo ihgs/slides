@@ -8,6 +8,8 @@
 | `visuals.yaml` | `visuals.schema.json` |
 | `drafts/*.yaml` | `draft.schema.json` |
 | `template.yaml` | `template.schema.json` |
+| `set.yaml` | `set.schema.json` |
+| `examples.yaml` | `examples.schema.json` |
 
 JSON Schema では表せない規則（ID の参照切れ、テンプレートごとのスロットの内容と文字数、SVG の規則）は、スクリプトで検査する。
 
@@ -32,6 +34,7 @@ goal: 来期予算での刷新着手を承認してもらう
 duration_min: 15
 tone: 結論型。落ち着いた、結論を先に述べる
 theme: default
+copyright: © 2026 Example Inc.
 status: draft                 # draft | approved
 open_questions:
   - 概算費用の根拠資料をもらえるか
@@ -76,7 +79,9 @@ pages:
 | `title` `summary` | ○ | 全体のタイトルと概要 |
 | `audience` `goal` | ○ | 想定読者と、読後にどうなってほしいか。レビューの判断基準になる |
 | `duration_min` `tone` | | 発表時間、文章の調子。`tone` の先頭には構成スタイル（「見出し型。」など）を書く |
-| `theme` | ○ | テーマの ID（ベース、カスタムのどちらも可） |
+| `template_set` | | 使うテンプレートセットの ID（`docs/templates.md` の「テンプレートセット」）。省略するとベーステンプレートだけを使う |
+| `theme` | △ | テーマの ID（ベース、カスタムのどちらも可）。`template_set` を指定しないときは必須、指定するときは書かない（セットのテーマになる）。セット専用のテーマ（`docs/templates.md`）は書けない |
+| `copyright` | | 全ページの下端に出す©表記。40 字まで、書式なしの 1 行。省略すると出さない。どこに出すかはテンプレートの `footer` で決まる（`docs/templates.md`） |
 | `status` | ○ | ユーザーが構成を承認したら `approved`。承認前は工程 3 に進まない |
 | `open_questions` | | ユーザーに未確認の事項。事実や数値が不明なら、作らずにここへ書く |
 | `pages` | ○ | 表示順 |
@@ -200,10 +205,14 @@ slots:
 `validate` がエラーにするもの
 
 - 必須項目の不足、型の誤り、未定義のキー
-- 存在しない ID への参照（`relations`、`selected_draft`、`template`、`ref`、`icons`、`theme`）
+- 存在しない ID への参照（`relations`、`selected_draft`、`template`、`ref`、`icons`、`theme`、`template_set`、`set.yaml` の `theme` と `base`）
+- `template_set` と `theme` を両方書いた、またはどちらも書いていない
+- `theme` に、セット専用のテーマを書いた
+- ドラフトのテンプレートが、デッキで使えるもの（セットのテンプレートと `base` に挙げたもの。セットがなければベースだけ）に含まれていない
 - ID とファイル名、ディレクトリ名の不一致
 - 文字数や項目数がテンプレートの上限を超えている
 - ページの `role` が、テンプレートの `roles` に含まれていない
+- テンプレートの `footer` で、`page_number` と `copyright` が同じ位置になっている
 - SVG の規則違反
 
 `validate` が警告にするもの
@@ -220,7 +229,7 @@ slots:
 
 `build --drafts` は全ページの全ドラフトを並べた `drafts.html` を、`check --drafts` はそのはみ出し検査とドラフトごとのスクリーンショットを作る。
 
-`check` は、はみ出しをエラーに、図の中で線や別の文字が文字に重なっている箇所を警告にする。線と文字の間に塗りのある図形（札など）を挟めば、重なりとして扱わない。
+`check` は、はみ出しと、フッター（ページ番号、©表記）が本文の要素に重なっていることをエラーに、図の中で線や別の文字が文字に重なっている箇所を警告にする。線と文字の間に塗りのある図形（札など）を挟めば、重なりとして扱わない。
 
 `check --page <ページ ID>` は、そのページだけを `build/pages/<ページ ID>/` に出力して調べる。ほかのページのエラーは無視するので、図を並列で描いている途中でも使える。進み具合の記録には影響しない。
 

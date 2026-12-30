@@ -1,0 +1,24 @@
+version: 1
+page: tools-limits
+concept: MCP と Computer use の制限と注意を、種類ごとに行で並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: MCP：呼び方
+      text: 【公式】生成型オーケストレーションが必須。トピックから直接は呼べず、ツールの説明に文脈を足せない
+    - label: MCP：接続
+      text: 【公式】Streamable だけに対応（SSE は 2025 年 8 月以降は非対応）。信頼できるサーバーだけにつなぐ。コネクター経由なので、データポリシーの対象
+    - label: Computer use
+      text: 【公式】生成型が必須。公開先が Microsoft Copilot（Teams の Copilot を含む）のエージェントは非対応。ハーネスではなく、公開先の話
+    - label: Computer use：共有
+      text: 【公式】共同編集では接続を共有できない。作成者の資格情報の設定で共有すると、使う人が作成者のアクセスで動かせる
+  sources:
+    - name: Use agent tools to extend, automate, and enhance your agents
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/agent-tools
+      date: 更新日 2026-12-25
+    - name: Connect your agent to an existing MCP server
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent
+      date: 更新日 2026-11-20
+    - name: Automate web and desktop apps with computer use
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use
+      date: 更新日 2026-12-05

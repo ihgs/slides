@@ -1,0 +1,32 @@
+version: 1
+template: steps
+examples:
+  - id: max
+    name: 最大
+    slots:
+      title: 3 か月で全部署に広げる 5 つの段階
+      lead: 部署ごとに推進役を置き、試行した部署の経験を次の部署に引き継ぐ
+      steps:
+        - label: 1 か月目前半
+          heading: 推進役を決める
+          text: 各部署から 1 人ずつ推進役を選び、取り決めの中身と進め方を共有する
+        - label: 1 か月目後半
+          heading: 置き場所をそろえる
+          text: 部署の資料を共有サイトの決まったフォルダーに移し、個人のドライブを空にする
+        - label: 2 か月目前半
+          heading: 名前を付け直す
+          text: よく使う資料から順に、決まった順の名前に付け直し、略語は一覧に合わせる
+        - label: 2 か月目後半
+          heading: 古い版を整理する
+          text: 複製で残っている古い版を消し、最新版だけを残して、履歴で戻せるようにする
+        - label: 3 か月目
+          heading: 測り直して報告
+          text: 探す時間を試行前と同じ方法で測り直し、結果と残った課題を経営会議に報告する
+  - id: min
+    name: 最小
+    slots:
+      title: 進め方
+      steps:
+        - heading: 決める
+        - heading: そろえる
+        - heading: 測る

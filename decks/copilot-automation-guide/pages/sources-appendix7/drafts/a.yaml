@@ -1,0 +1,36 @@
+version: 1
+page: sources-appendix7
+concept: 付録 A の Microsoft Copilot ハーネスのナレッジの出典の前半 6 件を並べる案。
+template: sources-list
+slots:
+  entries:
+    - name: Available knowledge sources for agents (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-21
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-sources-overview
+      used_in: p.41・44
+    - name: Add a public website as a knowledge source (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-02
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-public-website
+      used_in: p.42
+    - name: Manage knowledge sources in an agent (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-02
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-edit-source
+      used_in: p.42・43
+    - name: Add SharePoint lists (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-11-12
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-sharepoint-lists
+      used_in: p.42
+    - name: Add Azure SQL tables and views … (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-11-12
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-azure-sql-tables
+      used_in: p.43
+    - name: Add Dataverse tables … knowledge source (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-25
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-dataverse-tables
+      used_in: p.43

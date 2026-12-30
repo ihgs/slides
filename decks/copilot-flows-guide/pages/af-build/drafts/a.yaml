@@ -1,0 +1,21 @@
+version: 1
+page: af-build
+concept: 組む、確かめる、保存する、テストするの 4 点を、要点と補足の 2 段で並べ、出典も添える案。公開の条件と、テストが課金されないことを強調する。
+template: bullets-src
+slots:
+  points:
+    - text: 【公式】「Flows」でフローを選び、「Designer」タブで組む
+      detail: 「Insert a new action」からアクションを足す
+    - text: 【公式】Flow Checker がエラーを一覧にする
+      detail: "**エラーが残っていると公開できない**"
+    - text: 【公式】バージョン履歴は Dataverse に保存される
+      detail: 1 回以上の保存が要る
+    - text: 【公式】テストは「Test」のパネルから、手動か自動で行う
+      detail: デザイナーでのテストは**クレジットを消費しない**
+  sources:
+    - name: Edit and manage your agent flow in the designer
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-designer
+      date: 更新日 2026-10-17
+    - name: Agent flows overview
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview
+      date: 更新日 2026-11-12

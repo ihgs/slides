@@ -1,0 +1,5 @@
+version: 1
+page: af-build
+status: approved
+decision: 組む、確かめる、保存する、テストするという一直線の手順で、手順のテンプレート（steps-tips）がそのまま見せられる。画面のスクリーンショットは使わない方針のため、図は使わない
+visuals: []

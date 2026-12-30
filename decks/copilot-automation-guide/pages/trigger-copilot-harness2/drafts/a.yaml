@@ -1,0 +1,23 @@
+version: 1
+page: trigger-copilot-harness2
+concept: 種類、設定、テストと公開、課金、未確認の 5 点を、見出しと 2 行の説明で並べる案。標準のイベントトリガーと同じ点も書く。
+template: rows2-src
+slots:
+  rows:
+    - label: 種類
+      text: 【公式】会話は「Chat with the agent」（Copilot、Teams）。イベントは定時と、Outlook、OneDrive、OneNote、SharePoint の新しい項目。Agents SDK、MCP と A2A（プレビュー）も
+    - label: 設定
+      text: 【公式】「Triggers」で選び、接続、追加の指示、起動の条件を決める。「Runs in」で、毎回新しい会話にするか、同じ会話を続けるか（既定）を選ぶ
+    - label: テストと公開
+      text: 【公式】過去のイベントか、待ち受けたイベントで試せる。公開まで自律では動かない（標準と同じ）。公開後、自分だけで動かすか、共有して各自の認証で動かす
+    - label: 課金
+      text: 【公式】自律的に動いた分は、Copilot Studio の料金で課金される。共有したときは、利用者ごとの使用量を合計し、エージェントのある環境に請求される
+    - label: 公式に記載なし
+      text: 【未確認】トリガーの数や頻度の上限、データポリシーによる制御。概要はトリガーを「プレビュー」と書くが、トリガーのページは MCP と A2A だけをプレビューと書く
+  sources:
+    - name: Add triggers to an agent (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger
+      date: 更新日 2026-12-22
+    - name: About agents powered by the Microsoft Copilot harness
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview
+      date: 更新日 2026-12-22

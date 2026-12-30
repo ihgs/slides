@@ -1,0 +1,17 @@
+version: 1
+page: workflows
+concept: 名前の似たワークフローを、どのハーネス側かで図に整理して見せる案。
+template: visual-full-src
+slots:
+  visual:
+    ref: workflow-sides
+  sources:
+    - name: Agent flows overview
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview
+      date: 更新日 2026-11-12
+    - name: Workflows overview (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview
+      date: 更新日 2026-12-07
+    - name: Get started with Workflows in Microsoft Copilot
+      url: https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-workflows-in-microsoft-365-copilot
+      date: 更新表示 2026 年 4 月

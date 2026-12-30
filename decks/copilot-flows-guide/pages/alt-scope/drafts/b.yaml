@@ -1,0 +1,27 @@
+version: 1
+page: alt-scope
+concept: 前提、エージェント、使わないもの、確かめるまで使わないもの、未確認の呼び出しを、札つきの見出しと 2 行の説明で並べ、理由と条件まで読ませる案。
+template: rows2-src
+slots:
+  lead: フローは Power Automate で組み、ワークフローは使わず、エージェントフローは確かめてから
+  rows:
+    - label: 【想定】前提
+      text: "エージェントは標準ハーネス、フローは Power Automate のクラウドフロー。\n【公式】Power Automate のライセンスで数え、Copilot Studio の停止と課金の対象外"
+    - label: 【公式】エージェント
+      text: "標準ハーネスのユーザーライセンスには前払いのパックが要り、試用では公開できない。\nTeams 向けのプランなら、クラシックのエージェントを Teams に公開できる"
+    - label: 【提案】使わない
+      text: ワークフロー、エージェントノード、コードノード。【公式】作り始めた時点から課金され、Microsoft 365 Copilot の利用者も**課金なしの対象外**（本編 20 ページ）
+    - label: 【提案】確かめてから
+      text: "エージェントフロー。【公式】課金なしは条件つき（次のページ）。\n【未確認】クレジットが 0 のとき動くか。確かめられれば本編の設計に戻す"
+    - label: 【未確認】直接呼ぶ
+      text: "変換していないクラウドフローを、**エージェントから直接呼べるか**。\n呼べなければ、入口を Forms、Power Apps、逆向きの「Execute Agent and wait」にする"
+  sources:
+    - name: Standard harness licensing
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing
+      date: 更新日 2026-12-14
+    - name: Get access to Copilot Studio
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-licensing-subscriptions
+      date: 更新日 2026-10-27
+    - name: Billing rates and management
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+      date: 更新日 2026-12-04

@@ -1,0 +1,31 @@
+version: 1
+template: agenda-lead
+examples:
+  - id: max
+    name: 最大
+    slots:
+      title: 本日の進め方：チャットとメールの使い分けを決める
+      lead: 前半で現状と規程を確かめ、後半のワークで部署の使い分けを決めます
+      items:
+        - text: 連絡手段の使い方の現状（アンケート）
+          tag: 10 分
+        - text: 社内規程が定めていることと、いないこと
+          tag: 10 分
+        - text: チャットに向く連絡と、メールに向く連絡
+          tag: 15 分
+        - text: 社外とのやり取りで気をつけること
+          tag: 10 分
+        - text: ワーク：自部署の使い分けの案を作る
+          tag: 重要
+        - text: 各部署の案の発表と、全体での調整
+          tag: 20 分
+        - text: 決まったことの確認と、次の一歩
+          tag: 5 分
+  - id: min
+    name: 最小
+    slots:
+      title: 本日の流れ
+      items:
+        - text: 現状
+        - text: 使い分け
+        - text: まとめ

@@ -5,7 +5,7 @@ import nunjucks from "nunjucks";
 import { visualFile, type Deck, type DeckPage } from "./deck.ts";
 import { embedIcon, embedSvg } from "./embed.ts";
 import { escapeHtml, richText } from "./html.ts";
-import type { Library } from "./library.ts";
+import { deckTheme, resolveFooter, type Library } from "./library.ts";
 import { ROOT } from "./paths.ts";
 import type { Draft, OutlinePage, SlotDef, Template } from "./types.ts";
 
@@ -59,6 +59,93 @@ export function renderDrafts(deck: Deck, library: Library, only?: string): Rende
   return renderer.finish(pages.join("\n\n"), readFileSync(join(ROOT, "templates/common/drafts.css"), "utf8"));
 }
 
+/** gallery の 1 テンプレート分。 */
+export interface GallerySection {
+  template: Template;
+  /** カスタムなら属するセットの ID */
+  set?: string;
+  /** size が example なら examples.yaml の例（name が見出し） */
+  samples: { page: DeckPage; size: "min" | "max" | "example"; name?: string; options: Record<string, string> }[];
+}
+
+/** 全テンプレートの見出しと自動生成の例を、ベースとセットごとのまとまりで並べた一覧を作る。deck には samples の全ページを入れておくこと。 */
+export function renderGallery(deck: Deck, library: Library, sections: GallerySection[], set?: string): RenderedDeck {
+  const renderer = createRenderer(deck, library);
+  // ベースを先に、セットは出てきた順に並べる
+  const groups = new Map<string, GallerySection[]>();
+  for (const section of sections) {
+    const key = section.set === undefined ? "base" : `set-${section.set}`;
+    groups.set(key, [...(groups.get(key) ?? []), section]);
+  }
+  const ordered = [...groups].sort(([a], [b]) => Number(b === "base") - Number(a === "base"));
+  const groupTitle = (key: string, list: GallerySection[]) => {
+    const owner = list[0]!.set;
+    if (owner === undefined) return { title: "ベース", note: "" };
+    const entry = library.sets.get(owner);
+    return {
+      title: `セット: ${escapeHtml(entry?.data.name ?? owner)} <code>${escapeHtml(owner)}</code>`,
+      note: entry ? `${escapeHtml(entry.data.use_when)}（テーマ: <code>${escapeHtml(entry.data.theme)}</code>）` : "",
+    };
+  };
+
+  let index = 0;
+  const figure = ({ page, size, name, options: values }: GallerySection["samples"][number]) => {
+    const label = Object.entries(values).map(([k, v]) => `${k}: ${escapeHtml(v)}`).join(", ");
+    const heading = size === "example" ? escapeHtml(name ?? "") : size === "max" ? "上限" : "最少";
+    return (
+      `<figure class="draft">\n<figcaption><b>${heading}</b><span>${label}</span></figcaption>\n` +
+      `<div class="draft-slide">\n${renderer.slide(page, index++, "a")}\n</div>\n</figure>`
+    );
+  };
+  const templateHtml = ({ template: t, samples }: GallerySection) => {
+    // ページ番号はテンプレートごとに 1 から振る
+    index = 0;
+    const options = Object.entries(t.options ?? {}).map(
+      ([name, o]) => `<code>${name}</code>: ${o.values.map((v) => (v === o.default ? `<b>${escapeHtml(v)}</b>` : escapeHtml(v))).join(" / ")}`,
+    );
+    const rows: [string, string][] = [
+      ["使うとき", escapeHtml(t.use_when)],
+      ...(t.avoid_when ? [["避けるとき", escapeHtml(t.avoid_when)] as [string, string]] : []),
+      ["役割", t.roles.map((r) => `<code>${r}</code>`).join(" ")],
+      ...(options.length > 0 ? [["options", `${options.join("<br>")}<br>（太字が既定）`] as [string, string]] : []),
+    ];
+    // 最少の例だけは、開いたときに見せる
+    const shown = samples.filter((s) => s.size !== "min");
+    const min = samples.filter((s) => s.size === "min");
+    return (
+      `<section class="gallery-template" id="t-${t.id}">\n<div class="gallery-info">\n` +
+      `<h3>${escapeHtml(t.name)} <code>${t.id}</code></h3>\n<dl>\n${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("\n")}\n</dl>\n</div>\n` +
+      `<div class="gallery-samples">\n<div class="drafts">\n${shown.map(figure).join("\n")}\n</div>\n` +
+      (min.length > 0
+        ? `<details class="gallery-min">\n<summary>最少の例（${min.length}）</summary>\n<div class="drafts">\n${min.map(figure).join("\n")}\n</div>\n</details>\n`
+        : "") +
+      `</div>\n</section>`
+    );
+  };
+
+  const toc = ordered
+    .map(([key, list]) => {
+      const { title } = groupTitle(key, list);
+      const items = list.map(({ template: t }) => `<li><a href="#t-${t.id}">${escapeHtml(t.name)}</a> <code>${t.id}</code></li>`);
+      return `<div class="gallery-toc-group">\n<h2><a href="#g-${key}">${title}</a>（${list.length}）</h2>\n<ol>\n${items.join("\n")}\n</ol>\n</div>`;
+    })
+    .join("\n");
+  const body = ordered.map(([key, list]) => {
+    const { title, note } = groupTitle(key, list);
+    return (
+      `<section class="gallery-group" id="g-${key}">\n<h2>${title}（${list.length}）</h2>\n${note ? `<p>${note}</p>\n` : ""}` +
+      `${list.map(templateHtml).join("\n")}\n</section>`
+    );
+  });
+  const head =
+    `<header class="gallery-head">\n<h1>テンプレートの一覧</h1>\n<p>${set !== undefined ? `セット: <code>${escapeHtml(set)}</code>（使えるテンプレートだけ）。` : ""}` +
+    `テーマ: <code>${escapeHtml(deckTheme(deck.outline.data, library) ?? "")}</code>。` +
+    `例は、examples.yaml があればその例、なければ自動生成（【 】は枠の名前。上限は最大の項目数と文字数、最少は必須の項目だけ）。図は仮枠。</p>\n` +
+    `<nav class="gallery-toc">\n${toc}\n</nav>\n</header>`;
+  const css = ["drafts.css", "gallery.css"].map((name) => readFileSync(join(ROOT, "templates/common", name), "utf8")).join("\n\n");
+  return renderer.finish([head, ...body].join("\n\n"), css);
+}
+
 function createRenderer(deck: Deck, library: Library) {
   const result: RenderedDeck = { html: "", assets: new Map(), pendingPages: [], missingVisuals: [] };
   const env = new nunjucks.Environment(new nunjucks.FileSystemLoader(join(ROOT, "templates")), {
@@ -67,14 +154,14 @@ function createRenderer(deck: Deck, library: Library) {
     trimBlocks: true,
     lstripBlocks: true,
   });
-  const theme = library.themes.get(deck.outline.data.theme)!;
+  const theme = library.themes.get(deckTheme(deck.outline.data, library)!)!;
   const styles = [readFileSync(theme.file, "utf8"), readFileSync(join(ROOT, "templates/common/slide.css"), "utf8")];
   const used = new Set<string>();
   let visualCount = 0;
   return { result, slide, finish };
 
   function slide(page: DeckPage, index: number, draftId: string): string {
-    const { id, role } = page.outline;
+    const { id } = page.outline;
     const draft = page.drafts.get(draftId)!.data;
     const { dir, data: template } = library.templates.get(draft.template)!;
     if (!used.has(template.id)) {
@@ -85,8 +172,17 @@ function createRenderer(deck: Deck, library: Library) {
       slots: convertFields(template.slots, resolveSlots(template, draft, page.outline), page),
       options: resolveOptions(template, draft),
     });
-    const number = role === "cover" ? "" : `\n<span class="page-number">${index + 1}</span>`;
-    return `<section class="slide t-${template.id}" data-page="${id}" data-draft="${draftId}">\n${body.trim()}${number}\n</section>`;
+    return `<section class="slide t-${template.id}" data-page="${id}" data-draft="${draftId}">\n${body.trim()}${footer(template, index)}\n</section>`;
+  }
+
+  function footer(template: Template, index: number): string {
+    const { page_number: number, copyright } = resolveFooter(template);
+    const text = deck.outline.data.copyright;
+    const items = [
+      text !== undefined && copyright !== "none" ? `<span class="copyright at-${copyright}">${escapeHtml(text)}</span>` : "",
+      number !== "none" ? `<span class="page-number at-${number}">${index + 1}</span>` : "",
+    ].join("");
+    return items ? `\n<footer class="slide-footer">${items}</footer>` : "";
   }
 
   function finish(body: string, extraCss?: string): RenderedDeck {

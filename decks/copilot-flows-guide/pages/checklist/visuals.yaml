@@ -1,0 +1,5 @@
+version: 1
+page: checklist
+status: approved
+decision: 作る前に確かめる 5 点とプレビューの注意を並べるまとめで、関係や流れはない。確認項目の列挙で足りるため、図は使わない
+visuals: []

@@ -1,0 +1,5 @@
+version: 1
+page: appendix-premise
+status: approved
+decision: 付録の位置づけ、対象、対象外、扱わない機能を並べる箇条書きのページで、関係や流れを線で見せる内容ではない。図は使わない
+visuals: []

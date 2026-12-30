@@ -1,0 +1,5 @@
+version: 1
+page: tools-limits2
+status: approved
+decision: プロンプトとスキルの制限を、参照用に並べるページ。スキルの個数の上限（100 個、25 個など）は、グラフにせず、数字のまま見せる。2 つの対比として compare か、種類と制限の table が向く。数値は metrics でも見せられるが、項目が多いので table のほうが向く。図は使わない
+visuals: []

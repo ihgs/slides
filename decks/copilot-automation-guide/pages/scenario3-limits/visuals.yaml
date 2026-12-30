@@ -1,0 +1,5 @@
+version: 1
+page: scenario3-limits
+status: approved
+decision: フローをツールにする条件と、向かない点は、項目ごとの文章で足りる。図にして伝わる関係や分岐がないため、図は使わない。試作から本番への流れは、シナリオ 3 の 1 ページ目の図で見せている
+visuals: []

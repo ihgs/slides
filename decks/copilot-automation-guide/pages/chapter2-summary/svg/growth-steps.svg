@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 360">
+  <defs>
+    <marker id="head-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-text)"/>
+    </marker>
+    <marker id="head-dotted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-muted)"/>
+    </marker>
+  </defs>
+
+  <!-- 左上: 育て方と、縁だけの札 -->
+  <text x="20" y="34" font-size="20" fill="var(--c-muted)">育て方</text>
+  <rect x="96" y="8" width="224" height="52" rx="12" fill="none" stroke="var(--c-muted)" stroke-width="2"/>
+  <text x="110" y="29" font-size="17" font-weight="700" fill="var(--c-text)">こちらの整理</text>
+  <text x="110" y="51" font-size="16" fill="var(--c-muted)">公式の判断手順ではない</text>
+
+  <!-- 1 段目: Agent Builder (破線の縁) -->
+  <rect x="20" y="100" width="220" height="50" rx="14" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="3" stroke-dasharray="8 6"/>
+  <use href="icon:bot" x="30" y="109" width="32" height="32" color="var(--c-primary)"/>
+  <text x="70" y="132" font-size="20" font-weight="700" fill="var(--c-text)">Agent Builder</text>
+  <text x="130" y="171" text-anchor="middle" font-size="17" fill="var(--c-muted)">試作</text>
+
+  <!-- 2 段目: 標準ハーネス -->
+  <text x="400" y="58" font-size="16" fill="var(--c-muted)">Copilot Studio</text>
+  <rect x="400" y="64" width="200" height="50" rx="14" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="3"/>
+  <use href="icon:bot" x="410" y="73" width="32" height="32" color="var(--c-primary)"/>
+  <text x="450" y="96" font-size="20" font-weight="700" fill="var(--c-text)">標準ハーネス</text>
+
+  <!-- 3 段目: Microsoft Copilot ハーネス -->
+  <text x="760" y="22" font-size="16" fill="var(--c-muted)">Copilot Studio</text>
+  <rect x="760" y="28" width="388" height="50" rx="14" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="3"/>
+  <use href="icon:bot" x="770" y="37" width="32" height="32" color="var(--c-primary)"/>
+  <text x="810" y="60" font-size="20" font-weight="700" fill="var(--c-text)">Microsoft Copilot ハーネス</text>
+
+  <!-- 矢印 -->
+  <path d="M248 125 H330 V89 H392" fill="none" stroke="var(--c-text)" stroke-width="3" marker-end="url(#head-solid)"/>
+  <text x="289" y="113" text-anchor="middle" font-size="17" fill="var(--c-text)">コピー</text>
+  <path d="M608 89 H690 V53 H752" fill="none" stroke="var(--c-muted)" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round" marker-end="url(#head-dotted)"/>
+  <text x="612" y="116" font-size="17" fill="var(--c-text)">足りなくなったら検討</text>
+
+  <!-- 3 段目の条件 -->
+  <path d="M954 86 V100" fill="none" stroke="var(--c-muted)" stroke-width="3" stroke-dasharray="3 6" stroke-linecap="round"/>
+  <rect x="809" y="100" width="290" height="30" rx="15" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="954" y="121" text-anchor="middle" font-size="17" fill="var(--c-text)">明確な利点があるときだけ移行</text>
+
+  <!-- 下半分: 単独で足りる -->
+  <rect x="10" y="178" width="420" height="140" rx="10" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <rect x="10" y="178" width="420" height="32" rx="10" fill="var(--c-primary)"/>
+  <text x="220" y="201" text-anchor="middle" font-size="22" font-weight="700" fill="var(--c-on-primary)">単独で足りる</text>
+
+  <circle cx="34" cy="241" r="13" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="34" y="247" text-anchor="middle" font-size="17" font-weight="700" fill="var(--c-text)">1</text>
+  <text x="56" y="247" font-size="18" fill="var(--c-text)">部署内の問い合わせ対応</text>
+  <rect x="276" y="227" width="140" height="28" rx="14" fill="var(--c-bg)" stroke="var(--c-primary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="346" y="247" text-anchor="middle" font-size="17" fill="var(--c-text)">Agent Builder</text>
+
+  <circle cx="34" cy="287" r="13" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="34" y="293" text-anchor="middle" font-size="17" font-weight="700" fill="var(--c-text)">2</text>
+  <text x="56" y="293" font-size="18" fill="var(--c-text)">毎朝のメール整理</text>
+  <rect x="276" y="273" width="140" height="28" rx="2" fill="var(--c-bg)" stroke="var(--c-accent)" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="346" y="293" text-anchor="middle" font-size="17" fill="var(--c-text)">Workflows</text>
+
+  <!-- 下半分: 組み合わせる -->
+  <rect x="440" y="178" width="718" height="140" rx="10" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <rect x="440" y="178" width="718" height="32" rx="10" fill="var(--c-primary)"/>
+  <text x="799" y="201" text-anchor="middle" font-size="22" font-weight="700" fill="var(--c-on-primary)">組み合わせる</text>
+
+  <circle cx="464" cy="228" r="13" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="464" y="234" text-anchor="middle" font-size="17" font-weight="700" fill="var(--c-text)">3</text>
+  <text x="486" y="234" font-size="17" fill="var(--c-text)">全社ヘルプデスク</text>
+  <rect x="668" y="214" width="164" height="28" rx="14" fill="var(--c-bg)" stroke="var(--c-primary)" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="750" y="234" text-anchor="middle" font-size="17" fill="var(--c-text)">Agent Builder 試作</text>
+  <rect x="840" y="214" width="120" height="28" rx="14" fill="var(--c-bg)" stroke="var(--c-primary)" stroke-width="2.5"/>
+  <text x="900" y="234" text-anchor="middle" font-size="17" fill="var(--c-text)">標準ハーネス</text>
+  <rect x="968" y="214" width="172" height="28" rx="2" fill="var(--c-bg)" stroke="var(--c-accent)" stroke-width="2.5"/>
+  <text x="1054" y="234" text-anchor="middle" font-size="17" fill="var(--c-text)">エージェントフロー</text>
+
+  <circle cx="464" cy="262" r="13" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="464" y="268" text-anchor="middle" font-size="17" font-weight="700" fill="var(--c-text)">4</text>
+  <text x="486" y="268" font-size="17" fill="var(--c-text)">請求書と発注書の照合</text>
+  <rect x="668" y="248" width="254" height="28" rx="14" fill="var(--c-bg)" stroke="var(--c-primary)" stroke-width="2.5"/>
+  <text x="795" y="268" text-anchor="middle" font-size="17" fill="var(--c-text)">Microsoft Copilot ハーネス</text>
+  <rect x="930" y="248" width="140" height="28" rx="2" fill="var(--c-bg)" stroke="var(--c-accent)" stroke-width="2.5"/>
+  <text x="1000" y="268" text-anchor="middle" font-size="17" fill="var(--c-text)">新ワークフロー</text>
+
+  <circle cx="464" cy="296" r="13" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="464" y="302" text-anchor="middle" font-size="17" font-weight="700" fill="var(--c-text)">5</text>
+  <text x="486" y="302" font-size="17" fill="var(--c-text)">既存フローの活用</text>
+  <rect x="668" y="282" width="152" height="28" rx="2" fill="var(--c-bg)" stroke="var(--c-accent)" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text x="744" y="302" text-anchor="middle" font-size="17" fill="var(--c-text)">Power Automate</text>
+  <rect x="828" y="282" width="172" height="28" rx="2" fill="var(--c-bg)" stroke="var(--c-accent)" stroke-width="2.5"/>
+  <text x="914" y="302" text-anchor="middle" font-size="17" fill="var(--c-text)">エージェントフロー</text>
+  <rect x="1008" y="282" width="120" height="28" rx="14" fill="var(--c-bg)" stroke="var(--c-primary)" stroke-width="2.5"/>
+  <text x="1068" y="302" text-anchor="middle" font-size="17" fill="var(--c-text)">標準ハーネス</text>
+
+  <!-- 下の帯 -->
+  <rect x="10" y="326" width="1148" height="28" rx="14" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="584" y="346" text-anchor="middle" font-size="17" fill="var(--c-text)">ライセンス・容量・管理画面・DLP の確認が要る</text>
+</svg>

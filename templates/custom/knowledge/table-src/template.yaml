@@ -1,0 +1,36 @@
+version: 1
+id: table-src
+name: 表（出典つき）
+use_when: 複数のものを複数の観点で見比べ、ページの下に出典の名前、URL、更新日を 1〜3 件載せたい
+avoid_when: 出典が要らない（ベースの table を使う）、出典が 4 件以上ある、比べるものが 2 つだけ（compare を使う）、または行ごとに長い文章を載せたい（rows-src を使う）
+roles: [content]
+options:
+  value_align:
+    values: [left, right]
+    default: left
+slots:
+  title:
+    type: text
+    required: true
+    max_chars: 34
+    default_from: title
+  lead:
+    type: text
+    required: false
+    max_chars: 52
+    default_from: message
+  table:
+    type: table
+    required: true
+    max_columns: 4
+    max_rows: 4
+    max_cell_chars: 18
+  sources:
+    type: items
+    required: true
+    min_items: 1
+    max_items: 3
+    fields:
+      name: { type: text, required: true, max_chars: 36 }
+      url: { type: text, required: true, max_chars: 64 }
+      date: { type: text, required: true, max_chars: 16 }

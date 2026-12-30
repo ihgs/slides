@@ -1,0 +1,26 @@
+version: 1
+page: compare-build
+concept: フローごとの行と、共通のツールの条件の行を見出しと説明で並べ、4 つの条件の中身まで文章で読ませる案。
+template: rows2-src
+slots:
+  rows:
+    - label: エージェントフロー
+      text: 【公式】デザイナーでフロー全体を、手動か自動でテストする
+    - label: ワークフロー
+      text: 【公式】**ノードを 1 つずつ**テストできる。フロー全体のテストもある
+    - label: ツールの条件
+      text: 【公式】2 つとも同じ。「エージェントが呼ぶ」トリガーと「Respond to the agent」、非同期の応答をオフ、公開済み、100 秒以内に応答
+    - label: クラウドフロー
+      text: 【未確認】変換せずにエージェントのツールにできるかは、公式ページに記載なし
+    - label: 公開
+      text: 【公式】エラーが残っているフローは、エージェントフローもワークフローも公開できない
+  sources:
+    - name: Edit and manage your agent flow in the designer
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-designer
+      date: 更新日 2026-10-17
+    - name: Edit and manage your workflow in the designer (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flow-designer
+      date: 更新日 2026-12-19
+    - name: Add a workflow as a tool to an agent (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flow-agent
+      date: 更新日 2026-12-11

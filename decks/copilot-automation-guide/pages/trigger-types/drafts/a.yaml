@@ -1,0 +1,23 @@
+version: 1
+page: trigger-types
+concept: 使える方式が決まっている 4 種類（生成型だけ 3、クラシックだけ 1）を、1 行ずつ説明する案。
+template: rows2-src
+slots:
+  rows:
+    - label: エージェントが選ぶ
+      text: 【公式】生成型だけ。生成型の既定。トピックの名前と、トリガーノードの説明が、ユーザーのメッセージと合ったときに発火
+    - label: ユーザーがフレーズを言う
+      text: 【公式】クラシックだけ。クラシックの既定。トリガーフレーズのどれかが、ユーザーのメッセージと近いときに発火
+    - label: プランの完了
+      text: 【公式】生成型だけ。計画した手順をすべて終えたときに発火。ユーザーの問い合わせでも、自律トリガーでも発火する
+    - label: AI の回答を送る直前
+      text: 【公式】生成型だけ。Response.FormattedText で回答を見られる。ContinueResponse を false にすると、回答の送信を止められる
+    - label: 全体の数え方
+      text: 【提案】公式ページに「11 種類」の記載はなく、表の行数を数えた。生成型だけ 3、クラシックだけ 1、残り 7 は次の 2 ページ
+  sources:
+    - name: Set topic triggers
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers
+      date: 更新日 2026-11-18
+    - name: Orchestrate agent behavior with generative AI
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions
+      date: 更新日 2026-11-10

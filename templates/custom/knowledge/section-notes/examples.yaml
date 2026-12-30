@@ -1,0 +1,26 @@
+version: 1
+template: section-notes
+examples:
+  - id: max
+    name: 最大
+    slots:
+      number: "02"
+      title: 使い分け：後から読み返すかどうかで、手段を選ぶ
+      lead: 規程が決めているのは社外とのやり取りと保存の期間だけで、社内の連絡にどちらを使うかは部署に任されている。この章では、その決め方を見る
+      notes:
+        - mark: 【規程】
+          text: 社内コミュニケーション規程（第 3 版）にもとづく
+        - mark: 【整理】
+          text: こちらで整理したもので、規程や公式の手順ではない
+        - mark: 【調査】
+          text: 2026 年 9 月の社内アンケートの結果
+        - mark: 【案】
+          text: 部署で決めるときのたたき台として示す案
+        - mark: 【注】
+          text: ツールの設定は、管理者向けガイドの記載による
+  - id: min
+    name: 最小
+    slots:
+      title: 使い分け
+      notes:
+        - text: 規程にもとづく

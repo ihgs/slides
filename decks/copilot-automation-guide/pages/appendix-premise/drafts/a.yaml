@@ -1,0 +1,21 @@
+version: 1
+page: appendix-premise
+concept: 位置づけ、対象、対象外、扱わない機能、流れを 5 行で示し、付録の範囲を誤解させない案。
+template: rows2-src
+slots:
+  lead: 付録は標準ハーネスの参照用。扱わない機能は、公式ページ未読か本編の範囲外のため
+  rows:
+    - label: 位置づけ
+      text: 本編は第 2 章までで完結する。付録は、標準ハーネスのエージェントにナレッジを足すときの参照用
+    - label: 【公式】対象
+      text: Copilot Studio の標準ハーネスのナレッジソース（公式ページが明記）。本編の「知識源」は、付録の「ナレッジ」と同じもの
+    - label: 対象外
+      text: Agent Builder と Customer Conversation ハーネス。Microsoft Copilot ハーネスは、標準との違いだけを 41 ページ目に示す
+    - label: 扱わない機能
+      text: Power Platform コネクターのナレッジ化、Dataverse の複数行テキストとファイル列の検索（どちらもプレビュー）、ファイルグループ、コードインタープリター
+    - label: 流れ
+      text: 全体像、種類ごとの違い、選び方、制限（上限）、設定と課金、最後に Microsoft Copilot ハーネスとの違い
+  sources:
+    - name: Knowledge sources summary
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio
+      date: 更新日 2026-12-04

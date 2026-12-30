@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, onTestFinished, test } from "vitest";
@@ -7,11 +7,10 @@ import { loadLibrary } from "../src/library.ts";
 import { ROOT } from "../src/paths.ts";
 import { checkTemplate } from "../src/template-check.ts";
 import { checkTheme, checkThemeFile } from "../src/theme-check.ts";
-import { validateDeck } from "../src/validate.ts";
-import { copyDeck, SAMPLE } from "./helpers.ts";
+import { copyDeck, MY_EXAMPLES, writeSet } from "./helpers.ts";
 
 const TIMEOUT = 60_000;
-const GALLERY = join(ROOT, "examples/decks/template-gallery");
+
 
 describe("ベーステンプレートは、最少でも上限でも枠に収まる", () => {
   test.each([...loadLibrary().templates.keys()])("%s", async (id) => {
@@ -19,14 +18,14 @@ describe("ベーステンプレートは、最少でも上限でも枠に収ま�
   }, TIMEOUT);
 });
 
-/** text-visual を custom に複製し、一部を書き換えたライブラリを作る */
-function customLibrary(file: string, from: string, to: string) {
+/** text-visual を custom に複製し、一部を書き換えたライブラリを作る。examples を渡すと examples.yaml も置く */
+function customLibrary(file: string, from: string, to: string, examples?: string) {
   const root = mkdtempSync(join(tmpdir(), "slide-lib-"));
   onTestFinished(() => {
     rmSync(root, { recursive: true, force: true });
     rmSync(join(ROOT, "build/templates/my-visual"), { recursive: true, force: true });
   });
-  const dir = join(root, "templates/custom/my-visual");
+  const dir = join(writeSet(root, "my-set"), "my-visual");
   cpSync(join(ROOT, "templates/base/text-visual"), dir, { recursive: true });
   cpSync(join(ROOT, "themes/base"), join(root, "themes/base"), { recursive: true });
   for (const name of readdirSync(dir)) {
@@ -35,6 +34,8 @@ function customLibrary(file: string, from: string, to: string) {
   const before = readFileSync(join(dir, file), "utf8");
   if (!before.includes(from)) throw new Error(`"${from}" がありません`);
   writeFileSync(join(dir, file), before.replace(from, () => to));
+  rmSync(join(dir, "examples.yaml"), { force: true });
+  if (examples !== undefined) writeFileSync(join(dir, "examples.yaml"), examples);
   return loadLibrary(root);
 }
 
@@ -57,23 +58,57 @@ describe("template-check が見つける問題", () => {
     expect(issues[0]?.message).toMatch(/600×300.*600×460/);
   }, TIMEOUT);
 
+  test("examples.yaml の例も、自動生成の例と一緒に描画して検査する", async () => {
+    const library = customLibrary("template.yaml", "name: テキスト＋図", "name: 自作", MY_EXAMPLES);
+    const { issues, output } = await checkTemplate("my-visual", library);
+    expect(issues).toEqual([]);
+    expect(readdirSync(output!.screenshots).sort()).toEqual([
+      "example-short.png",
+      "example-typical.png",
+      "max-visual_side-left.png",
+      "max-visual_side-right.png",
+      "min-visual_side-left.png",
+      "min-visual_side-right.png",
+    ]);
+    expect(readFileSync(output!.html, "utf8")).toContain("3 拠点が別々の表で在庫を管理している図");
+  }, TIMEOUT);
+
+  test("examples.yaml の誤りは、ファイルと項目を示すエラーにする", async () => {
+    const broken = MY_EXAMPLES.replace("title: 在庫照合の現状", `title: ${"あ".repeat(40)}`).replace("id: short", "id: typical").replace("template: my-visual", "template: other");
+    const library = customLibrary("template.yaml", "name: テキスト＋図", "name: 自作", broken);
+    const { issues } = await checkTemplate("my-visual", library);
+    expect(issues.map((i) => `${i.file.endsWith("examples.yaml") ? "examples.yaml" : i.file} ${i.path}`)).toEqual([
+      "examples.yaml template",
+      "examples.yaml examples[1].id",
+      "examples.yaml examples[0].slots.title",
+    ]);
+  }, TIMEOUT);
+
   test("存在しないテンプレート", async () => {
     expect((await checkTemplate("none")).issues[0]?.message).toMatch(/使えるもの: .*bullets/);
   });
+
+  test("ページ番号と©表記を同じ位置にした", () => {
+    const library = customLibrary("template.yaml", "slots:", "footer: { page_number: left }\nslots:");
+    expect(library.issues).toEqual([
+      expect.objectContaining({ path: "footer.page_number", message: expect.stringMatching(/copyright と同じ位置/) }),
+    ]);
+  });
+
+  test("本文がフッターに重なる", async () => {
+    const library = customLibrary("style.css", ".t-my-visual .body {", ".t-my-visual .header { position: absolute; left: 0; bottom: 0; }\n.t-my-visual .body {");
+    const { issues } = await checkTemplate("my-visual", library);
+    expect(issues.length).toBeGreaterThan(0);
+    expect(issues.every((i) => /フッター（©表記）に重なって/.test(i.message))).toBe(true);
+  }, TIMEOUT);
 });
 
-// カスタムテンプレートはユーザーが slide-template で増やすものなので、見本で網羅する対象はベースだけにする
-test("見本のデッキは検証を通り、サンプルと合わせて全ベーステンプレートを使っている", () => {
-  expect(validateDeck(GALLERY)).toEqual([]);
-  const used = [GALLERY, SAMPLE].flatMap((dir) =>
-    readdirSync(join(dir, "pages"), { recursive: true, encoding: "utf8" })
-      .filter((name) => /drafts\/\w\.yaml$/.test(name))
-      .map((name) => /^template: (.+)$/m.exec(readFileSync(join(dir, "pages", name), "utf8"))?.[1]),
-  );
+// 見本は examples.yaml に置き、gallery で一覧にする。カスタムは slide-template で増やすものなので、必須にするのはベースだけ
+test("全ベーステンプレートに examples.yaml がある", () => {
   const baseDir = join(ROOT, "templates", "base");
-  const base = [...loadLibrary().templates].filter(([, t]) => t.dir.startsWith(baseDir)).map(([id]) => id);
-  expect(base).toContain("agenda");
-  expect([...new Set(used)].filter((id) => base.includes(id ?? "")).sort()).toEqual(base.sort());
+  const base = [...loadLibrary().templates].filter(([, t]) => t.dir.startsWith(baseDir));
+  expect(base.map(([id]) => id)).toContain("agenda");
+  expect(base.filter(([, t]) => !existsSync(join(t.dir, "examples.yaml"))).map(([id]) => id)).toEqual([]);
 });
 
 describe("ドラフトの比較", () => {
@@ -105,6 +140,57 @@ describe("ドラフトの比較", () => {
     expect(readdirSync(join(deck.dir, "build/screenshots-drafts"))).toEqual([
       "cover-a.png", "current-issue-a.png", "current-issue-b.png", "solution-a.png",
     ]);
+  }, TIMEOUT);
+});
+
+describe("セットのテーマでの検査", () => {
+  /**
+   * ベースは cover と text-visual だけ。セット a はテーマ default、セット b はセット専用のテーマ mine（red の複製）を使い、
+   * それぞれ text-visual の複製（a-visual、b-visual）を持つ
+   */
+  function setsLibrary() {
+    const root = mkdtempSync(join(tmpdir(), "slide-lib-"));
+    onTestFinished(() => {
+      rmSync(root, { recursive: true, force: true });
+      for (const dir of ["build/templates/a-visual", "build/templates/b-visual", "build/themes/mine"]) rmSync(join(ROOT, dir), { recursive: true, force: true });
+    });
+    for (const id of ["cover", "text-visual"]) cpSync(join(ROOT, "templates/base", id), join(root, "templates/base", id), { recursive: true });
+    cpSync(join(ROOT, "themes/base"), join(root, "themes/base"), { recursive: true });
+    cpSync(join(ROOT, "themes/base/red"), join(root, "themes/custom/mine"), { recursive: true });
+    const sets = { a: writeSet(root, "a"), b: writeSet(root, "b", { theme: "mine", base: "[cover]" }) };
+    for (const [set, setDir] of Object.entries(sets)) {
+      const dir = join(setDir, `${set}-visual`);
+      cpSync(join(ROOT, "templates/base/text-visual"), dir, { recursive: true });
+      rmSync(join(dir, "examples.yaml"), { force: true });
+      for (const name of readdirSync(dir)) {
+        writeFileSync(join(dir, name), readFileSync(join(dir, name), "utf8").replaceAll("text-visual", `${set}-visual`));
+      }
+    }
+    return loadLibrary(root);
+  }
+  const RED = "#a31621";
+  const BLUE = "#1d4f91";
+
+  test("template-check は、セットのテンプレートをセットのテーマで描画する", async () => {
+    const library = setsLibrary();
+    const b = await checkTemplate("b-visual", library);
+    expect(b.issues).toEqual([]);
+    expect(readFileSync(b.output!.html, "utf8")).toContain(RED);
+    const a = await checkTemplate("a-visual", library);
+    expect(readFileSync(a.output!.html, "utf8")).toContain(BLUE);
+    expect(readFileSync(a.output!.html, "utf8")).not.toContain(RED);
+  }, TIMEOUT);
+
+  test("セット専用のテーマの theme-check は、そのセットで使うテンプレートだけを描画する", async () => {
+    const { issues, output } = await checkTheme("mine", setsLibrary());
+    expect(issues).toEqual([]);
+    expect(readdirSync(output!.html).sort()).toEqual(["b-visual", "cover"]);
+  }, TIMEOUT);
+
+  test("ベースのテーマの theme-check は、ベーステンプレートすべてと、そのテーマを使うセットのテンプレートを描画する", async () => {
+    const { issues, output } = await checkTheme("default", setsLibrary());
+    expect(issues).toEqual([]);
+    expect(readdirSync(output!.html).sort()).toEqual(["a-visual", "cover", "text-visual"]);
   }, TIMEOUT);
 });
 

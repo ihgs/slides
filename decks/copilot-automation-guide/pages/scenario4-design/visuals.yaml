@@ -1,0 +1,5 @@
+version: 1
+page: scenario4-design
+status: approved
+decision: 役割分担、トリガーとアクション、作る順番、向かない点は項目が多く文字中心になる。役割分担の図は前のページで見せているため、このページでは図を使わない。作る順番は steps、トリガーとアクションの種類は table か cards で見せられる
+visuals: []

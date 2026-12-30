@@ -1,0 +1,22 @@
+version: 1
+page: tools-types2
+concept: REST API、MCP、Computer use を、1 行ずつ説明する案。
+template: rows2-src
+slots:
+  rows:
+    - label: REST API
+      text: 【公式】プレビュー。選んだ API のエンドポイントとメソッドを呼ぶ。OpenAPI の仕様（JSON の v2。v3 は自動変換）、認証の詳細、使う場面の説明を渡す
+    - label: MCP
+      text: 【公式】MCP サーバーのツールとリソースを使う。接続はオンボーディングウィザード（推奨）か Power Apps のカスタムコネクター。認証はなし、API キー、OAuth 2.0
+    - label: Computer use
+      text: 【公式】Windows のコンピューターで、Web サイトとデスクトップアプリを、画面のボタン、メニュー、入力で操作する。API がなくても動き、自然言語で指示する
+  sources:
+    - name: Extend your agent with tools from a REST API (preview)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-rest-api
+      date: 更新日 2026-12-21
+    - name: Connect your agent to an existing MCP server
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent
+      date: 更新日 2026-11-20
+    - name: Automate web and desktop apps with computer use
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use
+      date: 更新日 2026-12-05

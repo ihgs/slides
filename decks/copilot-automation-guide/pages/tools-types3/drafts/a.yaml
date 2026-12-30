@@ -1,0 +1,19 @@
+version: 1
+page: tools-types3
+concept: ツールのような動きの 2 つと、プラグインとの違いを、1 行ずつ並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: Azure Bot Service のスキル
+      text: 【公式】既存の Azure Bot Service の bot の、関連するツールのまとまりを使う（コードで作る）。標準ハーネスの「スキル」はこれ
+    - label: クライアントツール
+      text: 【公式】クライアントアプリにイベントのアクティビティを送り、アプリが動作して応答を返す
+    - label: プラグインとの違い
+      text: 【公式】エージェントのツールは、作成者が Copilot Studio で管理。Microsoft Copilot のプラグインは、スキル、MCP サーバーなどをまとめ、管理者が管理センターで管理
+  sources:
+    - name: Add tools to custom agents
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent
+      date: 更新日 2026-12-22
+    - name: Configure Azure Bot Service skills
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-add-skills
+      date: 更新日 2026-11-17

@@ -1,0 +1,27 @@
+version: 1
+page: alt-pa-parts
+concept: 承認、Office Scripts、その非推奨、AI、逆向きの呼び出しを札つきの行で並べ、代えられるものと代えられないもの、未確認の点を同じ行で読ませる案。
+template: rows2-src
+slots:
+  lead: 承認は Approvals、処理は Office Scripts で代えられます。AI の判断は代えられません。
+  rows:
+    - label: 【公式】Approvals
+      text: "「Start and wait for an approval」で承認を求める。応答はメール、承認センター、\nPower Automate のアプリ、ゲストはポータル。【未確認】Teams で応答できるか"
+    - label: 【公式】Run script
+      text: "Office Scripts を Excel Online (Business) で実行する。法人向けの Microsoft 365 が要る。\n10 秒に 3 回、1 日 **1,600 回**まで"
+    - label: 【公式】種類と非推奨
+      text: "Approvals、Excel、Outlook、Copilot Studio のコネクターは、どれも標準。\nRun script の 2 つのアクションは非推奨と表示され、置き換え先は記載なし"
+    - label: 【公式】AI
+      text: "新しい顧客は AI Builder の容量を買えず、Copilot クレジットを買う。\n【提案】クレジットなしでは **AI の判断と値の取り出しは代えられない**"
+    - label: 【公式】逆向き
+      text: "Copilot Studio コネクターの「Execute Agent and wait」で、フローからエージェントを呼ぶ。\n【未確認】エージェント側の課金"
+  sources:
+    - name: Standard approvals (connector)
+      url: https://learn.microsoft.com/en-us/connectors/approvals/
+      date: 更新日 2026-11-12
+    - name: Run Office Scripts with Power Automate
+      url: https://learn.microsoft.com/en-us/office/dev/scripts/develop/power-automate-integration
+      date: 更新日 2024-02-09
+    - name: Excel Online (Business) (connector)
+      url: https://learn.microsoft.com/en-us/connectors/excelonlinebusiness/
+      date: 更新日 2026-12-18

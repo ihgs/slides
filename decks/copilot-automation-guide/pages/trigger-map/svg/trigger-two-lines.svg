@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 360">
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-muted)"/>
+    </marker>
+  </defs>
+
+  <!-- 列の見出し -->
+  <text x="141" y="24" text-anchor="middle" font-size="18" fill="var(--c-muted)">動かすもの</text>
+  <text x="535" y="24" text-anchor="middle" font-size="18" fill="var(--c-muted)">トリガー</text>
+  <text x="1036" y="24" text-anchor="middle" font-size="18" fill="var(--c-muted)">エージェント</text>
+
+  <!-- 線 -->
+  <path d="M274 91 L322 91" stroke="var(--c-muted)" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round" marker-end="url(#head)"/>
+  <path d="M274 203 L322 203" stroke="var(--c-muted)" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round" marker-end="url(#head)"/>
+  <path d="M748 91 L912 91" stroke="var(--c-muted)" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round" marker-end="url(#head)"/>
+  <path d="M748 203 L912 203" stroke="var(--c-muted)" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round" marker-end="url(#head)"/>
+  <path d="M535 248 L535 266" stroke="var(--c-muted)" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round"/>
+
+  <!-- 動かすもの -->
+  <rect x="16" y="51" width="250" height="80" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:message-square" x="30" y="71" width="40" height="40" color="var(--c-text)"/>
+  <text x="82" y="90" font-size="22" font-weight="700" fill="var(--c-text)">ユーザーの入力</text>
+  <text x="82" y="116" font-size="18" fill="var(--c-muted)">会話</text>
+
+  <rect x="16" y="166" width="250" height="74" rx="8" fill="var(--c-surface)" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="7 5"/>
+  <use href="icon:zap" x="30" y="183" width="40" height="40" color="var(--c-text)"/>
+  <text x="82" y="212" font-size="22" font-weight="700" fill="var(--c-text)">外部のイベント</text>
+
+  <!-- トリガー -->
+  <rect x="330" y="36" width="410" height="110" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="350" y="70" font-size="22" font-weight="700" fill="var(--c-text)">トピックのトリガー</text>
+  <text x="350" y="100" font-size="18" fill="var(--c-text)">生成型の既定、エージェントが選ぶ</text>
+  <text x="350" y="126" font-size="18" fill="var(--c-text)">クラシックの既定、ユーザーがフレーズを言う</text>
+
+  <rect x="330" y="166" width="410" height="74" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="350" y="212" font-size="22" font-weight="700" fill="var(--c-text)">イベントトリガー</text>
+  <rect x="624" y="152" width="108" height="28" rx="14" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="678" y="172" text-anchor="middle" font-size="18" fill="var(--c-text)">生成型だけ</text>
+
+  <!-- 矢印の言葉 -->
+  <text x="830" y="78" text-anchor="middle" font-size="18" fill="var(--c-text)">会話の中で動く</text>
+  <text x="830" y="190" text-anchor="middle" font-size="18" fill="var(--c-text)">自分で動く</text>
+
+  <!-- エージェント -->
+  <rect x="920" y="36" width="232" height="204" rx="20" fill="var(--c-primary)"/>
+  <use href="icon:bot" x="1008" y="62" width="56" height="56" color="var(--c-on-primary)"/>
+  <text x="1036" y="164" text-anchor="middle" font-size="22" font-weight="700" fill="var(--c-on-primary)">標準ハーネスの<tspan x="1036" dy="1.4em">エージェント</tspan></text>
+
+  <!-- こちらの整理 -->
+  <rect x="240" y="268" width="590" height="82" rx="8" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="260" y="292" font-size="20" font-weight="700" fill="var(--c-text)">こちらの整理</text>
+  <text x="420" y="292" font-size="17" fill="var(--c-muted)">公式の手順ではない</text>
+  <text x="260" y="318" font-size="19" fill="var(--c-text)">誰もいなくても動かしたいか</text>
+  <text x="260" y="341" font-size="19" fill="var(--c-text)">作成者の権限で動いてよいか（イベントトリガーだけ）</text>
+</svg>

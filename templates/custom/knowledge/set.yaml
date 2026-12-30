@@ -1,0 +1,6 @@
+version: 1
+id: knowledge
+name: ナレッジ共有
+use_when: 調べた内容を、出典と更新日つきで社内に共有する。各ページの足元に出典を載せ、最後に出典一覧を置く読み物の資料
+theme: default
+base: [cover, section, closing, bullets, visual-full]

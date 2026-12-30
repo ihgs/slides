@@ -1,0 +1,5 @@
+version: 1
+page: alt-limits
+status: approved
+decision: 付録のまとめで、できなくなることと置き換え先、作る前に試すことを並べる。新しい事実はなく、関係や流れもないため、行の一覧（rows-src か rows2-src、試すことを分けるなら bullets-src）で見せられる。図は使わない
+visuals: []

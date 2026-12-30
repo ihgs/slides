@@ -1,0 +1,11 @@
+version: 1
+page: appendix
+concept: 付録で置いた前提を【想定】の札つきで最初の行に置き、付録の 4 つの話題を 1 行ずつ並べる扉の案。
+template: section-notes
+slots:
+  notes:
+    - text: 前提（付録の想定）エージェントは標準ハーネス、フローはクラウドフロー
+    - text: 使えるもの、使えないもの
+    - text: 標準ハーネスで課金されない条件
+    - text: Power Automate で代わりになるもの
+    - text: シナリオ 3〜5 の代替と、代替でできなくなること

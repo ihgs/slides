@@ -1,0 +1,26 @@
+version: 1
+page: appendix-copilot-harness3
+concept: Azure SQL の権限を先頭に置き、Azure SQL の前提、Dataverse、管理者の設定、管理を、見出しと 2 行の説明で並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: Azure SQL の権限
+      text: 【公式】利用者は、作った人が設定した接続とデータベースの権限で読めるデータをもとに、答えを受け取る。接続の ID が、選んだ表とビューを読める必要がある
+    - label: Azure SQL の前提
+      text: 【公式】Power Platform から届くネットワークと、Entra ID か SQL Server の認証が要る。表とビューを選ぶ。各表に主キーを置くことを勧めている
+    - label: Dataverse
+      text: 【公式】1 つのソースに 15 表まで（標準と同じ）。環境の Dataverse 検索をオンにし、エージェントの認証を「Authenticate with Microsoft」にする
+    - label: 管理者の設定
+      text: 【公式】Dataverse の検索と索引の設定によっては、Dataverse とアップロードしたファイルのソースを新しく足せない。作った人には変えられない
+    - label: 管理
+      text: 【公式】ソースは「Build」タブにチップで並び、索引の状態が出る。チップの × は確認なしですぐ外れる。外しても元の内容は消えない
+  sources:
+    - name: Add Azure SQL tables and views as a knowledge source (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-azure-sql-tables
+      date: 更新日 2026-11-12
+    - name: Add Dataverse tables … knowledge source (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-dataverse-tables
+      date: 更新日 2026-12-25
+    - name: Manage knowledge sources in an agent (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-edit-source
+      date: 更新日 2026-12-02

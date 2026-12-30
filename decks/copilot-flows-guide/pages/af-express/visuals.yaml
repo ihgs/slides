@@ -1,0 +1,5 @@
+version: 1
+page: af-express
+status: approved
+decision: 前提、課金、使えないアクション、実行時の上限という事実の並びで、上限の数値は表（table-src）か行（rows-src）で正確に示せる。「100 秒」と「2 分」の関係も未確認のため、図で関係を描かない。図は使わない
+visuals: []

@@ -1,0 +1,15 @@
+version: 1
+page: alt-scenario4
+concept: 本編と同じ構図の図で、各処理の置き換え先と、AI の判断が人の承認に替わることを見せ、図に入れない本編の設計が使えない理由、AI のクレジット、Run script の向き不向きを注意書きに添える案。
+template: visual-caption-src
+slots:
+  visual:
+    ref: invoice-no-credit
+  caption: "【提案】エージェントからは呼ばず、受信をきっかけに動かす。Run script は件数が多い業務や長く使う仕組みに\n向かない。【公式】AI のプロンプトやモデルは、AI Builder か Copilot のクレジットを使う"
+  sources:
+    - name: Run Office Scripts with Power Automate
+      url: https://learn.microsoft.com/en-us/office/dev/scripts/develop/power-automate-integration
+      date: 更新日 2024-02-09
+    - name: Licensing and Copilot Credits (AI Builder)
+      url: https://learn.microsoft.com/en-us/ai-builder/message-management
+      date: 更新日 2026-06-15

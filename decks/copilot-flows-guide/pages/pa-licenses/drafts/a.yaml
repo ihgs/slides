@@ -1,0 +1,26 @@
+version: 1
+page: pa-licenses
+concept: フローの種類、ライセンスごとの上限、Process の条件、共通の上限を印つきの行で並べ、上限の数値を省かずに示す案。
+template: rows2-src
+slots:
+  rows:
+    - label: 【公式】フローの種類
+      text: クラウドフローは、自動、インスタント、スケジュールの 3 種類
+    - label: 【公式】Free と Premium
+      text: Premium は **1 ユーザー 24 時間に 4 万リクエスト**。Free は標準コネクターだけで、共有できない
+    - label: 【公式】Process
+      text: フローに割り当てる容量ライセンス。**1 ライセンスで 24 時間に 25 万**。持ち主や起動した人のライセンスに関係なく、プレミアムとカスタムのコネクターを使える
+    - label: 【公式】Process の条件
+      text: フローがソリューションに入っている必要がある。1 つのフローに 10 ライセンスまで重ねられ、フローグループで 25 フローまで 1 ライセンスを共有できる
+    - label: 【公式】共通の上限
+      text: 5 分間に 10 万リクエストの上限は、ライセンスによらない
+  sources:
+    - name: Types of Power Automate licenses
+      url: https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types
+      date: 更新日 2026-09-22
+    - name: Requests limits and allocations
+      url: https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations
+      date: 更新日 2026-11-11
+    - name: Overview of cloud flows
+      url: https://learn.microsoft.com/en-us/power-automate/overview-cloud
+      date: 更新日 2026-12-02

@@ -1,0 +1,5 @@
+version: 1
+page: wf-parts
+status: approved
+decision: アクションの 5 分類と、有効と無効の意味を示す内容で、表（table-src）で af-parts と同じ形に並べると、コードの分類が加わったことが比べやすい。未確認の 2 点も表の行で示せるため、図は使わない
+visuals: []

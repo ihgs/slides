@@ -1,0 +1,5 @@
+version: 1
+page: appendix-copilot-harness4
+status: approved
+decision: ソースと添付の違い、添付できるもの、添付の上限、Work IQ、Work IQ の管理の 5 点を、見出しと 2 行の説明で並べる。図は足さない
+visuals: []

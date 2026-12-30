@@ -30,7 +30,10 @@ export interface Outline {
   goal: string;
   duration_min?: number;
   tone?: string;
-  theme: string;
+  /** template_set を指定しないときに書く。デッキのテーマは library.ts の deckTheme で決める */
+  theme?: string;
+  template_set?: string;
+  copyright?: string;
   status: Approval;
   open_questions?: string[];
   pages: OutlinePage[];
@@ -81,4 +84,26 @@ export interface Template {
   roles: PageRole[];
   options?: Record<string, { values: string[]; default: string }>;
   slots: Record<string, SlotDef>;
+  footer?: Partial<Footer>;
+}
+
+export type FooterPosition = "left" | "center" | "right" | "none";
+export interface Footer {
+  page_number: FooterPosition;
+  copyright: FooterPosition;
+}
+
+export interface TemplateSet {
+  version: 1;
+  id: string;
+  name: string;
+  use_when: string;
+  theme: string;
+  base: "all" | string[];
+}
+
+export interface TemplateExamples {
+  version: 1;
+  template: string;
+  examples: { id: string; name: string; options?: Record<string, string>; slots: Record<string, unknown> }[];
 }

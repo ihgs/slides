@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 348">
+  <defs>
+    <marker id="ah-muted" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-muted)"/>
+    </marker>
+  </defs>
+
+  <!-- こちらの設計案 -->
+  <rect x="12" y="12" width="158" height="32" rx="16" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="91" y="34.3" text-anchor="middle" font-size="18" fill="var(--c-muted)">こちらの設計案</text>
+
+  <!-- 全社からの問い合わせ -->
+  <rect x="12" y="100" width="128" height="120" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:users" x="58" y="112" width="36" height="36" color="var(--c-muted)"/>
+  <text x="76" y="178" text-anchor="middle" font-size="20" fill="var(--c-text)">全社からの<tspan x="76" dy="1.3em">問い合わせ</tspan></text>
+  <path d="M148 160 L178 160" stroke="var(--c-muted)" stroke-width="2.5" fill="none" marker-end="url(#ah-muted)"/>
+
+  <!-- 100 秒以内の枠（主役） -->
+  <rect x="168" y="68" width="620" height="232" rx="16" fill="none" stroke="var(--c-primary)" stroke-width="3"/>
+  <rect x="184" y="50" width="196" height="36" rx="8" fill="var(--c-primary)"/>
+  <use href="icon:timer" x="196" y="55" width="26" height="26" color="var(--c-on-primary)"/>
+  <text x="230" y="75.7" font-size="22" font-weight="700" fill="var(--c-on-primary)">100 秒以内</text>
+
+  <!-- 標準ハーネス（エージェントの形） -->
+  <rect x="186" y="100" width="194" height="120" rx="14" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="2.5"/>
+  <use href="icon:bot" x="263" y="112" width="40" height="40" color="var(--c-primary)"/>
+  <text x="283" y="184" text-anchor="middle" font-size="22" font-weight="700" fill="var(--c-text)">標準ハーネス</text>
+  <text x="283" y="210" text-anchor="middle" font-size="18" fill="var(--c-muted)">聞き取りと振り分け</text>
+
+  <!-- エージェントフロー（ワークフローの形） -->
+  <rect x="548" y="100" width="224" height="120" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="2.5"/>
+  <use href="icon:workflow" x="640" y="112" width="40" height="40" color="var(--c-accent)"/>
+  <text x="660" y="184" text-anchor="middle" font-size="22" font-weight="700" fill="var(--c-text)">エージェントフロー</text>
+  <text x="660" y="210" text-anchor="middle" font-size="18" fill="var(--c-muted)">申請の作成</text>
+
+  <!-- 呼び出しと返却 -->
+  <text x="464" y="126" text-anchor="middle" font-size="18" fill="var(--c-text)">ツールとして呼ぶ</text>
+  <path d="M388 136 L540 136" stroke="var(--c-muted)" stroke-width="2.5" fill="none" marker-end="url(#ah-muted)"/>
+  <text x="464" y="159" text-anchor="middle" font-size="17" fill="var(--c-muted)">トピック単位</text>
+  <path d="M540 182 L388 182" stroke="var(--c-muted)" stroke-width="2.5" fill="none" marker-end="url(#ah-muted)"/>
+  <text x="464" y="206" text-anchor="middle" font-size="18" fill="var(--c-text)">受付番号を返す</text>
+
+  <!-- 課金なしの札 -->
+  <rect x="396" y="236" width="376" height="36" rx="18" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="584" y="260.3" text-anchor="middle" font-size="18" fill="var(--c-text)">認証済みの M365 Copilot 利用者は課金なし</text>
+
+  <!-- 枠の外へ -->
+  <path d="M780 160 L962 160" stroke="var(--c-muted)" stroke-width="2.5" fill="none" marker-end="url(#ah-muted)"/>
+  <rect x="798" y="94" width="164" height="54" rx="12" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <use href="icon:zap" x="810" y="109" width="24" height="24" color="var(--c-muted)"/>
+  <text x="842" y="114" font-size="18" fill="var(--c-text)">申請の作成を<tspan x="842" dy="1.4em">きっかけに</tspan></text>
+
+  <!-- 承認依頼のフロー（控えめ、塗りなし） -->
+  <rect x="970" y="112" width="186" height="96" fill="none" stroke="var(--c-border)" stroke-width="2.5"/>
+  <use href="icon:workflow" x="1047" y="124" width="32" height="32" color="var(--c-muted)"/>
+  <text x="1063" y="188" text-anchor="middle" font-size="20" fill="var(--c-text)">承認依頼のフロー</text>
+
+  <!-- 課金の 2 案（同じ重み） -->
+  <rect x="840" y="216" width="316" height="56" rx="12" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="998" y="238" text-anchor="middle" font-size="18" fill="var(--c-text)">エージェントフローなら<tspan x="998" dy="1.4em">100 アクションで 13 クレジット</tspan></text>
+  <rect x="840" y="280" width="316" height="56" rx="12" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="998" y="302" text-anchor="middle" font-size="18" fill="var(--c-text)">クラウドフローなら<tspan x="998" dy="1.4em">Power Automate のライセンス</tspan></text>
+</svg>

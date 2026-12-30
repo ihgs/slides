@@ -1,0 +1,20 @@
+version: 1
+page: pa-convert
+concept: 前提、7 つの手順、戻せないことと変換の対象、未確認のツール化を行で並べる案。元に戻せないことを強調する。
+template: rows2-src
+slots:
+  rows:
+    - label: 【公式】前提
+      text: フローがソリューションに入っていて、環境に Copilot Studio の容量（前払いか従量課金）がある
+    - label: 【公式】手順 ①〜④
+      text: ①Power Automate でフローの詳細を開く ②ソリューションに入っているか確かめる ③容量を使う環境にあるか確かめる ④「Edit」を選ぶ
+    - label: 【公式】手順 ⑤〜⑦
+      text: ⑤プランを「Copilot Studio」に変える ⑥保存する ⑦確認に応じる
+    - label: 【公式】戻せない
+      text: 課金が **Copilot クレジット**に変わるため、**一方向で元に戻せない**。変換後も Power Automate から開ける。変換先はエージェントフローだけ
+    - label: 【未確認】ツール化
+      text: 変換後にトリガーを「When an agent calls the flow」に変えてツールにできるかは記載なし（使い分けガイド 31 ページ）
+  sources:
+    - name: Agent flows overview
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview
+      date: 更新日 2026-11-12

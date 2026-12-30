@@ -1,0 +1,5 @@
+version: 1
+page: tools-copilot-harness3
+status: approved
+decision: 作れるもの、パッケージ、受け取り方、上限と保存、Bash コンテナーの 5 点を、見出しと 2 行の説明で並べる。図は足さない
+visuals: []

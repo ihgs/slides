@@ -1,0 +1,16 @@
+version: 1
+page: premise
+concept: 調べ方、札の読み方、使い分けガイドとの関係、扱う範囲と扱わない範囲、付録を 5 点に絞り、先に誤解の芽を摘む案。
+template: bullets
+slots:
+  points:
+    - text: 調査日は **2026-12-28**。出典は Microsoft Learn の公式ページ
+      detail: 各ページの下に出典の名前、URL、更新日。更新日はメタデータ（updated_at）の日付
+    - text: 書かれていないことは断定せず、「公式ページに記載なし」と示す
+      detail: 【公式】確認した事実、【提案】こちらの整理、【未確認】記載なし、【想定】作った業務の設定
+    - text: 機能の概要と選び方は、使い分けガイドの「ワークフローの 2 種類」〜「選び方の道筋」
+      detail: 8〜15 ページ。この資料は、その先の**作り方と運用**を扱う。第 5 章はガイド第 2 章の想定例を引き継ぐ
+    - text: 扱うのはエージェントフロー、ワークフロー（新しい形式）、Power Automate のクラウドフロー
+      detail: 扱わないのは Microsoft 365 Copilot の Workflows、RPA、Customer Conversation ハーネス
+    - text: 付録（33〜40 ページ）で、クレジットを使えないときの代替を示す
+      detail: 付録の調査日は **2026-12-29**。エージェントは標準ハーネス、フローは Power Automate で組む前提

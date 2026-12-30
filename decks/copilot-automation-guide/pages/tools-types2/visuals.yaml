@@ -1,0 +1,5 @@
+version: 1
+page: tools-types2
+status: approved
+decision: REST API、MCP、Computer use と、ツールのような動き 2 つを、種類ごとに公式の説明で示すページで、要素間のつながりはない。つながりと使い方の違いは、前のページの全体像の図が担うので、ここに図を足すと重複する。5 つを種類と説明の table で見せるのが向く。図は使わない
+visuals: []

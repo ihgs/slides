@@ -1,0 +1,22 @@
+version: 1
+page: compare-build
+concept: 3 つのフローを列に、テストとツールの条件と公開を行にした表で、条件が同じでテストだけが違うことを見比べさせる案。
+template: table-src
+slots:
+  table:
+    columns: [観点, エージェントフロー, ワークフロー, Power Automate（クラウドフロー）]
+    rows:
+      - [テスト, 【公式】全体を手動か自動で, 【公式】**ノード単位**と全体, この資料では扱わない]
+      - [呼ぶトリガーと応答, 【公式】要る, 【公式】要る, 【未確認】そのままツール化は記載なし]
+      - ["非同期オフ・公開済み\n100 秒以内",【公式】要る, 【公式】要る, 【未確認】同上]
+      - [エラーが残ると, 【公式】公開できない, 【公式】公開できない, この資料では扱わない]
+  sources:
+    - name: Edit and manage your agent flow in the designer
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-designer
+      date: 更新日 2026-10-17
+    - name: Edit and manage your workflow in the designer (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flow-designer
+      date: 更新日 2026-12-19
+    - name: Add a workflow as a tool to an agent (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flow-agent
+      date: 更新日 2026-12-11

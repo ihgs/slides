@@ -1,0 +1,36 @@
+version: 1
+page: sources-appendix5
+concept: 付録 C のツールの残り 3 件と、付録 B、C の Microsoft Copilot ハーネスのトリガー、フック、ツールの追加の 3 件を並べる案。
+template: sources-list
+slots:
+  entries:
+    - name: Use shared tools from the Tools page
+      kind: Learn
+      date: 更新日 2026-10-22
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/library-add-actions
+      used_in: p.70
+    - name: Configure Azure Bot Service skills
+      kind: Learn
+      date: 更新日 2026-11-17
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/configuration-add-skills
+      used_in: p.62・65・69
+    - name: Billing rates and management
+      kind: Learn
+      date: 更新日 2026-12-04
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+      used_in: p.10・16・71・72
+    - name: Add triggers to an agent (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-22
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger
+      used_in: p.55・56
+    - name: Hooks (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-21
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/hooks-overview
+      used_in: p.57
+    - name: Add a tool to an agent (Microsoft Copilot)
+      kind: Learn
+      date: 更新日 2026-12-22
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/add-tools-custom-agent
+      used_in: p.76

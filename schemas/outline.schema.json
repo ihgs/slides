@@ -4,7 +4,7 @@
   "description": "デッキ全体と各ページで何を伝えるか",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "id", "title", "summary", "audience", "goal", "theme", "status", "pages"],
+  "required": ["version", "id", "title", "summary", "audience", "goal", "status", "pages"],
   "properties": {
     "version": { "$ref": "common.schema.json#/$defs/version" },
     "id": { "$ref": "common.schema.json#/$defs/id" },
@@ -14,7 +14,9 @@
     "goal": { "$ref": "common.schema.json#/$defs/text" },
     "duration_min": { "description": "発表時間（分）", "type": "number", "exclusiveMinimum": 0 },
     "tone": { "$ref": "common.schema.json#/$defs/text" },
-    "theme": { "$ref": "common.schema.json#/$defs/id" },
+    "theme": { "description": "テーマの ID。template_set を指定しないときに書く（両方の有無は validate で検査する）", "$ref": "common.schema.json#/$defs/id" },
+    "template_set": { "description": "テンプレートセットの ID。指定するとテーマはセットのものになる", "$ref": "common.schema.json#/$defs/id" },
+    "copyright": { "description": "全ページの下端に出す©表記（40 字まで。文字数は validate で検査する）", "$ref": "common.schema.json#/$defs/text" },
     "status": { "$ref": "common.schema.json#/$defs/approval" },
     "open_questions": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/text" } },
     "pages": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/page" } }

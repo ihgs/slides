@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 348">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-primary)"/>
+    </marker>
+  </defs>
+
+  <!-- row headings -->
+  <text x="12" y="76" font-size="18" fill="var(--c-muted)">基盤</text>
+  <text x="12" y="192" font-size="18" fill="var(--c-muted)">フロー</text>
+  <text x="12" y="304" font-size="18" fill="var(--c-muted)">課金の通貨</text>
+
+  <!-- Copilot Studio frame -->
+  <rect x="108" y="18" width="656" height="322" rx="14" fill="none" stroke="var(--c-primary)" stroke-width="2"/>
+  <rect x="118" y="4" width="182" height="28" fill="var(--c-bg)"/>
+  <text x="128" y="26" font-size="22" font-weight="700" fill="var(--c-primary)">Copilot Studio</text>
+
+  <!-- row 1: base -->
+  <rect x="124" y="34" width="304" height="72" rx="12" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="3"/>
+  <use href="icon:bot" x="260" y="40" width="32" height="32" color="var(--c-primary)"/>
+  <text x="276" y="94" text-anchor="middle" font-size="20" fill="var(--c-text)">標準ハーネス</text>
+  <rect x="444" y="34" width="304" height="72" rx="12" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="3"/>
+  <use href="icon:bot" x="580" y="40" width="32" height="32" color="var(--c-primary)"/>
+  <text x="596" y="94" text-anchor="middle" font-size="20" fill="var(--c-text)">Microsoft Copilot ハーネス</text>
+  <rect x="780" y="34" width="378" height="72" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="969" y="77" text-anchor="middle" font-size="20" fill="var(--c-text)">Power Automate</text>
+
+  <!-- base to flow -->
+  <path d="M276 114 L276 142" stroke="var(--c-muted)" stroke-width="3"/>
+  <path d="M596 114 L596 142" stroke="var(--c-muted)" stroke-width="3"/>
+  <path d="M969 114 L969 142" stroke="var(--c-muted)" stroke-width="3"/>
+
+  <!-- row 2: flows -->
+  <rect x="124" y="150" width="304" height="72" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="3"/>
+  <use href="icon:workflow" x="260" y="156" width="32" height="32" color="var(--c-accent)"/>
+  <text x="276" y="210" text-anchor="middle" font-size="20" fill="var(--c-text)">エージェントフロー</text>
+  <rect x="444" y="150" width="304" height="72" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="3"/>
+  <use href="icon:workflow" x="580" y="156" width="32" height="32" color="var(--c-accent)"/>
+  <text x="596" y="210" text-anchor="middle" font-size="20" fill="var(--c-text)">ワークフロー</text>
+  <rect x="780" y="150" width="378" height="72" fill="none" stroke="var(--c-muted)" stroke-width="3"/>
+  <use href="icon:workflow" x="953" y="156" width="32" height="32" color="var(--c-muted)"/>
+  <text x="969" y="210" text-anchor="middle" font-size="20" fill="var(--c-text)">クラウドフロー</text>
+
+  <!-- flow to currency -->
+  <path d="M276 230 L276 256" stroke="var(--c-primary)" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M596 230 L596 256" stroke="var(--c-primary)" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M969 230 L969 256" stroke="var(--c-primary)" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- row 3: currency bands -->
+  <rect x="124" y="264" width="624" height="68" rx="8" fill="var(--c-primary)"/>
+  <use href="icon:coins" x="318" y="278" width="40" height="40" color="var(--c-on-primary)"/>
+  <text x="370" y="292" font-size="20" font-weight="700" fill="var(--c-on-primary)">Copilot クレジット</text>
+  <text x="370" y="318" font-size="17" fill="var(--c-on-primary)">アクションごとに消費</text>
+  <rect x="780" y="264" width="378" height="68" rx="8" fill="var(--c-primary)"/>
+  <use href="icon:key" x="800" y="278" width="40" height="40" color="var(--c-on-primary)"/>
+  <text x="852" y="292" font-size="20" font-weight="700" fill="var(--c-on-primary)">Power Automate のライセンス</text>
+  <text x="852" y="318" font-size="17" fill="var(--c-on-primary)">クレジットを使わない</text>
+</svg>

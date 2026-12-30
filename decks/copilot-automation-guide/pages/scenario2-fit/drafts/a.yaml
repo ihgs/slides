@@ -1,0 +1,12 @@
+version: 1
+page: scenario2-fit
+concept: メールから Teams までの流れと、先行提供の条件、未確認の点を 1 枚の図で見せる案。
+template: visual-full-src
+slots:
+  lead: 【想定】自分だけの毎朝の未読メール整理を、チャットの説明で M365 Copilot の Workflows に任せられる。
+  visual:
+    ref: morning-mail-flow
+  sources:
+    - name: Get started with Workflows in Microsoft Copilot
+      url: https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-workflows-in-microsoft-365-copilot
+      date: 更新表示 2026 年 4 月

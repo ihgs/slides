@@ -1,0 +1,20 @@
+version: 1
+page: af-express
+concept: プレビューであることと 2 分の制限を最初の行に置き、前提、課金と使えないアクション、実行時の上限を数値を省かずに行で並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 【公式】既定の 2 分
+      text: 高速モードでなくても、エージェントやアプリから呼ぶフローは **2 分**を超えると失敗する。高速モードは、この 2 分以内に収まりやすくする機能
+    - label: 【未確認】100 秒
+      text: ツールの条件の「100 秒以内に応答」と、この 2 分の関係は記載なし
+    - label: 【公式】プレビュー
+      text: "**プレビュー**で、本番向けではない。追加料金はなく、課金は通常どおりアクションの数"
+    - label: 【公式】前提と制限
+      text: 「エージェント（またはアプリ）が呼ぶ」トリガーと応答のアクション、Copilot Studio のプラン、移行済みの環境が要る。Delay と Webhook は使えない
+    - label: 【公式】実行の上限
+      text: 1 回の実行で **100 アクション**まで（ループは繰り返しごと）。Apply to each は 100 件、Do until は 100 回。変数 1,024 文字、応答 64 KB
+  sources:
+    - name: Speed up agent flow execution with express mode (preview)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-flow-express-mode
+      date: 更新日 2026-11-30

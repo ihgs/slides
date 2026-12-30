@@ -1,0 +1,5 @@
+version: 1
+page: sources-appendix4
+status: approved
+decision: 出典の一覧（名前、種類、更新日、URL）で、table がそのまま見せられる。図は使わない
+visuals: []

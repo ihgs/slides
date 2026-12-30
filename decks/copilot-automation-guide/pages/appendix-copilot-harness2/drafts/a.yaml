@@ -1,0 +1,26 @@
+version: 1
+page: appendix-copilot-harness2
+concept: 公開 Web サイト、Web 検索、SharePoint と OneDrive の絞り込み、SharePoint のリスト、未確認を、見出しと 2 行の説明で並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 公開 Web サイト
+      text: 【公式】URL は 2 階層まで。クエリ文字列やファイルの拡張子は付けられない。Bing で見つかるサイトだけ。名前（100 文字まで）と説明（2,500 文字まで）が必須
+    - label: Web 検索
+      text: 【公式】「Search all websites」は新しいエージェントで最初からオン。オンの間は、特定のサイトと Bing Custom Search を足せない。管理者がオフにできる
+    - label: 絞り込み
+      text: 【公式】SharePoint と OneDrive は、作成者、更新日、ファイルの種類、大きさなどで、含めるか除くかを 10 条件まで決められる。内容の変更は自動で反映される
+    - label: SharePoint のリスト
+      text: 【公式】（プレビュー）1 つのエージェントに 10 リストまで。全部で 12 万行までが最もよく動き、超えると質と速さが落ちることがある。集計の質問にも答える
+    - label: 公式に記載なし
+      text: 【未確認】SharePoint の 2 つの方式（取り込むか、直接検索するか）を選べるか、ファイルの大きさや件数の上限が標準と同じか、検索の更新の間隔
+  sources:
+    - name: Add a public website as a knowledge source (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-public-website
+      date: 更新日 2026-12-02
+    - name: Manage knowledge sources in an agent (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-edit-source
+      date: 更新日 2026-12-02
+    - name: Add SharePoint lists (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-sharepoint-lists
+      date: 更新日 2026-11-12

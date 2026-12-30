@@ -1,0 +1,5 @@
+version: 1
+page: scenario4-billing
+status: approved
+decision: 課金の事実と、見張り方と測り方の提案の並び。見出しと説明の行で足りるため、図は使わない。課金が始まる時点の違いは、ワークフローの課金のページの図で示している
+visuals: []

@@ -1,0 +1,31 @@
+version: 1
+page: sources-more
+concept: 出典の 11〜15 件目を、同じ形で縦に並べる案。見直し方は出典一覧（5）に回す。
+template: sources-list
+slots:
+  entries:
+    - name: Overview of cloud flows
+      kind: Learn
+      date: 更新日 2026-12-02
+      url: https://learn.microsoft.com/en-us/power-automate/overview-cloud
+      used_in: p.9・12・29
+    - name: Types of Power Automate licenses
+      kind: Learn
+      date: 更新日 2026-09-22
+      url: https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types
+      used_in: p.9・13・29
+    - name: Workflows agent privacy and data subject request (DSR) FAQ
+      kind: Learn
+      date: 更新日 2026-11-03
+      url: https://learn.microsoft.com/en-us/copilot/manage/flow-builder-privacy-data-subject-request-faq
+      used_in: p.14
+    - name: Get started with Workflows in Microsoft Copilot
+      kind: サポート記事
+      date: 更新表示 2026 年 4 月
+      url: https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-workflows-in-microsoft-365-copilot
+      used_in: p.8・11・13・15〜16・21〜22
+    - name: Microsoft 365 Copilot now enables you to build apps and workflows
+      kind: ブログ
+      date: 公開日 2025-10-28
+      url: https://www.microsoft.com/en-us/microsoft-365/blog/2025/10/28/microsoft-365-copilot-now-enables-you-to-build-apps-and-workflows/
+      used_in: p.12

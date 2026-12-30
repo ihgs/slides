@@ -74,12 +74,24 @@ code {
 .visual-placeholder b { flex: none; font-size: var(--fs-lead); color: var(--c-text); }
 .visual-placeholder p { min-height: 0; overflow: hidden; white-space: pre-line; }
 
-.page-number {
+/* ページ番号と©表記。位置は template.yaml の footer で決まり、ビルドが at-* を付ける */
+.slide {
+  /* 下端の余白を本文に使うテンプレートが、フッターと重ならずに詰められる限度 */
+  --footer-space: calc(var(--sp-3) + var(--fs-caption) * 1.5 + var(--sp-2));
+}
+.slide-footer {
   position: absolute;
   right: var(--slide-pad);
   bottom: var(--sp-3);
+  left: var(--slide-pad);
+  height: calc(var(--fs-caption) * 1.5);
   font-size: var(--fs-caption);
+  line-height: 1.5;
   color: var(--c-muted);
 }
+.slide-footer > span { position: absolute; top: 0; white-space: nowrap; }
+.slide-footer > .at-left { left: 0; }
+.slide-footer > .at-right { right: 0; }
+.slide-footer > .at-center { left: 50%; transform: translateX(-50%); }
 
 .slide-pending { align-content: center; grid-template-rows: auto auto; background: var(--c-surface); }

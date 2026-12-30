@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 360">
+  <defs>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-muted)"/>
+    </marker>
+    <marker id="m-strong" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-primary)"/>
+    </marker>
+  </defs>
+
+  <!-- 「こちらの整理」の札 -->
+  <rect x="10" y="8" width="120" height="28" rx="14" fill="var(--c-bg)" stroke="var(--c-muted)" stroke-width="2"/>
+  <text x="70" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="var(--c-text)">こちらの整理</text>
+  <text x="70" y="58" text-anchor="middle" font-size="17" fill="var(--c-muted)">公式の手順<tspan x="70" dy="21">ではない</tspan></text>
+
+  <!-- 線 -->
+  <g stroke="var(--c-muted)" stroke-width="2" fill="none">
+    <!-- 質問 1 から 5 組へ -->
+    <path d="M122 171 L134 171"/>
+    <path d="M134 35 L134 302"/>
+    <path d="M134 35 L148 35" marker-end="url(#m)"/>
+    <path d="M134 99 L148 99" marker-end="url(#m)"/>
+    <path d="M134 163 L148 163" marker-end="url(#m)"/>
+    <path d="M134 219 L148 219" marker-end="url(#m)"/>
+    <path d="M134 302 L148 302" marker-end="url(#m)"/>
+    <!-- 組の中: 置き場所 → 候補 -->
+    <path d="M294 35 L314 35" marker-end="url(#m)"/>
+    <path d="M294 99 L314 99" marker-end="url(#m)"/>
+    <path d="M294 163 L314 163" marker-end="url(#m)"/>
+    <path d="M294 219 L314 219" marker-end="url(#m)"/>
+    <path d="M294 302 L314 302" marker-end="url(#m)"/>
+    <!-- 上の 4 組: 質問 2 は通らず質問 3 の左の辺へ（最後に確認の枠と質問 2 の間を通す） -->
+    <path d="M480 35 L492 35 M480 99 L492 99 M480 163 L492 163 M480 219 L492 219 M492 35 L492 219"/>
+    <path d="M492 156 L806 156"/>
+    <!-- 質問 2 の 2 つの結果 → 質問 3 の左の辺 -->
+    <path d="M798 214 L806 214 M798 311 L806 311 M806 311 L806 36"/>
+    <path d="M806 36 L820 36" marker-end="url(#m)"/>
+    <!-- 質問 2 → 結果 -->
+    <path d="M612 302 L618 302 M618 214 L618 311"/>
+    <path d="M618 214 L632 214" marker-end="url(#m)"/>
+    <path d="M618 311 L632 311" marker-end="url(#m)"/>
+    <!-- 質問 3 → 答え → 結果 -->
+    <path d="M909 64 L909 74"/>
+    <path d="M909 116 L909 130" marker-end="url(#m)"/>
+    <path d="M1077 64 L1077 74"/>
+    <path d="M1077 116 L1077 130" marker-end="url(#m)"/>
+  </g>
+
+  <!-- 質問 1 -->
+  <rect x="10" y="98" width="112" height="146" rx="12" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <circle cx="66" cy="124" r="16" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="66" y="130" text-anchor="middle" font-size="18" font-weight="700" fill="var(--c-primary)">1</text>
+  <text x="66" y="170" text-anchor="middle" font-size="20" font-weight="700" fill="var(--c-text)">データは<tspan x="66" dy="24">どこに</tspan><tspan x="66" dy="24">あるか</tspan></text>
+
+  <!-- 置き場所の札 -->
+  <g fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2">
+    <rect x="150" y="10" width="142" height="50" rx="10"/>
+    <rect x="150" y="66" width="142" height="66" rx="10"/>
+    <rect x="150" y="138" width="142" height="50" rx="10"/>
+    <rect x="150" y="194" width="142" height="50" rx="10"/>
+  </g>
+  <g font-size="17" fill="var(--c-text)" text-anchor="middle">
+    <text x="221" y="41">公開 Web</text>
+    <text x="221" y="105">手元の資料</text>
+    <text x="221" y="158">表形式の<tspan x="221" dy="20">業務データ</tspan></text>
+    <text x="221" y="214">Microsoft<tspan x="221" dy="20">以外のシステム</tspan></text>
+  </g>
+
+  <!-- 候補の札 -->
+  <g fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2">
+    <rect x="316" y="10" width="156" height="50" rx="10"/>
+    <rect x="316" y="66" width="156" height="66" rx="10"/>
+    <rect x="316" y="138" width="156" height="50" rx="10"/>
+    <rect x="316" y="194" width="156" height="50" rx="10"/>
+  </g>
+  <g font-size="17" fill="var(--c-text)" text-anchor="middle">
+    <text x="394" y="30">公開 Web<tspan x="394" dy="20">サイト</tspan></text>
+    <text x="394" y="85">ファイルの<tspan x="394" dy="19">アップロード</tspan><tspan x="394" dy="19">（手元から直接）</tspan></text>
+    <text x="394" y="169" font-size="18">Dataverse</text>
+    <text x="394" y="225" font-size="18">コネクター</text>
+  </g>
+
+  <!-- SharePoint の組（目立たせる） -->
+  <rect x="150" y="252" width="142" height="100" rx="10" fill="var(--c-bg)" stroke="var(--c-primary)" stroke-width="3"/>
+  <text x="221" y="286" text-anchor="middle" font-size="17" fill="var(--c-text)">Microsoft 365<tspan x="221" dy="21">のファイル、</tspan><tspan x="221" dy="21">サイト</tspan></text>
+  <rect x="316" y="252" width="156" height="100" rx="10" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="3"/>
+  <text x="394" y="296" text-anchor="middle" font-size="19" font-weight="700" fill="var(--c-text)">SharePoint／<tspan x="394" dy="24">OneDrive</tspan></text>
+
+  <!-- SharePoint → 質問 2（太い矢印） -->
+  <path d="M480 302 L508 302" stroke="var(--c-primary)" stroke-width="5" fill="none" marker-end="url(#m-strong)"/>
+
+  <!-- 質問 2 -->
+  <rect x="498" y="164" width="114" height="84" rx="14" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="555" y="181" text-anchor="middle" font-size="16" fill="var(--c-muted)">SharePoint は<tspan x="555" dy="16">2 方式、</tspan><tspan x="555" dy="16">OneDrive は</tspan><tspan x="555" dy="16">取り込む</tspan><tspan x="555" dy="16">方式だけ</tspan></text>
+  <rect x="512" y="252" width="92" height="100" rx="12" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <circle cx="558" cy="277" r="14" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="558" y="283" text-anchor="middle" font-size="17" font-weight="700" fill="var(--c-primary)">2</text>
+  <text x="558" y="322" text-anchor="middle" font-size="18" font-weight="700" fill="var(--c-text)">どちらの<tspan x="558" dy="22">方式か</tspan></text>
+
+  <!-- 質問 2 の結果 -->
+  <g fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2">
+    <rect x="634" y="164" width="156" height="100" rx="10"/>
+    <rect x="634" y="270" width="156" height="82" rx="10"/>
+  </g>
+  <g text-anchor="middle" fill="var(--c-text)">
+    <text x="712" y="185" font-size="17" font-weight="700">Dataverse に<tspan x="712" dy="19">取り込む方式</tspan></text>
+    <text x="712" y="223" font-size="16" fill="var(--c-muted)">4〜6 時間の<tspan x="712" dy="16">遅れは許せる</tspan></text>
+    <text x="712" y="255" font-size="16" fill="var(--c-muted)">OneDrive も選べる</text>
+    <text x="712" y="291" font-size="17" font-weight="700">直接検索する<tspan x="712" dy="19">方式</tspan></text>
+    <text x="712" y="328" font-size="16" fill="var(--c-muted)">即時の反映や<tspan x="712" dy="16">絞り込みが要る</tspan></text>
+  </g>
+
+  <!-- 最後に確認（質問 2 とは別の、全体の締めの注記） -->
+  <rect x="506" y="6" width="278" height="144" rx="10" fill="none" stroke="var(--c-muted)" stroke-width="1.5"/>
+  <text x="518" y="26" font-size="19" font-weight="700" fill="var(--c-text)">最後に確認</text>
+  <g fill="var(--c-muted)">
+    <circle cx="522" cy="39" r="2.5"/>
+    <circle cx="522" cy="56" r="2.5"/>
+    <circle cx="522" cy="73" r="2.5"/>
+    <circle cx="522" cy="90" r="2.5"/>
+    <circle cx="522" cy="123" r="2.5"/>
+  </g>
+  <g font-size="16" fill="var(--c-text)">
+    <text x="531" y="44">管理者への確認</text>
+    <text x="531" y="61">Dataverse 検索の有効化</text>
+    <text x="531" y="78">Microsoft 認証</text>
+    <text x="531" y="95">Microsoft 365 Copilot の<tspan x="531" dy="16">ライセンスの有無</tspan></text>
+    <text x="531" y="128">動作モードで上限が変わる<tspan x="531" dy="16">（次のページ）</tspan></text>
+  </g>
+
+  <!-- 質問 3 -->
+  <rect x="828" y="8" width="330" height="56" rx="12" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <circle cx="856" cy="36" r="15" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="856" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="var(--c-primary)">3</text>
+  <text x="884" y="32" font-size="20" font-weight="700" fill="var(--c-text)">利用者ごとに見える<tspan x="884" dy="23">範囲を変えるか</tspan></text>
+
+  <!-- 質問 3 の答えの札（同じ形、同じ重さ） -->
+  <g fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2">
+    <rect x="846" y="74" width="126" height="42" rx="14"/>
+    <rect x="1014" y="74" width="126" height="42" rx="14"/>
+  </g>
+  <g text-anchor="middle" font-size="17" fill="var(--c-text)">
+    <text x="909" y="101">変える</text>
+    <text x="1077" y="92">変えない<tspan x="1077" dy="18">（認証なし）</tspan></text>
+  </g>
+
+  <!-- 質問 3 の結果 -->
+  <g fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2">
+    <rect x="828" y="132" width="161" height="216" rx="10"/>
+    <rect x="997" y="132" width="161" height="216" rx="10"/>
+  </g>
+  <use href="icon:lock" x="838" y="140" width="36" height="36" color="var(--c-muted)"/>
+  <text x="838" y="198" font-size="19" font-weight="700" fill="var(--c-text)">利用者の権限で<tspan x="838" dy="22">絞られる</tspan></text>
+  <text x="838" y="246" font-size="16" fill="var(--c-muted)">SharePoint、<tspan x="838" dy="18">OneDrive から</tspan><tspan x="838" dy="18">取り込んだ</tspan><tspan x="838" dy="18">ファイル、</tspan><tspan x="838" dy="18">Dataverse、</tspan><tspan x="838" dy="18">コネクター</tspan></text>
+
+  <use href="icon:lock-open" x="1007" y="140" width="36" height="36" color="var(--c-muted)"/>
+  <text x="1007" y="198" font-size="19" font-weight="700" fill="var(--c-text)">権限で出し分け<tspan x="1007" dy="22">られない</tspan></text>
+  <text x="1007" y="246" font-size="16" fill="var(--c-muted)">公開 Web<tspan x="1007" dy="18">サイト、手元から</tspan><tspan x="1007" dy="18">直接アップロード</tspan><tspan x="1007" dy="18">したファイル</tspan></text>
+  <text x="1007" y="330" font-size="16" fill="var(--c-text)">載せる内容を選ぶ</text>
+</svg>

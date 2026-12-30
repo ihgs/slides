@@ -1,0 +1,18 @@
+version: 1
+page: scenario5-design
+concept: 変換の手順、戻せない点、変換の対象、変換後に変わることを、印つきの行で並べる案。
+template: rows2-src
+slots:
+  rows:
+    - label: 【公式】変換の手順
+      text: ①フローをソリューションに入れる ②Copilot Studio の容量のある環境に置く ③編集でプランを変える ④保存して確認に応じる
+    - label: 【公式】戻せない
+      text: 変換は一方向で、元に戻せない。課金が変わるため。環境に Copilot Studio の容量（前払いか従量課金）が要る
+    - label: 【公式】変換の対象
+      text: Power Automate のフローを変換できるのはエージェントフローだけ。新ワークフロー形式には変換できない
+    - label: 【公式】変換後
+      text: Copilot Studio でフローを管理でき、課金は Copilot Studio の容量になる。変換後も、Power Automate からフローにアクセスできる
+  sources:
+    - name: Agent flows overview
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/flows-overview
+      date: 更新日 2026-11-12

@@ -1,0 +1,5 @@
+version: 1
+page: tools-choice3
+status: approved
+decision: 動かす場所の 3 種類と CUA の動きは、観点ごとの事実の並びで、要素どうしの関係を示す必要がない。CUA の繰り返しも、1 行の説明で足り、図にしても選び方は早く伝わらない。図は使わない
+visuals: []

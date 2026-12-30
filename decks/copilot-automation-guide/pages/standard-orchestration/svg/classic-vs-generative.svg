@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 360">
+  <defs>
+    <marker id="arrow-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-muted)"/>
+    </marker>
+    <marker id="arrow-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="var(--c-primary)"/>
+    </marker>
+  </defs>
+
+  <!-- 段の札 -->
+  <rect x="10" y="10" width="76" height="162" rx="10" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text transform="rotate(-90 56 91)" x="56" y="91" text-anchor="middle" font-size="22" font-weight="700" fill="var(--c-muted)">クラシック</text>
+  <rect x="10" y="182" width="76" height="168" rx="10" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="2"/>
+  <text transform="rotate(-90 44 266)" x="44" y="266" text-anchor="middle" font-size="22" font-weight="700" fill="var(--c-text)">生成型</text>
+  <text transform="rotate(-90 70 266)" x="70" y="266" text-anchor="middle" font-size="17" fill="var(--c-text)">新規作成の既定</text>
+
+  <!-- 上段: クラシック -->
+  <rect x="100" y="61" width="110" height="60" rx="10" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="155" y="98" text-anchor="middle" font-size="20" fill="var(--c-text)">発話</text>
+  <path d="M216 91 H244" stroke="var(--c-muted)" stroke-width="2" fill="none" marker-end="url(#arrow-m)"/>
+  <rect x="250" y="61" width="250" height="60" rx="10" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="375" y="98" text-anchor="middle" font-size="20" fill="var(--c-text)">トリガーフレーズ照合</text>
+
+  <path d="M506 91 H530 V50 H632" stroke="var(--c-muted)" stroke-width="2" fill="none" marker-end="url(#arrow-m)"/>
+  <path d="M530 91 V132 H632" stroke="var(--c-muted)" stroke-width="2" fill="none" marker-end="url(#arrow-m)"/>
+  <text x="580" y="38" text-anchor="middle" font-size="20" fill="var(--c-text)">一致</text>
+  <text x="580" y="120" text-anchor="middle" font-size="20" fill="var(--c-text)">不一致</text>
+
+  <rect x="640" y="14" width="360" height="72" rx="10" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="662" y="57" font-size="20" fill="var(--c-text)">トピック</text>
+  <path d="M762 50 H800" stroke="var(--c-muted)" stroke-width="2" fill="none" marker-end="url(#arrow-m)"/>
+  <rect x="810" y="26" width="170" height="48" rx="8" fill="var(--c-bg)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="895" y="57" text-anchor="middle" font-size="20" fill="var(--c-text)">ツール</text>
+
+  <rect x="640" y="110" width="170" height="44" rx="10" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="725" y="139" text-anchor="middle" font-size="20" fill="var(--c-text)">知識検索</text>
+  <path d="M816 132 H864" stroke="var(--c-muted)" stroke-width="2" fill="none" marker-end="url(#arrow-m)"/>
+  <rect x="870" y="110" width="170" height="44" rx="10" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="955" y="139" text-anchor="middle" font-size="20" fill="var(--c-text)">フォールバック</text>
+
+  <!-- 下段: 生成型 -->
+  <rect x="100" y="236" width="110" height="60" rx="10" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="155" y="273" text-anchor="middle" font-size="20" fill="var(--c-text)">発話</text>
+  <path d="M216 266 H244" stroke="var(--c-primary)" stroke-width="3" fill="none" marker-end="url(#arrow-p)"/>
+
+  <rect x="250" y="230" width="250" height="72" rx="12" fill="var(--c-primary)"/>
+  <use href="icon:bot" x="262" y="248" width="36" height="36" color="var(--c-on-primary)"/>
+  <use href="icon:sparkles" x="302" y="248" width="36" height="36" color="var(--c-on-primary)"/>
+  <text x="346" y="274" font-size="22" font-weight="700" fill="var(--c-on-primary)">AI が計画</text>
+
+  <path d="M375 302 V318" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+  <rect x="280" y="318" width="190" height="30" rx="15" fill="var(--c-bg)" stroke="var(--c-muted)" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="375" y="339" text-anchor="middle" font-size="18" fill="var(--c-text)">不足は聞き返す</text>
+
+  <!-- 広がる矢印 -->
+  <path d="M506 266 H540" stroke="var(--c-primary)" stroke-width="3" fill="none"/>
+  <path d="M540 209 V323" stroke="var(--c-primary)" stroke-width="3" fill="none"/>
+  <path d="M540 209 H572" stroke="var(--c-primary)" stroke-width="3" fill="none" marker-end="url(#arrow-p)"/>
+  <path d="M540 247 H572" stroke="var(--c-primary)" stroke-width="3" fill="none" marker-end="url(#arrow-p)"/>
+  <path d="M540 285 H572" stroke="var(--c-primary)" stroke-width="3" fill="none" marker-end="url(#arrow-p)"/>
+  <path d="M540 323 H572" stroke="var(--c-primary)" stroke-width="3" fill="none" marker-end="url(#arrow-p)"/>
+
+  <!-- 束 -->
+  <rect x="580" y="184" width="240" height="164" rx="10" fill="none" stroke="var(--c-border)" stroke-width="2"/>
+  <rect x="592" y="192" width="216" height="34" rx="6" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="700" y="216" text-anchor="middle" font-size="20" fill="var(--c-text)">トピック</text>
+  <rect x="592" y="230" width="216" height="34" rx="6" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="700" y="254" text-anchor="middle" font-size="20" fill="var(--c-text)">ツール</text>
+  <rect x="592" y="268" width="216" height="34" rx="6" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="700" y="292" text-anchor="middle" font-size="20" fill="var(--c-text)">他のエージェント</text>
+  <rect x="592" y="306" width="216" height="34" rx="6" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/>
+  <text x="700" y="330" text-anchor="middle" font-size="20" fill="var(--c-text)">知識源</text>
+
+  <!-- 合流 -->
+  <path d="M828 209 H880 V323 H828" stroke="var(--c-primary)" stroke-width="3" fill="none"/>
+  <path d="M828 247 H880 M828 285 H880" stroke="var(--c-primary)" stroke-width="3" fill="none"/>
+  <path d="M880 266 H952" stroke="var(--c-primary)" stroke-width="3" fill="none" marker-end="url(#arrow-p)"/>
+  <rect x="960" y="230" width="198" height="72" rx="12" fill="var(--c-surface)" stroke="var(--c-primary)" stroke-width="3"/>
+  <text x="1059" y="274" text-anchor="middle" font-size="22" font-weight="700" fill="var(--c-text)">1 つの回答</text>
+</svg>

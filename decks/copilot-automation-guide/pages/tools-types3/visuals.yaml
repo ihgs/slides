@@ -1,0 +1,5 @@
+version: 1
+page: tools-types3
+status: approved
+decision: ツールのような動き 2 つと、プラグインとの違いは、観点ごとの事実の並びで、要素どうしの関係を示す必要がない。図は使わない
+visuals: []

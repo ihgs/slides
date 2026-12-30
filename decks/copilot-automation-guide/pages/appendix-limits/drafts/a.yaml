@@ -1,0 +1,25 @@
+version: 1
+page: appendix-limits
+concept: 動作モードを行にして、入力数、共通の制約、生成型の絞り込みを、印つきの 4 行で並べる案。
+template: rows2-src
+slots:
+  lead: 動作モードによって、使えるナレッジの数が変わります。
+  rows:
+    - label: 【公式】生成型の入力数
+      text: 公開 Web と SharePoint は 25 件、Dataverse とコネクターは無制限（公式の表の「サポートする入力数」）
+    - label: 【公式】クラシックの入力数
+      text: 公開 Web と SharePoint は 4 件、Dataverse は 2 ソース（各 15 表）、コネクターは 2 つ
+    - label: 【公式】共通の制約
+      text: ナレッジは全体で 500 件、アップロードしたファイルは別に 500 ファイル。SharePoint や Dataverse などの種類は、同時に 5 つまで
+    - label: 【公式】生成型の絞り込み
+      text: ソースの総数が 25 を超えると、検索の前に説明文で絞る（アップロードしたファイルは数えない）。【未確認】入力数との関係は記載なし
+  sources:
+    - name: Knowledge sources summary
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio
+      date: 更新日 2026-12-04
+    - name: Unstructured data as a knowledge source
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-unstructured-data
+      date: 更新日 2026-11-05
+    - name: Quotas and limits
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas
+      date: 更新日 2026-12-04

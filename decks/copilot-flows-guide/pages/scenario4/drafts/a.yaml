@@ -1,0 +1,15 @@
+version: 1
+page: scenario4
+concept: 処理ごとの接続のアカウントと未確認の承認を図で見せ、図に入れないテストの進め方を注意書きに添える案。課金は次のページ。
+template: visual-caption-src
+slots:
+  visual:
+    ref: invoice-connections
+  caption: 【想定】使い分けガイドのシナリオ 4（26〜28 ページ）。【提案】ノード単位のテストで、記録と通知の接続先を 1 つずつ確かめてから、不一致のある請求書でフロー全体を試す
+  sources:
+    - name: Manage connections for a workflow (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/manage-connections-workflow
+      date: 更新日 2026-12-16
+    - name: Edit and manage your workflow in the designer (Microsoft Copilot)
+      url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flow-designer
+      date: 更新日 2026-12-19
