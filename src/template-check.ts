@@ -19,11 +19,14 @@ const FILLER =
   "在庫の照合を手作業で行うと確認に時間がかかり、差異に気づくのが遅れてしまうため、" +
   "全拠点が同じデータを使い、入出庫のたびに自動で照合する仕組みへ段階的に切り替えることを提案する。";
 
-/** テンプレートの定義から最少と上限の例を作り、options の全組み合わせで描画して検査する。 */
+/**
+ * テンプレートの定義から最少と上限の例を作り、options の全組み合わせで描画して検査する。
+ * theme を省略すると、セットのテンプレートはセットのテーマ、ベーステンプレートは default で描画する。
+ */
 export async function checkTemplate(
   id: string,
   library: Library = loadLibrary(),
-  { theme = "default", outDir = join(ROOT, "build/templates", id) }: { theme?: string; outDir?: string } = {},
+  { theme: themeOption, outDir = join(ROOT, "build/templates", id) }: { theme?: string; outDir?: string } = {},
 ): Promise<{ issues: Issue[]; output?: { html: string; screenshots: string } }> {
   const entry = library.templates.get(id);
   if (!entry) {
@@ -32,6 +35,7 @@ export async function checkTemplate(
     issues.push({ level: "error", file: join(ROOT, "templates"), message: `テンプレート "${id}" を読み込めません。使えるもの: ${known}` });
     return { issues };
   }
+  const theme = themeOption ?? (entry.set !== undefined ? library.sets.get(entry.set)?.data.theme : undefined) ?? "default";
   const file = join(entry.dir, "template.yaml");
   const dir = outDir;
   const pages = samplePages(entry.data, file, dir).map((s) => s.page);

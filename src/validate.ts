@@ -3,7 +3,7 @@ import { basename, join } from "node:path";
 import { loadDeck, visualFile, type Deck, type DeckPage } from "./deck.ts";
 import { iconExists } from "./icons.ts";
 import type { Issue } from "./issues.ts";
-import { COPYRIGHT_MAX_CHARS, deckTemplates, deckTheme, listDirs, listFiles, loadLibrary, type Library } from "./library.ts";
+import { COPYRIGHT_MAX_CHARS, dedicatedSets, deckTemplates, deckTheme, freeThemes, listDirs, listFiles, loadLibrary, type Library } from "./library.ts";
 import { countChars } from "./text.ts";
 import { checkSlots } from "./slots.ts";
 import { checkSvg, MIN_FONT_SIZE, unknownIcon, type SvgInfo } from "./svg.ts";
@@ -38,10 +38,21 @@ function checkOutline(deck: Deck, library: Library, issues: Issue[]): void {
   if (data.template_set !== undefined && data.theme !== undefined) {
     add("error", ["template_set"], "template_set と theme は、どちらか一方だけを書いてください。セットを使うなら theme を消してください（テーマはセットの theme になります）。");
   } else if (data.template_set === undefined && data.theme === undefined) {
-    add("error", ["theme"], `theme か template_set のどちらかを書いてください。使えるテーマ: ${[...library.themes.keys()].join(", ")}`);
+    add("error", ["theme"], `theme か template_set のどちらかを書いてください。使えるテーマ: ${freeThemes(library).join(", ")}`);
   } else if (data.template_set !== undefined) {
     if (!library.sets.has(data.template_set)) add("error", ["template_set"], notFound("テンプレートセット", data.template_set, library.sets.keys()));
-  } else if (!library.themes.has(data.theme!)) add("error", ["theme"], notFound("テーマ", data.theme!, library.themes.keys()));
+  } else if (!library.themes.has(data.theme!)) add("error", ["theme"], notFound("テーマ", data.theme!, freeThemes(library)));
+  else {
+    const sets = dedicatedSets(data.theme!, library);
+    if (sets.length > 0) {
+      add(
+        "error",
+        ["theme"],
+        `テーマ "${data.theme}" はセット専用です。使うには theme を消して template_set: ${sets.join(" か ")} を書いてください。` +
+          `セットを使わないなら、ほかのテーマにしてください。使えるテーマ: ${freeThemes(library).join(", ")}`,
+      );
+    }
+  }
   if (data.copyright !== undefined && countChars(data.copyright) > COPYRIGHT_MAX_CHARS) {
     add("error", ["copyright"], `${countChars(data.copyright)} 字あります。${COPYRIGHT_MAX_CHARS} 字以内に短くしてください（全角を 1、半角を 0.5 と数える）。`);
   }

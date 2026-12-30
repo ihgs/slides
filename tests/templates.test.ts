@@ -143,6 +143,57 @@ describe("ドラフトの比較", () => {
   }, TIMEOUT);
 });
 
+describe("セットのテーマでの検査", () => {
+  /**
+   * ベースは cover と text-visual だけ。セット a はテーマ default、セット b はセット専用のテーマ mine（red の複製）を使い、
+   * それぞれ text-visual の複製（a-visual、b-visual）を持つ
+   */
+  function setsLibrary() {
+    const root = mkdtempSync(join(tmpdir(), "slide-lib-"));
+    onTestFinished(() => {
+      rmSync(root, { recursive: true, force: true });
+      for (const dir of ["build/templates/a-visual", "build/templates/b-visual", "build/themes/mine"]) rmSync(join(ROOT, dir), { recursive: true, force: true });
+    });
+    for (const id of ["cover", "text-visual"]) cpSync(join(ROOT, "templates/base", id), join(root, "templates/base", id), { recursive: true });
+    cpSync(join(ROOT, "themes/base"), join(root, "themes/base"), { recursive: true });
+    cpSync(join(ROOT, "themes/base/red"), join(root, "themes/custom/mine"), { recursive: true });
+    const sets = { a: writeSet(root, "a"), b: writeSet(root, "b", { theme: "mine", base: "[cover]" }) };
+    for (const [set, setDir] of Object.entries(sets)) {
+      const dir = join(setDir, `${set}-visual`);
+      cpSync(join(ROOT, "templates/base/text-visual"), dir, { recursive: true });
+      rmSync(join(dir, "examples.yaml"), { force: true });
+      for (const name of readdirSync(dir)) {
+        writeFileSync(join(dir, name), readFileSync(join(dir, name), "utf8").replaceAll("text-visual", `${set}-visual`));
+      }
+    }
+    return loadLibrary(root);
+  }
+  const RED = "#a31621";
+  const BLUE = "#1d4f91";
+
+  test("template-check は、セットのテンプレートをセットのテーマで描画する", async () => {
+    const library = setsLibrary();
+    const b = await checkTemplate("b-visual", library);
+    expect(b.issues).toEqual([]);
+    expect(readFileSync(b.output!.html, "utf8")).toContain(RED);
+    const a = await checkTemplate("a-visual", library);
+    expect(readFileSync(a.output!.html, "utf8")).toContain(BLUE);
+    expect(readFileSync(a.output!.html, "utf8")).not.toContain(RED);
+  }, TIMEOUT);
+
+  test("セット専用のテーマの theme-check は、そのセットで使うテンプレートだけを描画する", async () => {
+    const { issues, output } = await checkTheme("mine", setsLibrary());
+    expect(issues).toEqual([]);
+    expect(readdirSync(output!.html).sort()).toEqual(["b-visual", "cover"]);
+  }, TIMEOUT);
+
+  test("ベースのテーマの theme-check は、ベーステンプレートすべてと、そのテーマを使うセットのテンプレートを描画する", async () => {
+    const { issues, output } = await checkTheme("default", setsLibrary());
+    expect(issues).toEqual([]);
+    expect(readdirSync(output!.html).sort()).toEqual(["a-visual", "cover", "text-visual"]);
+  }, TIMEOUT);
+});
+
 describe("theme-check", () => {
   const THEME = join(ROOT, "themes/base/default/theme.css");
   const themeIn = (replace: (css: string) => string) => {

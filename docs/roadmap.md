@@ -125,6 +125,13 @@
 - [x] `knowledge` セットの 11 個の `examples.yaml`（最小と最大）
 - [x] 見本デッキ `examples/decks/template-gallery` を廃止し、見本を `examples.yaml` と `gallery` に一本化した（全ベーステンプレートに `examples.yaml` があることをテストで確かめる）。PDF 化の試作 `examples/spike/` は `tests/fixtures/spike/` に移した
 
+## M7 の後の追加: セットのテーマでの検査とセット専用のテーマ
+
+- [x] 仕様（`template-check` はセットのテンプレートをセットのテーマで描画する。セットが指定したカスタムのテーマはセット専用にし、`theme-check` はそのセットで使うテンプレートだけを描画する。セットを使わないデッキでは専用のテーマを `validate` のエラーにする）
+- [x] テスト、`src/library.ts`（`dedicatedSets` `freeThemes` `themeTemplates`）、`template-check` `theme-check` `validate`
+- [x] `slide-template` スキル、README の説明
+- [x] 動作確認: `slide-template` でテンプレートセット `report`（調査報告書、9 テンプレート）とセット専用のテーマ `report` を作り、`template-check` と `theme-check` が通ることを確かめた（試作のため、確かめた後にセットは削除した）。ベースのテーマは 13 個すべてで検査を続ける
+
 ## 決定事項
 
 | 内容 | 決定 |

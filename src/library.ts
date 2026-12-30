@@ -24,7 +24,8 @@ export interface TemplateEntry {
 export interface Library {
   templates: Map<string, TemplateEntry>;
   sets: Map<string, { dir: string; data: TemplateSet }>;
-  themes: Map<string, { file: string; colors: ReadonlySet<string> }>;
+  /** custom は themes/custom/ にあるテーマ */
+  themes: Map<string, { file: string; colors: ReadonlySet<string>; custom: boolean }>;
   issues: Issue[];
 }
 
@@ -84,15 +85,16 @@ export function loadLibrary(root: string = ROOT): Library {
     for (const child of listDirs(dir)) loadTemplate(join(dir, child), name);
   }
 
-  for (const dir of ["base", "custom"].flatMap((group) => listDirs(join(root, "themes", group)).map((n) => join(root, "themes", group, n)))) {
-    const file = join(dir, "theme.css");
-    const id = basename(dir);
-    if (!existsSync(file)) {
-      library.issues.push({ level: "error", file, message: "ファイルがありません。作成してください。" });
-    } else if (library.themes.has(id)) duplicate(file, id);
-    else {
-      const names = readFileSync(file, "utf8").matchAll(/(--c-[\w-]+)\s*:/g);
-      library.themes.set(id, { file, colors: new Set([...names].map((m) => m[1]!)) });
+  for (const group of ["base", "custom"]) {
+    for (const name of listDirs(join(root, "themes", group))) {
+      const file = join(root, "themes", group, name, "theme.css");
+      if (!existsSync(file)) {
+        library.issues.push({ level: "error", file, message: "ファイルがありません。作成してください。" });
+      } else if (library.themes.has(name)) duplicate(file, name);
+      else {
+        const names = readFileSync(file, "utf8").matchAll(/(--c-[\w-]+)\s*:/g);
+        library.themes.set(name, { file, colors: new Set([...names].map((m) => m[1]!)), custom: group === "custom" });
+      }
     }
   }
 
@@ -120,6 +122,33 @@ export function deckTheme(outline: Outline, library: Library): string | undefine
 /** デッキで使えるテンプレートの ID。セットがあればセットのテンプレートと base に挙げたもの、なければベースだけ */
 export function deckTemplates(outline: Outline, library: Library): string[] {
   return setTemplates(outline.template_set, library);
+}
+
+/** セット専用のテーマなら、それを指定したセットの ID。専用でなければ空（docs/templates.md の「セット専用のテーマ」） */
+export function dedicatedSets(themeId: string, library: Library): string[] {
+  if (!library.themes.get(themeId)?.custom) return [];
+  return [...library.sets.values()].filter((s) => s.data.theme === themeId).map((s) => s.data.id);
+}
+
+/** セットを使わないデッキの theme に書けるテーマの ID */
+export function freeThemes(library: Library): string[] {
+  return [...library.themes.keys()].filter((id) => dedicatedSets(id, library).length === 0);
+}
+
+/**
+ * テーマで使われうるテンプレートの ID。セット専用のテーマなら、そのセットで使えるものだけ。
+ * それ以外は、ベーステンプレートすべてと、そのテーマを指定したセットのテンプレート
+ */
+export function themeTemplates(themeId: string, library: Library): string[] {
+  const dedicated = dedicatedSets(themeId, library);
+  const used = new Set(
+    dedicated.length > 0
+      ? dedicated.flatMap((id) => setTemplates(id, library))
+      : [...library.templates.values()]
+          .filter((t) => t.set === undefined || library.sets.get(t.set)?.data.theme === themeId)
+          .map((t) => t.data.id),
+  );
+  return [...library.templates.keys()].filter((id) => used.has(id));
 }
 
 /** セットで使えるテンプレートの ID（set が undefined ならベースだけ）。base に挙げた順、セットのテンプレートの順に並べる */

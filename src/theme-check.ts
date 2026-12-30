@@ -1,7 +1,7 @@
 import { readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import type { Issue } from "./issues.ts";
-import { loadLibrary, type Library } from "./library.ts";
+import { loadLibrary, themeTemplates, type Library } from "./library.ts";
 import { ROOT } from "./paths.ts";
 import { checkTemplate } from "./template-check.ts";
 
@@ -95,7 +95,7 @@ export function checkThemeFile(file: string): Issue[] {
 }
 
 /**
- * テーマを検査し、すべてのテンプレートを最少と上限の内容でそのテーマで描画して、はみ出しを調べる。
+ * テーマを検査し、そのテーマで使われうるテンプレート（themeTemplates）を最少と上限の内容でそのテーマで描画して、はみ出しを調べる。
  * 文字サイズや余白が大きすぎると、テンプレートが枠に収まらなくなるため。
  */
 export async function checkTheme(
@@ -112,7 +112,7 @@ export async function checkTheme(
 
   const dir = join(ROOT, "build/themes", id);
   rmSync(dir, { recursive: true, force: true });
-  for (const template of library.templates.keys()) {
+  for (const template of themeTemplates(id, library)) {
     const result = await checkTemplate(template, library, { theme: id, outDir: join(dir, template) });
     for (const issue of result.issues.filter((i) => i.level === "error")) {
       issues.push({ level: "error", file: entry.file, path: `${template} ${issue.path ?? ""}`.trim(), message: issue.message });

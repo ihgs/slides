@@ -197,6 +197,26 @@ describe("テンプレートセット", () => {
     expect(errors(deck, library)[0]).toMatch(/^pages\/current-issue\/drafts\/a\.yaml template .*template_set/);
   });
 
+  test("セットが指定したカスタムのテーマは、セットを指定しないデッキでは使えない", () => {
+    const root = mkdtempSync(join(tmpdir(), "slide-lib-"));
+    onTestFinished(() => rmSync(root, { recursive: true, force: true }));
+    cpSync(join(ROOT, "templates/base"), join(root, "templates/base"), { recursive: true });
+    cpSync(join(ROOT, "themes/base"), join(root, "themes/base"), { recursive: true });
+    for (const id of ["mine", "free"]) cpSync(join(ROOT, "themes/base/red"), join(root, "themes/custom", id), { recursive: true });
+    writeSet(root, "s", { theme: "mine" });
+    const library = loadLibrary(root);
+
+    const deck = copyDeck();
+    deck.edit("outline.yaml", "theme: default", "theme: mine");
+    expect(errors(deck, library)).toEqual([expect.stringMatching(/^outline\.yaml theme .*セット専用.*template_set: s/)]);
+    // どのセットにも指定されていないカスタムのテーマは使える
+    deck.edit("outline.yaml", "theme: mine", "theme: free");
+    expect(errors(deck, library)).toEqual([]);
+    // セットを使えば使える
+    deck.edit("outline.yaml", "theme: free", "template_set: s");
+    expect(errors(deck, library)).toEqual([]);
+  });
+
   test.each([
     ["両方を書いた", "theme: default", "theme: default\ntemplate_set: s", "outline.yaml template_set"],
     ["どちらもない", "theme: default\n", "", "outline.yaml theme"],
